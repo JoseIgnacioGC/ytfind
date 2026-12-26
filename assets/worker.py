@@ -13,6 +13,7 @@ import sys
 import threading
 import time
 from typing import Generic, Protocol, TypedDict, TypeGuard, TypeVar
+import urllib.parse
 import urllib.request
 
 if sys.platform == "win32":
@@ -580,6 +581,14 @@ def _fetch_transcript_via_ytdlp(video_id: str, langs: list[str]) -> TranscriptIt
             break
     if json3_url is None:
         raise RuntimeError("No json3 subtitle track available")
+
+    parsed_url = urllib.parse.urlparse(json3_url)
+    host = (parsed_url.hostname or "").lower()
+    allowed_suffixes = ("youtube.com", "googlevideo.com", "ytimg.com")
+    if parsed_url.scheme != "https" or not any(
+        host == s or host.endswith(f".{s}") for s in allowed_suffixes
+    ):
+        raise RuntimeError(f"Refusing untrusted subtitle host: {host or 'unknown'}")
 
     req = urllib.request.Request(json3_url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=15) as resp:

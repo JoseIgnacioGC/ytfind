@@ -16,11 +16,29 @@ fn format_mm_ss(seconds: f64) -> String {
     }
 }
 
+fn current_year() -> i32 {
+    let secs = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0);
+    let days = secs.div_euclid(86_400);
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
+    let y = yoe + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    (y + i64::from(m <= 2)) as i32
+}
+
 fn compute_quality_score(
     raw: &RawVideoEntry,
     dislikes: Option<u64>,
     approval_ratio: Option<f64>,
     like_view_ratio: Option<f64>,
+    cur_year: i32,
 ) -> f64 {
     let mut score = 50.0_f64;
 
@@ -62,15 +80,18 @@ fn compute_quality_score(
         }
     }
 
-    if let Some(ref date) = raw.upload_date {
-        if date.len() >= 4 {
-            if let Ok(year) = date[..4].parse::<i32>() {
-                if year >= 2025 {
-                    score += 6.0;
-                } else if year >= 2023 {
-                    score += 2.0;
-                } else if year <= 2019 {
-                    score -= 8.0;
+    if cur_year >= 2000 {
+        if let Some(ref date) = raw.upload_date {
+            if date.len() >= 4 {
+                if let Ok(year) = date[..4].parse::<i32>() {
+                    let age = cur_year - year;
+                    if age <= 1 {
+                        score += 6.0;
+                    } else if age <= 3 {
+                        score += 2.0;
+                    } else if age >= 7 {
+                        score -= 8.0;
+                    }
                 }
             }
         }
@@ -84,6 +105,7 @@ pub fn enrich_and_rank_videos(
     ryd_map: &HashMap<String, RydStats>,
     sort_by_score: bool,
 ) -> Vec<VideoCandidate> {
+    let cur_year = current_year();
     let mut indexed: Vec<(usize, VideoCandidate)> = videos
         .into_par_iter()
         .enumerate()
@@ -105,7 +127,7 @@ pub fn enrich_and_rank_videos(
                 _ => None,
             };
             let score = if raw.enriched {
-                compute_quality_score(&raw, dislikes, approval_ratio, like_view_ratio)
+                compute_quality_score(&raw, dislikes, approval_ratio, like_view_ratio, cur_year)
             } else {
                 0.0
             };

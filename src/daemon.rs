@@ -54,6 +54,7 @@ pub struct WorkerCallResult {
 }
 
 pub fn app_data_dir() -> Result<PathBuf> {
+    #[cfg(windows)]
     if let Ok(local) = std::env::var("LOCALAPPDATA") {
         if !local.trim().is_empty() {
             return Ok(PathBuf::from(local).join("ytfind"));
@@ -258,11 +259,13 @@ fn spawn_detached_worker(py: &Path, script: &Path, state_path: &Path, token: &st
 
     #[cfg(not(windows))]
     {
+        use std::os::unix::process::CommandExt;
         Command::new(py)
             .args(&args)
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
+            .process_group(0)
             .spawn()
             .context("Failed to spawn detached worker daemon")?;
         Ok(())
