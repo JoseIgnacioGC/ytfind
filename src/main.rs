@@ -1,0 +1,753 @@
+mod daemon;
+mod external;
+mod models;
+mod pipeline;
+mod skill;
+
+use crate::models::{
+    Cli, Commands, DaemonAction, Diagnostic, DoctorOutput, Envelope, InspectOutput, Meta,
+    SearchOutput, SkillInstallOutput, Status, TranscriptOutput, UpdateDepsOutput,
+    WorkerInspectResponse, WorkerItemError, WorkerSearchResponse, WorkerTranscriptResponse,
+};
+use clap::Parser;
+use serde::Serialize;
+use std::process::ExitCode;
+use std::time::Instant;
+
+fn cores_available() -> usize {
+    std::thread::available_parallelism()
+        .map(|n| n.get())
+        .unwrap_or(4)
+}
+
+fn youtube_concurrency(cores: usize) -> usize {
+    cores.clamp(1, 5)
+}
+
+fn external_concurrency(cores: usize) -> usize {
+    (cores * 2).clamp(2, 12)
+}
+
+fn make_meta(daemon_warm: bool, started: Instant, cores: usize) -> Meta {
+    Meta {
+        version: env!("CARGO_PKG_VERSION").to_string(),
+        daemon_warm,
+        elapsed_ms: started.elapsed().as_millis(),
+        cores_available: cores,
+    }
+}
+
+fn emit_json<T: Serialize>(env: &Envelope<T>) {
+    if let Ok(s) = serde_json::to_string_pretty(env) {
+        println!("{s}");
+    }
+}
+
+fn map_item_error(err: &WorkerItemError) -> Diagnostic {
+    match err.kind.as_str() {
+        "rate_limited" => Diagnostic::youtube_rate_limited(&err.message),
+        "video_unavailable" => Diagnostic::video_unavailable(&err.id),
+        _ => Diagnostic::youtube_extraction_failed(&format!("{}: {}", err.id, err.message)),
+    }
+}
+
+fn format_duration(dur: Option<u64>) -> String {
+    let Some(s) = dur else {
+        return "-".to_string();
+    };
+    let h = s / 3600;
+    let m = (s % 3600) / 60;
+    let sec = s % 60;
+    if h > 0 {
+        format!("{h}:{m:02}:{sec:02}")
+    } else {
+        format!("{m}:{sec:02}")
+    }
+}
+
+fn exit_for_status(status: Status) -> ExitCode {
+    match status {
+        Status::Ok | Status::Partial => ExitCode::SUCCESS,
+        Status::Error => ExitCode::from(2),
+    }
+}
+
+#[tokio::main]
+async fn main() -> ExitCode {
+    let cli = Cli::parse();
+    let started = Instant::now();
+    let cores = cores_available();
+    let use_daemon = !cli.no_daemon;
+
+    match cli.command {
+        Commands::Search(args) => {
+            let yt_conc = youtube_concurrency(cores);
+            let ext_conc = external_concurrency(cores);
+            let payload = serde_json::json!({
+                "query": args.query,
+                "limit": args.limit,
+                "enrich": args.enrich,
+                "concurrency": yt_conc,
+            });
+
+            match daemon::call_worker("search", &payload, use_daemon, cli.ttl).await {
+                Ok(wres) => {
+                    let mut diagnostics = wres.diagnostics;
+                    let parsed: Result<WorkerSearchResponse, _> =
+                        serde_json::from_value(wres.value);
+                    match parsed {
+                        Ok(resp) if resp.ok => {
+                            for err in &resp.item_errors {
+                                diagnostics.push(map_item_error(err));
+                            }
+                            let enriched_ids: Vec<String> = resp
+                                .videos
+                                .iter()
+                                .filter(|v| v.enriched)
+                                .map(|v| v.id.clone())
+                                .collect();
+                            let http = external::build_http_client();
+                            let (ryd_map, ryd_diag) =
+                                external::fetch_ryd_batch(&http, &enriched_ids, ext_conc).await;
+                            if let Some(d) = ryd_diag {
+                                diagnostics.push(d);
+                            }
+
+                            let ranked = pipeline::enrich_and_rank_videos(resp.videos, &ryd_map, true);
+                            let enriched_count = ranked.iter().filter(|v| v.enriched).count();
+                            let total_found = ranked.len();
+                            let status = if total_found == 0 {
+                                Status::Error
+                            } else if diagnostics.is_empty() {
+                                Status::Ok
+                            } else {
+                                Status::Partial
+                            };
+
+                            let out = SearchOutput {
+                                query: args.query,
+                                total_found,
+                                enriched_count,
+                                videos: ranked,
+                            };
+                            let env = Envelope {
+                                status,
+                                data: out,
+                                diagnostics,
+                                meta: make_meta(wres.daemon_warm, started, cores),
+                            };
+                            if cli.json {
+                                emit_json(&env);
+                            } else {
+                                println!(
+                                    "Query: {} ({} found, {} enriched, {}ms, warm={})",
+                                    env.data.query,
+                                    env.data.total_found,
+                                    env.data.enriched_count,
+                                    env.meta.elapsed_ms,
+                                    env.meta.daemon_warm
+                                );
+                                for (i, v) in env.data.videos.iter().enumerate() {
+                                    let approval = v
+                                        .approval_ratio
+                                        .map(|a| format!("{:.1}%", a * 100.0))
+                                        .unwrap_or_else(|| "-".to_string());
+                                    println!(
+                                        "{:>2}. [{:>5.1}] {} | {} | {} | {} | views={} | ok={} | {}",
+                                        i + 1,
+                                        v.quality_score,
+                                        v.id,
+                                        format_duration(v.duration_s),
+                                        v.upload_date.as_deref().unwrap_or("-"),
+                                        v.channel,
+                                        v.view_count.unwrap_or(0),
+                                        approval,
+                                        v.title
+                                    );
+                                }
+                                for d in &env.diagnostics {
+                                    eprintln!("[{}] {}", d.code, d.summary);
+                                }
+                            }
+                            exit_for_status(status)
+                        }
+                        Ok(resp) => {
+                            let detail = resp
+                                .error_message
+                                .unwrap_or_else(|| "unknown error".to_string());
+                            let diag = match resp.error_kind.as_deref() {
+                                Some("rate_limited") => Diagnostic::youtube_rate_limited(&detail),
+                                _ => Diagnostic::youtube_extraction_failed(&detail),
+                            };
+                            diagnostics.push(diag);
+                            let env = Envelope {
+                                status: Status::Error,
+                                data: SearchOutput {
+                                    query: args.query,
+                                    total_found: 0,
+                                    enriched_count: 0,
+                                    videos: Vec::new(),
+                                },
+                                diagnostics,
+                                meta: make_meta(wres.daemon_warm, started, cores),
+                            };
+                            if cli.json {
+                                emit_json(&env);
+                            } else {
+                                for d in &env.diagnostics {
+                                    eprintln!("[{}] {}", d.code, d.summary);
+                                }
+                            }
+                            ExitCode::from(2)
+                        }
+                        Err(e) => {
+                            diagnostics.push(Diagnostic::youtube_extraction_failed(&e.to_string()));
+                            let env = Envelope {
+                                status: Status::Error,
+                                data: SearchOutput {
+                                    query: args.query,
+                                    total_found: 0,
+                                    enriched_count: 0,
+                                    videos: Vec::new(),
+                                },
+                                diagnostics,
+                                meta: make_meta(wres.daemon_warm, started, cores),
+                            };
+                            if cli.json {
+                                emit_json(&env);
+                            } else {
+                                eprintln!("Decode error: {e}");
+                            }
+                            ExitCode::from(2)
+                        }
+                    }
+                }
+                Err(e) => {
+                    let env = Envelope {
+                        status: Status::Error,
+                        data: SearchOutput {
+                            query: args.query,
+                            total_found: 0,
+                            enriched_count: 0,
+                            videos: Vec::new(),
+                        },
+                        diagnostics: vec![Diagnostic::youtube_extraction_failed(&e.to_string())],
+                        meta: make_meta(false, started, cores),
+                    };
+                    if cli.json {
+                        emit_json(&env);
+                    } else {
+                        eprintln!("Search failed: {e}");
+                    }
+                    ExitCode::from(2)
+                }
+            }
+        }
+
+        Commands::Inspect(args) => {
+            let ids: Vec<String> = args
+                .ids
+                .iter()
+                .map(|s| pipeline::extract_video_id(s))
+                .collect();
+            let yt_conc = youtube_concurrency(cores);
+            let ext_conc = external_concurrency(cores);
+            let payload = serde_json::json!({
+                "ids": ids,
+                "comments": args.comments,
+                "concurrency": yt_conc,
+            });
+            let http = external::build_http_client();
+            let (worker_res, ryd_res) = tokio::join!(
+                daemon::call_worker("inspect", &payload, use_daemon, cli.ttl),
+                external::fetch_ryd_batch(&http, &ids, ext_conc)
+            );
+            let (ryd_map, ryd_diag) = ryd_res;
+
+            match worker_res {
+                Ok(wres) => {
+                    let mut diagnostics = wres.diagnostics;
+                    if let Some(d) = ryd_diag {
+                        diagnostics.push(d);
+                    }
+                    match serde_json::from_value::<WorkerInspectResponse>(wres.value) {
+                        Ok(resp) => {
+                            for err in &resp.item_errors {
+                                diagnostics.push(map_item_error(err));
+                            }
+                            let videos =
+                                pipeline::enrich_and_rank_videos(resp.videos, &ryd_map, false);
+                            let status = if videos.is_empty() && !ids.is_empty() {
+                                Status::Error
+                            } else if diagnostics.is_empty() {
+                                Status::Ok
+                            } else {
+                                Status::Partial
+                            };
+                            let env = Envelope {
+                                status,
+                                data: InspectOutput { videos },
+                                diagnostics,
+                                meta: make_meta(wres.daemon_warm, started, cores),
+                            };
+                            if cli.json {
+                                emit_json(&env);
+                            } else {
+                                for v in &env.data.videos {
+                                    println!(
+                                        "{} | {} | {} | chapters={} | comments={} | {}",
+                                        v.id,
+                                        format_duration(v.duration_s),
+                                        v.channel,
+                                        v.chapters_count,
+                                        v.top_comments.len(),
+                                        v.title
+                                    );
+                                }
+                                for d in &env.diagnostics {
+                                    eprintln!("[{}] {}", d.code, d.summary);
+                                }
+                            }
+                            exit_for_status(status)
+                        }
+                        Err(e) => {
+                            diagnostics.push(Diagnostic::youtube_extraction_failed(&e.to_string()));
+                            let env = Envelope {
+                                status: Status::Error,
+                                data: InspectOutput { videos: Vec::new() },
+                                diagnostics,
+                                meta: make_meta(wres.daemon_warm, started, cores),
+                            };
+                            if cli.json {
+                                emit_json(&env);
+                            } else {
+                                eprintln!("Decode error: {e}");
+                            }
+                            ExitCode::from(2)
+                        }
+                    }
+                }
+                Err(e) => {
+                    let env = Envelope {
+                        status: Status::Error,
+                        data: InspectOutput { videos: Vec::new() },
+                        diagnostics: vec![Diagnostic::youtube_extraction_failed(&e.to_string())],
+                        meta: make_meta(false, started, cores),
+                    };
+                    if cli.json {
+                        emit_json(&env);
+                    } else {
+                        eprintln!("Inspect failed: {e}");
+                    }
+                    ExitCode::from(2)
+                }
+            }
+        }
+
+        Commands::Transcript(args) => {
+            let ids: Vec<String> = args
+                .ids
+                .iter()
+                .map(|s| pipeline::extract_video_id(s))
+                .collect();
+            let langs: Vec<String> = args
+                .lang
+                .split(',')
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+                .collect();
+            let yt_conc = youtube_concurrency(cores);
+            let ext_conc = external_concurrency(cores);
+            let strip_sponsors = !args.keep_sponsors;
+            let payload = serde_json::json!({
+                "ids": ids,
+                "langs": langs,
+                "concurrency": yt_conc,
+            });
+            let http = external::build_http_client();
+            let (worker_res, sb_res) = tokio::join!(
+                daemon::call_worker("transcript", &payload, use_daemon, cli.ttl),
+                async {
+                    if strip_sponsors {
+                        external::fetch_sponsorblock_batch(&http, &ids, ext_conc).await
+                    } else {
+                        (std::collections::HashMap::new(), None)
+                    }
+                }
+            );
+            let (sb_map, sb_diag) = sb_res;
+
+            match worker_res {
+                Ok(wres) => {
+                    let mut diagnostics = wres.diagnostics;
+                    if let Some(d) = sb_diag {
+                        diagnostics.push(d);
+                    }
+                    match serde_json::from_value::<WorkerTranscriptResponse>(wres.value) {
+                        Ok(resp) => {
+                            for item in &resp.items {
+                                if !item.ok {
+                                    let msg = item
+                                        .error_message
+                                        .as_deref()
+                                        .unwrap_or("unknown error");
+                                    let diag = match item.error_kind.as_deref() {
+                                        Some("not_available") => {
+                                            Diagnostic::transcript_not_available(&item.id)
+                                        }
+                                        Some("video_unavailable") => {
+                                            Diagnostic::video_unavailable(&item.id)
+                                        }
+                                        Some("rate_limited") => {
+                                            Diagnostic::youtube_rate_limited(msg)
+                                        }
+                                        _ => Diagnostic::transcript_backend_failed(&item.id, msg),
+                                    };
+                                    diagnostics.push(diag);
+                                }
+                            }
+                            let processed = pipeline::process_transcripts_parallel(
+                                resp.items,
+                                &sb_map,
+                                strip_sponsors,
+                                args.offset,
+                                args.max_chars,
+                            );
+                            let any_ok = processed.iter().any(|t| t.ok);
+                            let status = if !any_ok && !ids.is_empty() {
+                                Status::Error
+                            } else if diagnostics.is_empty() {
+                                Status::Ok
+                            } else {
+                                Status::Partial
+                            };
+                            let env = Envelope {
+                                status,
+                                data: TranscriptOutput {
+                                    transcripts: processed,
+                                },
+                                diagnostics,
+                                meta: make_meta(wres.daemon_warm, started, cores),
+                            };
+                            if cli.json {
+                                emit_json(&env);
+                            } else {
+                                for t in &env.data.transcripts {
+                                    println!(
+                                        "=== {} ({}, {}, sponsors_stripped={} / {:.1}s, {}/{} chars) ===",
+                                        t.id,
+                                        t.language.as_deref().unwrap_or("-"),
+                                        t.source,
+                                        t.sponsors_stripped_count,
+                                        t.sponsors_stripped_seconds,
+                                        t.returned_chars,
+                                        t.total_chars
+                                    );
+                                    println!("{}\n", t.text);
+                                }
+                                for d in &env.diagnostics {
+                                    eprintln!("[{}] {}", d.code, d.summary);
+                                }
+                            }
+                            exit_for_status(status)
+                        }
+                        Err(e) => {
+                            diagnostics
+                                .push(Diagnostic::transcript_backend_failed("*", &e.to_string()));
+                            let env = Envelope {
+                                status: Status::Error,
+                                data: TranscriptOutput {
+                                    transcripts: Vec::new(),
+                                },
+                                diagnostics,
+                                meta: make_meta(wres.daemon_warm, started, cores),
+                            };
+                            if cli.json {
+                                emit_json(&env);
+                            } else {
+                                eprintln!("Decode error: {e}");
+                            }
+                            ExitCode::from(2)
+                        }
+                    }
+                }
+                Err(e) => {
+                    let env = Envelope {
+                        status: Status::Error,
+                        data: TranscriptOutput {
+                            transcripts: Vec::new(),
+                        },
+                        diagnostics: vec![Diagnostic::transcript_backend_failed(
+                            "*",
+                            &e.to_string(),
+                        )],
+                        meta: make_meta(false, started, cores),
+                    };
+                    if cli.json {
+                        emit_json(&env);
+                    } else {
+                        eprintln!("Transcript failed: {e}");
+                    }
+                    ExitCode::from(2)
+                }
+            }
+        }
+
+        Commands::Daemon(dargs) => match dargs.action {
+            DaemonAction::Status => {
+                let st = daemon::daemon_status().await;
+                let warm = st.running;
+                let env = Envelope {
+                    status: Status::Ok,
+                    data: st,
+                    diagnostics: Vec::new(),
+                    meta: make_meta(warm, started, cores),
+                };
+                if cli.json {
+                    emit_json(&env);
+                } else if env.data.running {
+                    println!(
+                        "Daemon running (pid={}, port={}, uptime={}s, idle={}s/{}s, cache={})",
+                        env.data.pid.unwrap_or(0),
+                        env.data.port.unwrap_or(0),
+                        env.data.uptime_s.unwrap_or(0.0),
+                        env.data.idle_s.unwrap_or(0.0),
+                        env.data.ttl_s.unwrap_or(0.0),
+                        env.data.cache_entries.unwrap_or(0)
+                    );
+                } else {
+                    println!("Daemon not running");
+                }
+                ExitCode::SUCCESS
+            }
+            DaemonAction::Stop => {
+                let stopped = daemon::daemon_stop().await;
+                let st = daemon::daemon_status().await;
+                let env = Envelope {
+                    status: Status::Ok,
+                    data: serde_json::json!({ "stopped": stopped, "running": st.running }),
+                    diagnostics: Vec::new(),
+                    meta: make_meta(false, started, cores),
+                };
+                if cli.json {
+                    emit_json(&env);
+                } else if stopped {
+                    println!("Daemon stopped cleanly");
+                } else {
+                    println!("Daemon was not running");
+                }
+                ExitCode::SUCCESS
+            }
+            DaemonAction::Warm => match daemon::ensure_daemon(cli.ttl).await {
+                Ok((_, warm)) => {
+                    let st = daemon::daemon_status().await;
+                    let env = Envelope {
+                        status: Status::Ok,
+                        data: st,
+                        diagnostics: Vec::new(),
+                        meta: make_meta(warm, started, cores),
+                    };
+                    if cli.json {
+                        emit_json(&env);
+                    } else {
+                        println!(
+                            "Daemon ready (warm={}, pid={}, port={})",
+                            warm,
+                            env.data.pid.unwrap_or(0),
+                            env.data.port.unwrap_or(0)
+                        );
+                    }
+                    ExitCode::SUCCESS
+                }
+                Err(e) => {
+                    let env = Envelope {
+                        status: Status::Error,
+                        data: daemon::daemon_status().await,
+                        diagnostics: vec![Diagnostic::daemon_fallback(&e.to_string())],
+                        meta: make_meta(false, started, cores),
+                    };
+                    if cli.json {
+                        emit_json(&env);
+                    } else {
+                        eprintln!("Failed to warm daemon: {e}");
+                    }
+                    ExitCode::from(2)
+                }
+            },
+        },
+
+        Commands::InstallSkill(args) => match skill::install_skill(args.path.as_deref()) {
+            Ok(out) => {
+                let env = Envelope {
+                    status: Status::Ok,
+                    data: out,
+                    diagnostics: Vec::new(),
+                    meta: make_meta(false, started, cores),
+                };
+                if cli.json {
+                    emit_json(&env);
+                } else {
+                    println!(
+                        "Installed SKILL.md v{} ({} bytes) -> {}",
+                        env.data.version, env.data.bytes_written, env.data.path
+                    );
+                }
+                ExitCode::SUCCESS
+            }
+            Err(e) => {
+                let env = Envelope {
+                    status: Status::Error,
+                    data: SkillInstallOutput {
+                        path: String::new(),
+                        version: env!("CARGO_PKG_VERSION").to_string(),
+                        bytes_written: 0,
+                    },
+                    diagnostics: vec![Diagnostic {
+                        component: "skill".to_string(),
+                        code: "SKILL_INSTALL_FAILED".to_string(),
+                        severity: models::Severity::Error,
+                        summary: format!("No se pudo escribir SKILL.md: {e}"),
+                        agent_guidance: "Verifica permisos del directorio de skills e intenta con --path.".to_string(),
+                        user_notice: format!("Falló la instalación del Skill de ytfind: {e}"),
+                    }],
+                    meta: make_meta(false, started, cores),
+                };
+                if cli.json {
+                    emit_json(&env);
+                } else {
+                    eprintln!("Install skill failed: {e}");
+                }
+                ExitCode::from(2)
+            }
+        },
+
+        Commands::Skill => {
+            println!("{}", skill::render_skill_markdown());
+            ExitCode::SUCCESS
+        }
+
+        Commands::UpdateDeps => match daemon::update_deps(cli.ttl).await {
+            Ok((versions, restarted)) => {
+                let env = Envelope {
+                    status: Status::Ok,
+                    data: UpdateDepsOutput {
+                        updated: true,
+                        versions,
+                        daemon_restarted: restarted,
+                    },
+                    diagnostics: Vec::new(),
+                    meta: make_meta(restarted, started, cores),
+                };
+                if cli.json {
+                    emit_json(&env);
+                } else {
+                    println!(
+                        "Dependencies updated: {} (daemon_restarted={})",
+                        env.data.versions, env.data.daemon_restarted
+                    );
+                }
+                ExitCode::SUCCESS
+            }
+            Err(e) => {
+                let env = Envelope {
+                    status: Status::Error,
+                    data: UpdateDepsOutput {
+                        updated: false,
+                        versions: serde_json::Value::Null,
+                        daemon_restarted: false,
+                    },
+                    diagnostics: vec![Diagnostic::youtube_extraction_failed(&e.to_string())],
+                    meta: make_meta(false, started, cores),
+                };
+                if cli.json {
+                    emit_json(&env);
+                } else {
+                    eprintln!("Update deps failed: {e}");
+                }
+                ExitCode::from(2)
+            }
+        },
+
+        Commands::Doctor => {
+            let py_ready = daemon::worker_python_path()
+                .map(|p| p.exists())
+                .unwrap_or(false);
+            let http = external::build_http_client();
+            let (st, versions, (ryd_ok, sb_ok)) = tokio::join!(
+                daemon::daemon_status(),
+                daemon::probe_versions(),
+                external::probe_external_health(&http)
+            );
+            let skill_path = skill::resolve_skill_file(None)
+                .map(|p| p)
+                .unwrap_or_default();
+            let skill_installed = skill_path.exists();
+            let skill_ver = skill::read_installed_skill_version(&skill_path);
+            let bin_ver = env!("CARGO_PKG_VERSION").to_string();
+            let skill_in_sync = skill_ver.as_deref() == Some(bin_ver.as_str());
+
+            let mut diagnostics = Vec::new();
+            if !skill_installed || !skill_in_sync {
+                diagnostics.push(Diagnostic {
+                    component: "skill".to_string(),
+                    code: "SKILL_OUT_OF_SYNC".to_string(),
+                    severity: models::Severity::Warning,
+                    summary: format!(
+                        "El SKILL.md instalado ({}) no coincide con ytfind v{bin_ver}.",
+                        skill_ver.as_deref().unwrap_or("ausente")
+                    ),
+                    agent_guidance: "Ejecuta 'ytfind install-skill' para sincronizar el Skill con el binario actual.".to_string(),
+                    user_notice: "El Skill de YouTube está desactualizado respecto a la versión de ytfind.".to_string(),
+                });
+            }
+            if !ryd_ok {
+                diagnostics.push(Diagnostic::ryd_unavailable("health probe failed"));
+            }
+            if !sb_ok {
+                diagnostics.push(Diagnostic::sponsorblock_unavailable("health probe failed"));
+            }
+            let status = if !py_ready {
+                Status::Error
+            } else if diagnostics.is_empty() {
+                Status::Ok
+            } else {
+                Status::Partial
+            };
+            let out = DoctorOutput {
+                binary_version: bin_ver,
+                worker_venv_ready: py_ready,
+                worker_versions: versions,
+                daemon_running: st.running,
+                skill_path: skill_path.to_string_lossy().to_string(),
+                skill_installed,
+                skill_version: skill_ver,
+                skill_in_sync,
+                ryd_reachable: ryd_ok,
+                sponsorblock_reachable: sb_ok,
+            };
+            let env = Envelope {
+                status,
+                data: out,
+                diagnostics,
+                meta: make_meta(st.running, started, cores),
+            };
+            if cli.json {
+                emit_json(&env);
+            } else {
+                println!("ytfind v{}", env.data.binary_version);
+                println!("  worker_venv_ready : {}", env.data.worker_venv_ready);
+                println!("  worker_versions   : {}", env.data.worker_versions);
+                println!("  daemon_running    : {}", env.data.daemon_running);
+                println!(
+                    "  skill             : {} (ver={}, in_sync={})",
+                    env.data.skill_path,
+                    env.data.skill_version.as_deref().unwrap_or("-"),
+                    env.data.skill_in_sync
+                );
+                println!("  ryd_reachable     : {}", env.data.ryd_reachable);
+                println!("  sponsorblock      : {}", env.data.sponsorblock_reachable);
+            }
+            exit_for_status(status)
+        }
+    }
+}
