@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "query_id": "S2",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "spUNpyF58BY",
+      "url": "https://www.youtube.com/watch?v=spUNpyF58BY",
+      "title": "But what is the Fourier Transform?  A visual introduction.",
+      "channel": "3Blue1Brown",
+      "upload_date": "2018-01-26",
+      "duration_s": 1182,
+      "level": "intermediate",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Starts from combined sound waves (such as musical notes layered together) and asks how to decompose a messy time-domain signal into its pure constituent frequencies.",
+          "timestamp": null
+        },
+        {
+          "claim": "Introduces the visual winding machine, wrapping a signal around a circle at varying frequencies and tracking its center of mass to detect frequency spikes.",
+          "timestamp": null
+        },
+        {
+          "claim": "Translates the winding geometry directly into Euler's formula and the complex-exponential integral of the continuous Fourier transform.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "The benchmark visual introduction: Grant Sanderson derives the exact Fourier integral honestly from a geometric winding-machine intuition, grounded directly in combining and separating audio waves."
+    },
+    {
+      "rank": 2,
+      "video_id": "Nmp6ffuQSdI",
+      "url": "https://www.youtube.com/watch?v=Nmp6ffuQSdI",
+      "title": "I never understood why everything is built from sine waves...until now! (Fourier Transforms)",
+      "channel": "FloatHeadPhysics",
+      "upload_date": "2026-08-28",
+      "duration_s": 2236,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Explains both Fourier series and Fourier transforms with emphasis on why periodic and non-periodic signals naturally break down into sine waves.",
+          "timestamp": null
+        },
+        {
+          "claim": "Connects harmonic analysis to underlying physical laws, including wave behavior and the heat equation, illustrating why sine waves appear throughout science.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Best physics-first complement to 3Blue1Brown: goes deeper (37 min) into why sine waves are the natural building blocks of physical systems, heat flow, and signals rather than just showing the transform formula."
+    },
+    {
+      "rank": 3,
+      "video_id": "nmgFG7PUHfo",
+      "url": "https://www.youtube.com/watch?v=nmgFG7PUHfo",
+      "title": "The Most Underrated Algorithm",
+      "channel": "Veritasium",
+      "upload_date": "2022-11-03",
+      "duration_s": 1593,
+      "level": "mixed",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Explains the Discrete Fourier Transform and how splitting even and odd indices yields the Fast Fourier Transform, cutting complexity from O(N^2) to O(N log N).",
+          "timestamp": null
+        },
+        {
+          "claim": "Connects Fourier analysis across science and engineering, from nuclear-test seismology and Gauss's asteroid tracking to audio processing, Wi-Fi, 5G, and medical imaging.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Best answer to why the Fourier transform appears everywhere in modern science and audio, bridging DFT math, FFT efficiency, and compelling real-world history without hiding the core algorithm."
+    }
+  ],
+  "notes": "ytfind-cli flat search succeeded; YouTube rate-limited per-video enrichment and transcripts (anti-bot), so verified_via_transcript=false and timestamps=null. Upload dates cross-checked via web search."
+}

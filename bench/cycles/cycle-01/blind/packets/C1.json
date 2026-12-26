@@ -1,0 +1,167 @@
+{
+  "query_id": "C1",
+  "category": "consumer",
+  "prompt": "Find an honest, measurement-driven review of active noise-canceling headphones or studio monitors that cuts through affiliate hype and sponsored talking points.",
+  "candidates": [
+    {
+      "label": "Candidate_A",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "C1",
+        "arm": "Candidate_A",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "JkHNhSRDqqw",
+            "url": "https://www.youtube.com/watch?v=JkHNhSRDqqw",
+            "title": "Genelec 8050B Speaker Review (and how to read speaker measurements)",
+            "channel": "Audio Science Review",
+            "upload_date": null,
+            "duration_s": 2456,
+            "level": "intermediate",
+            "style": "deep_dive",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Technical review and listening test of the Genelec 8050B powered studio monitor using Klippel Near-Field Scanner data, paired with a walkthrough of how to read speaker measurements.",
+                "timestamp": null
+              },
+              {
+                "claim": "Evaluates linearity, off-axis directivity matching the on-axis response, and SPL/distortion limits, noting best use at low-to-medium listening distances or with subwoofers for high output.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Non-sponsored, measurement-first studio monitor review using Klippel NFS data that also teaches viewers how to interpret spinorama and directivity graphs so they can spot marketing hype themselves."
+          },
+          {
+            "rank": 2,
+            "video_id": "zv5SRa6M8f0",
+            "url": "https://www.youtube.com/watch?v=zv5SRa6M8f0",
+            "title": "Sony WH1000XM6 vs EVERYTHING",
+            "channel": "The Headphone Show",
+            "upload_date": "2025-06-15",
+            "duration_s": 1178,
+            "level": "mixed",
+            "style": "review",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Explains why active wireless ANC headphones are difficult to test and measure consistently compared with passive headphones, addressing measurement methodology directly.",
+                "timestamp": null
+              },
+              {
+                "claim": "Calls out muddy stock tuning on the Sony WH-1000XM6, walks through an updated custom 10-band EQ profile, and compares it against Bose QC Ultra, Apple AirPods Max, Sennheiser, Focal, and other models.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Honest, measurement-backed ANC headphone shootout that resists flagship launch hype by criticizing stock tuning, detailing ANC testing pitfalls, and benchmarking against major rivals and passive sets."
+          },
+          {
+            "rank": 3,
+            "video_id": "sDD4zEfZdnY",
+            "url": "https://www.youtube.com/watch?v=sDD4zEfZdnY",
+            "title": "The BEST (sounding) Premium Wireless Headphones",
+            "channel": "crinacle",
+            "upload_date": "2026-02-14",
+            "duration_s": 983,
+            "level": "mixed",
+            "style": "review",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Video credits independent measurement outlets The Headphone Show, SoundGuys, and RTINGS Audio for cross-referenced acoustic and wireless testing data.",
+                "timestamp": null
+              },
+              {
+                "claim": "Evaluates sound quality across premium wireless and ANC headphones—including the Sennheiser HDB 630 alongside Sony, Apple, and Bose competitors—from an objective tuning perspective.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Strong multi-brand wireless/ANC sound-quality comparison that cross-references independent measurement labs (RTINGS, SoundGuys, The Headphone Show) instead of repeating sponsored talking points."
+          }
+        ],
+        "notes": "ytfind-cli search supplied exact IDs, titles, channels, and durations. yt-dlp enrichment and transcript calls hit YOUTUBE_RATE_LIMITED (bot check from this IP), so verified_via_transcript is false and timestamps are null. Upload dates for rank 2 and 3 and companion technical summaries were corroborated via web search; rank 1 YouTube upload date left null."
+      }
+    },
+    {
+      "label": "Candidate_B",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "C1",
+        "arm": "Candidate_B",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "FfWijCRMUHI",
+            "url": "https://www.youtube.com/watch?v=FfWijCRMUHI",
+            "title": "Genelec 8361A: Amazing Powered Speaker!",
+            "channel": "Audio Science Review",
+            "upload_date": "2021-11-13",
+            "duration_s": 1063,
+            "level": "advanced",
+            "style": "review",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Presents Klippel Near-Field Scanner measurements showing flat on-axis response (+/-1.8 dB from 300 Hz to 5 kHz) and deep bass extension (~30.8 Hz at -6 dB).",
+                "timestamp": null
+              },
+              {
+                "claim": "Evaluates coaxial point-source directivity, built-in DSP room correction, and low distortion at high playback levels rather than marketing talking points.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Independent, measurement-driven studio monitor review by Audio Science Review backed by Klippel anechoic spinorama and distortion data, setting an objective benchmark without affiliate hype."
+          },
+          {
+            "rank": 2,
+            "video_id": "BexMcyrxPq0",
+            "url": "https://www.youtube.com/watch?v=BexMcyrxPq0",
+            "title": "Edifier MR4 Powered Studio Monitors Review",
+            "channel": "Erin's Audio Corner",
+            "upload_date": "2022-01-12",
+            "duration_s": 4702,
+            "level": "intermediate",
+            "style": "review",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Tests budget 2-way powered monitors on a Klippel Near-Field Scanner, exposing a 2-4 kHz crossover dip and minor midrange resonances alongside wide horizontal dispersion.",
+                "timestamp": null
+              },
+              {
+                "claim": "Quantifies practical limits including ~65-70 Hz bass extension and compression/distortion when pushed loud, contrasting real data with budget-speaker marketing claims.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Long-form, candid Klippel-based review of affordable desktop studio monitors that clearly highlights both acoustic compromises and genuine value instead of repeating promotional copy."
+          },
+          {
+            "rank": 3,
+            "video_id": "u4svKONAmTo",
+            "url": "https://www.youtube.com/watch?v=u4svKONAmTo",
+            "title": "Sony WH-1000XM6 Review: The Audiophile Perspective",
+            "channel": "Recording Now",
+            "upload_date": "2025-05-23",
+            "duration_s": 1666,
+            "level": "mixed",
+            "style": "review",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Reviews Sony's flagship ANC headphones from an audio-focused perspective covering comfort, build quality, active noise cancellation, battery life, and sound quality.",
+                "timestamp": null
+              },
+              {
+                "claim": "Compares the WH-1000XM6 directly against the XM4/XM5 and rivals including AirPods Max, Bose QuietComfort Ultra, Sonos Ace, and Sennheiser Momentum 4.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Addresses the ANC headphones angle of the query with an in-depth audiophile-oriented comparison against major competitors, complementing the two Klippel-measured studio monitor reviews."
+          }
+        ],
+        "notes": "Baseline web search only (no YouTube CLI tools or transcripts). Video IDs verified against YouTube URL search results; timestamps omitted as unverified."
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "query_id": "R1",
+  "winner_label": "Candidate_C",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.0,
+      "depth_evidence": 9.5,
+      "diversity": 9.1,
+      "anti_clickbait": 8.5,
+      "overall": 9.0
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 6.8,
+      "depth_evidence": 6.6,
+      "diversity": 6.5,
+      "anti_clickbait": 7.5,
+      "overall": 6.8
+    },
+    {
+      "label": "Candidate_C",
+      "relevance": 9.4,
+      "depth_evidence": 9.2,
+      "diversity": 9.2,
+      "anti_clickbait": 8.9,
+      "overall": 9.2
+    }
+  ],
+  "rationale": "Candidate_C provides three May 2026 transcript-verified videos covering tokamak scaling limits, DOE-validated HTS magnets with updated 2033/2039 ITER timelines, and Max Planck stellarator research without stale timelines or startup-investor conflicts. Candidate_A offers exceptional timestamped physics detail and transparent disclosures but includes an early-2025 video with an outdated ITER estimate and an investor-hosted startup tour, while Candidate_B relies heavily on older 2023-2024 lectures from a duplicated channel."
+}

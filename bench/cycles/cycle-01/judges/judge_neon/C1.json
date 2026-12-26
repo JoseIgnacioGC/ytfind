@@ -1,0 +1,23 @@
+{
+  "query_id": "C1",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.0,
+      "depth_evidence": 8.0,
+      "diversity": 9.0,
+      "anti_clickbait": 8.8,
+      "overall": 8.7
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.3,
+      "depth_evidence": 8.5,
+      "diversity": 8.5,
+      "anti_clickbait": 8.4,
+      "overall": 8.4
+    }
+  ],
+  "rationale": "Candidate_A delivers measurement-driven, hype-resistant picks across both studio monitors (Audio Science Review plus how to read Klippel graphs) and ANC headphones (The Headphone Show and crinacle referencing independent labs). Candidate_B cites sharper Klippel figures for its two studio monitor picks, but its ANC pick is more subjective than measurement-backed."
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "R1",
+  "arm": "baseline",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "jI5K7PCiW3Y",
+      "url": "https://www.youtube.com/watch?v=jI5K7PCiW3Y",
+      "title": "The latest developments in fusion energy – with the UKAEA",
+      "channel": "The Royal Institution",
+      "upload_date": "2024-04-16",
+      "duration_s": 7175,
+      "level": "mixed",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Hosted by The Royal Institution in partnership with the UK Atomic Energy Authority (UKAEA), surveying major fusion programs.",
+          "timestamp": null
+        },
+        {
+          "claim": "Covers JET plasma physics, tritium experiments, and AI/machine learning methods for avoiding plasma disruptions.",
+          "timestamp": null
+        },
+        {
+          "claim": "Examines ITER engineering challenges, cryogenic systems, large-scale assembly, and NIF inertial confinement milestones.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Most authoritative, deeply sourced lecture combining UKAEA specialists on JET, ITER, and NIF to explain current fusion progress and major engineering hurdles."
+    },
+    {
+      "rank": 2,
+      "video_id": "kgqnS4UzMXU",
+      "url": "https://www.youtube.com/watch?v=kgqnS4UzMXU",
+      "title": "Fusion News - Top Stories of 2026",
+      "channel": "Fusion Industry Association",
+      "upload_date": "2026-12-23",
+      "duration_s": null,
+      "level": "intermediate",
+      "style": "review",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Year-in-review by the Fusion Industry Association covering 2026 milestones across CFS, Proxima Fusion, Helion Energy, and laser fusion.",
+          "timestamp": null
+        },
+        {
+          "claim": "Covers China's EAST tokamak breaking theoretical plasma density limits and major 2026 private financing rounds.",
+          "timestamp": null
+        },
+        {
+          "claim": "Features FIA CEO Andrew Holland addressing global regulatory trends, government policies, and commercial supply chain challenges.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Most recent industry synthesis from the Fusion Industry Association, capturing 2026 research breakthroughs, funding, policy, and supply chain bottlenecks."
+    },
+    {
+      "rank": 3,
+      "video_id": "zYjiNj9E4h8",
+      "url": "https://www.youtube.com/watch?v=zYjiNj9E4h8",
+      "title": "Could nuclear fusion energy power the future? – with Melanie Windridge",
+      "channel": "The Royal Institution",
+      "upload_date": "2023-06-15",
+      "duration_s": 3523,
+      "level": "mixed",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Royal Institution lecture by plasma physicist Dr. Melanie Windridge explaining fusion's shift from physics toward an engineering era.",
+          "timestamp": null
+        },
+        {
+          "claim": "Covers tokamak magnetic confinement, high-temperature superconducting magnets, thermal loads, and plasma-facing materials.",
+          "timestamp": null
+        },
+        {
+          "claim": "Discusses deuterium-tritium fuel cycle physics and operational challenges for reaching net energy gain.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Clear, expert-led lecture linking tokamak fundamentals directly to the magnet, materials, and tritium engineering bottlenecks facing commercial fusion."
+    }
+  ],
+  "notes": "Baseline search_web results only; no YouTube CLI tools or transcript access used."
+}

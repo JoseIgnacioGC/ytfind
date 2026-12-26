@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "I1",
+  "arm": "baseline",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "Q8Fkpi18QXU",
+      "url": "https://www.youtube.com/watch?v=Q8Fkpi18QXU",
+      "title": "Terence Tao – How the world's top mathematician uses AI",
+      "channel": "Dwarkesh Patel",
+      "upload_date": "2026-03-20",
+      "duration_s": 5024,
+      "level": "mixed",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Terence Tao explains that AI makes hypothesis generation nearly free, shifting the main bottleneck in mathematics and science from generating ideas to verifying them and filtering out flawed or hallucinated arguments.",
+          "timestamp": null
+        },
+        {
+          "claim": "Tao compares scientific discovery to Kepler cycling through flawed hypotheses using Tycho Brahe's data, illustrating why human judgment and formal verification remain central alongside automated tools.",
+          "timestamp": null
+        },
+        {
+          "claim": "He describes using AI practically for coding, plotting, and literature review while explaining why frontier mathematical proofs still depend on human intuition and frameworks like Lean.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "A focused, grounded interview with Fields Medalist Terence Tao directly addressing how computers and AI alter mathematical discovery, verification bottlenecks, and day-to-day research workflows."
+    },
+    {
+      "rank": 2,
+      "video_id": "FapDpeOoumA",
+      "url": "https://www.youtube.com/watch?v=FapDpeOoumA",
+      "title": "AI Formalized Fermat's Last Theorem. Now What? | Kevin Buzzard | aboutlogic #26",
+      "channel": "aboutlogic",
+      "upload_date": "2026-12-02",
+      "duration_s": 4199,
+      "level": "mixed",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Algebraic number theorist Kevin Buzzard responds to AI agents formalizing Fermat's Last Theorem in Lean and evaluates what massive machine-checked proofs mean for mathematicians' understanding.",
+          "timestamp": null
+        },
+        {
+          "claim": "He contrasts linear human-written papers with large non-linear formal proof libraries, noting why raw AI-generated Lean code cannot simply be dropped into Mathlib.",
+          "timestamp": null
+        },
+        {
+          "claim": "The conversation examines how PhD training, curiosity-driven research, and error-checking in mathematical literature must adapt as automated formalization scales up.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Kevin Buzzard has been a leading voice in formalizing mathematics in Lean; this episode sharply examines the gap between machine-verified proofs and human mathematical insight."
+    },
+    {
+      "rank": 3,
+      "video_id": "n4iX1vKXza8",
+      "url": "https://www.youtube.com/watch?v=n4iX1vKXza8",
+      "title": "Alex Kontorovich on the Wildest Year in Math History | The 3b1b Podcast",
+      "channel": "3Blue1Brown",
+      "upload_date": "2026-12-18",
+      "duration_s": 6848,
+      "level": "mixed",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Rutgers number theorist Alex Kontorovich joins Grant Sanderson to discuss how AI-assisted results and rapid auto-formalization are reshaping expectations in pure mathematics.",
+          "timestamp": null
+        },
+        {
+          "claim": "They explore how mathematicians inspect and trust AI-generated proofs via Lean formalizations, including major milestones involving Fermat's Last Theorem and quasi-Riemann hypothesis claims.",
+          "timestamp": null
+        },
+        {
+          "claim": "The episode reflects on what mathematicians should value going forward—human intuition, problem framing, and understanding—as mechanical proof steps become increasingly automated.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Hosted by Grant Sanderson, this candid long-form conversation captures a working number theorist's perspective on AI-assisted proofs, Lean verification, and shifting values in mathematical research."
+    }
+  ],
+  "notes": "Baseline arm using only web search; metadata sourced from search results and not verified via YouTube transcripts."
+}

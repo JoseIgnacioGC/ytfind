@@ -1,0 +1,23 @@
+{
+  "query_id": "M2",
+  "winner_label": "Candidate_B",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 8.0,
+      "depth_evidence": 7.5,
+      "diversity": 8.5,
+      "anti_clickbait": 8.8,
+      "overall": 7.9
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 9.5,
+      "depth_evidence": 8.8,
+      "diversity": 9.2,
+      "anti_clickbait": 9.5,
+      "overall": 9.3
+    }
+  ],
+  "rationale": "Candidate_B strongly answers the request for rigor with substantial, mysticism-free physics videos from IFT UAM-CSIC (EPR and Bell tests), Cuentos Cuánticos (postulational thermodynamics and entropy), and QuantumFracture (statistical mechanics). Candidate_A leans heavily on short beginner primers and omits durations for all three recommendations."
+}

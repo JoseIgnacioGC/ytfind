@@ -1,0 +1,31 @@
+{
+  "query_id": "C1",
+  "winner_label": "Candidate_C",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 8.0,
+      "depth_evidence": 7.4,
+      "diversity": 8.8,
+      "anti_clickbait": 7.6,
+      "overall": 7.9
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 9.2,
+      "depth_evidence": 8.2,
+      "diversity": 8.7,
+      "anti_clickbait": 9.3,
+      "overall": 8.8
+    },
+    {
+      "label": "Candidate_C",
+      "relevance": 9.1,
+      "depth_evidence": 8.9,
+      "diversity": 8.7,
+      "anti_clickbait": 8.9,
+      "overall": 8.9
+    }
+  ],
+  "rationale": "Candidate_C edges out Candidate_B by pairing three measurement-driven studio monitor and ANC headphone reviews with exact chapter durations in seconds, verified 0% sponsored segments, and transparent disclosure of an affiliate link on its third pick. Candidate_B is a very close runner-up with zero affiliate links across all three picks, while Candidate_A's ANC headphone pick lacks verifiable measurement rigor."
+}

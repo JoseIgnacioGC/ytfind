@@ -1,0 +1,23 @@
+{
+  "query_id": "M2",
+  "winner_label": "Candidate_B",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 8.2,
+      "depth_evidence": 7.4,
+      "diversity": 8.5,
+      "anti_clickbait": 8.8,
+      "overall": 8.1
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 9.5,
+      "depth_evidence": 8.6,
+      "diversity": 9.2,
+      "anti_clickbait": 9.6,
+      "overall": 9.2
+    }
+  ],
+  "rationale": "Candidate_B delivers substantially higher scientific rigor across three distinct Spanish physics channels, covering Bell's theorem and EPR experiments, a 31-minute postulational formulation of entropy, and Boltzmann statistical mechanics with verified substantial runtimes. Candidate_A leans on shorter introductory primers—including a 5-minute overview—and omits durations across all three picks."
+}

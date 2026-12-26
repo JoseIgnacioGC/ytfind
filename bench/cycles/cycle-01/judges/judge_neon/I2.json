@@ -1,0 +1,23 @@
+{
+  "query_id": "I2",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.5,
+      "depth_evidence": 8.2,
+      "diversity": 9.4,
+      "anti_clickbait": 9.2,
+      "overall": 9.1
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.3,
+      "depth_evidence": 8.5,
+      "diversity": 8.5,
+      "anti_clickbait": 8.8,
+      "overall": 8.5
+    }
+  ],
+  "rationale": "Candidate_A directly covers all three requested themes—inflation and central banking (Ben Bernanke), historical productivity data (Robert J. Gordon), and financial crises (Carmen Reinhart)—across purely academic and policy venues. Candidate_B provides rich evidence and strong historians, but omits productivity and leads with a global-currency history episode that is slightly less central to the requested topics."
+}

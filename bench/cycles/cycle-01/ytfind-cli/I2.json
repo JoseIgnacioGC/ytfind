@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "I2",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "9MSYPLDSMt0",
+      "url": "https://www.youtube.com/watch?v=9MSYPLDSMt0",
+      "title": "Barry Eichengreen on the History of Global Currencies | Macro Musings",
+      "channel": "Macro Musings with David Beckworth",
+      "upload_date": "2026-07-06",
+      "duration_s": 3682,
+      "level": "advanced",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Traces a 2,500-year history of cross-border currencies from 7th-century BC Lydia and Greece through Renaissance credit systems and Spanish silver.",
+          "timestamp": null
+        },
+        {
+          "claim": "Examines how modern central banking emerged and contrasts the imperial currency frameworks of the Roman Empire and the British Empire.",
+          "timestamp": null
+        },
+        {
+          "claim": "Analyzes the US dollar's unexpected rise to global reserve status and whether competing currencies or digital assets can challenge it.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "In-depth one-hour conversation between monetary economist David Beckworth and UC Berkeley central-banking historian Barry Eichengreen tracing 2,500 years of global reserve currencies and central-bank emergence using historical evidence. Ranks #1 for academic authority, recency (July 2026), and direct alignment with central-banking history."
+    },
+    {
+      "rank": 2,
+      "video_id": "yW7dweewPgo",
+      "url": "https://www.youtube.com/watch?v=yW7dweewPgo",
+      "title": "What Causes Financial Bubbles? with Edward Chancellor - \"The Price of Time\"",
+      "channel": "Bankless",
+      "upload_date": "2023-05-17",
+      "duration_s": 6252,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Links historical speculative manias and financial bubbles to how interest rates and cheap credit alter incentives and drive asset inflation.",
+          "timestamp": null
+        },
+        {
+          "claim": "Reviews historical precedents for debt jubilees and why central banks and sovereigns often resolve excessive debt burdens through inflation.",
+          "timestamp": null
+        },
+        {
+          "claim": "Compares the natural rate of interest against artificially suppressed central-bank rates to explain correlated 'everything bubbles' and Austrian vs. Keynesian views.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Deep 104-minute interview with financial historian Edward Chancellor unpacking millennia of interest rates, credit cycles, debt jubilees, inflation, and asset bubbles. Best alternative to #1 when you want an interest-rate and speculative-mania lens on central-bank policy rather than reserve-currency history."
+    },
+    {
+      "rank": 3,
+      "video_id": "ulRNTJDkwko",
+      "url": "https://www.youtube.com/watch?v=ulRNTJDkwko",
+      "title": "Carmen Reinhart on Debt and the Global Economy",
+      "channel": "Chicago Council on Global Affairs",
+      "upload_date": null,
+      "duration_s": 4114,
+      "level": "advanced",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Draws on centuries-long historical crisis data from This Time Is Different to show how public and private debt booms precede banking panics and sovereign defaults.",
+          "timestamp": null
+        },
+        {
+          "claim": "Examines post-2008 debt overhangs, sluggish global growth, and the limits of zero or negative interest-rate monetary policy.",
+          "timestamp": null
+        },
+        {
+          "claim": "Discusses the policy taboo against timely debt restructuring and how global liquidity cycles spill over into emerging-market domestic and external debt.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Extended forum with Harvard economist Carmen Reinhart applying her landmark multi-century sovereign-debt and financial-crisis research to sluggish recoveries, monetary policy limits, and debt restructuring. Choose this over #1 and #2 for a quantitative macro-policy perspective focused specifically on debt overhangs and emerging markets."
+    }
+  ],
+  "notes": "ytfind-cli search located all candidates, but YouTube returned YOUTUBE_RATE_LIMITED anti-bot checks on yt-dlp enrichment and youtube-transcript-api for all 3 finalists; transcripts could not be fetched (verified_via_transcript=false, timestamp=null). Episode topics and dates were cross-checked via web search; exact day unknown for ulRNTJDkwko (null)."
+}

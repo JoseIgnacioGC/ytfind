@@ -1,0 +1,23 @@
+{
+  "query_id": "P1",
+  "winner_label": "Candidate_B",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 8.8,
+      "depth_evidence": 8.3,
+      "diversity": 7.8,
+      "anti_clickbait": 9.0,
+      "overall": 8.4
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 9.3,
+      "depth_evidence": 8.7,
+      "diversity": 9.4,
+      "anti_clickbait": 9.1,
+      "overall": 9.1
+    }
+  ],
+  "rationale": "Candidate_B covers both halves of the prompt—step-by-step whetstone knife sharpening (Knifewear), common beginner knife mistakes (Ethan Chlebowski), and woodworking chisel sharpening mistakes (Rob Cosman)—backed by verified chapter breakdowns and complete metadata. Candidate_A offers solid knife-only tutorials but omits chisels and lacks date/duration metadata for its third pick."
+}

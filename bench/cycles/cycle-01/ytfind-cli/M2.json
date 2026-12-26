@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "query_id": "M2",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "Efj9eIyAOBY",
+      "url": "https://www.youtube.com/watch?v=Efj9eIyAOBY",
+      "title": "¿Es posible entender la mecánica cuántica? | El Premio Nobel de Física 2022",
+      "channel": "Instituto de Física Teórica IFT",
+      "upload_date": null,
+      "duration_s": 1303,
+      "level": "intermediate",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers the 1930s Einstein-Podolsky-Rosen (EPR) debate attempting to explain the postulates of quantum mechanics.",
+          "timestamp": null
+        },
+        {
+          "claim": "Explains Bell's theorem and the 2022 Nobel Prize experiments by Aspect, Clauser, and Zeilinger testing entanglement and ruling out local realism.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Produced by Spain's Instituto de Física Teórica (UAM-CSIC), this 21:43 video gives a rigorous, mysticism-free explanation of quantum entanglement, EPR, and Bell tests with over 531k views."
+    },
+    {
+      "rank": 2,
+      "video_id": "FawtDv-PNIo",
+      "url": "https://www.youtube.com/watch?v=FawtDv-PNIo",
+      "title": "Todos los caminos de la ENTROPÍA",
+      "channel": "CUENTOS CUÁNTICOS",
+      "upload_date": null,
+      "duration_s": 1880,
+      "level": "advanced",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Establishes the foundations for formulating thermodynamics rigorously via postulates rather than hand-waving analogies.",
+          "timestamp": null
+        },
+        {
+          "claim": "Part of Cuentos Cuánticos' structured Spanish-language thermodynamics course hosted by physicist Enrique F. Borja.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Ideal for maximum academic rigor: physicist Enrique F. Borja dedicates 31:20 to the postulational foundations of entropy and thermodynamics, completely free of pop-science clickbait."
+    },
+    {
+      "rank": 3,
+      "video_id": "FpA_FhJQXzI",
+      "url": "https://www.youtube.com/watch?v=FpA_FhJQXzI",
+      "title": "El Cristal que se Alimenta de Entropía | ¿Qué es la Entropía?",
+      "channel": "QuantumFracture",
+      "upload_date": null,
+      "duration_s": 867,
+      "level": "mixed",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Explicitly rejects the simplistic 'entropy is disorder' slogan and frames entropy statistically via accessible microstates (Boltzmann).",
+          "timestamp": null
+        },
+        {
+          "claim": "Uses the hard-sphere crystallization phenomenon to show how a system can spontaneously order while increasing total entropy under the Second Law.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Best accessible yet rigorous entry point from physicist José Luis Crespo (QuantumFracture, 1.1M+ views), dismantling the 'entropy = disorder' myth through statistical mechanics."
+    }
+  ],
+  "notes": "YouTube returned YOUTUBE_RATE_LIMITED anti-bot checks on yt-dlp enrichment and transcript calls from this IP, so upload_date is null and verified_via_transcript is false. Metadata came from ytfind-cli search and content claims were cross-checked via web search."
+}

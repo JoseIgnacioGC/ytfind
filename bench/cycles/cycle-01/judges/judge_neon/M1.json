@@ -1,0 +1,23 @@
+{
+  "query_id": "M1",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 8.8,
+      "depth_evidence": 8.2,
+      "diversity": 7.0,
+      "anti_clickbait": 8.8,
+      "overall": 8.3
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.4,
+      "depth_evidence": 7.0,
+      "diversity": 8.8,
+      "anti_clickbait": 9.0,
+      "overall": 8.1
+    }
+  ],
+  "rationale": "Candidate_A delivers much more concrete technical evidence covering Linux virtual memory internals (overcommit, RSS, OOM Killer, Page Cache), MMU paging, and OS scheduling algorithms with complete dates, though it duplicates one channel across ranks 2 and 3. Candidate_B achieves better channel diversity and includes a strong 50-minute Spanish university lecture on Linux CFS, but its evidence is thin and its third pick is a brief 5-minute overview."
+}

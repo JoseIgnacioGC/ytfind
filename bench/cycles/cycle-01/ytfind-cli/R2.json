@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "R2",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "srh8Wpi-cMs",
+      "url": "https://www.youtube.com/watch?v=srh8Wpi-cMs",
+      "title": "Every EV Battery, Explained by the Numbers",
+      "channel": "Battery Bound",
+      "upload_date": "2026-07-08",
+      "duration_s": 533,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Compares NMC, LFP, sodium-ion, and solid-state directly on cost per kWh (including the ~87% decline since 2013), weight and energy density, and cold-weather performance.",
+          "timestamp": null
+        },
+        {
+          "claim": "Includes dedicated chapter sections quantifying lifespan in cycles, kilometres, and years alongside fire safety testing such as the BYD Blade nail test.",
+          "timestamp": null
+        },
+        {
+          "claim": "Wraps up with a green/red scorecard, chemistry-by-chemistry pros and cons, and examples of commercial EVs shipping each chemistry today.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Most direct, concise head-to-head match for the query: 9 minutes covering all four core dimensions (energy density, cost, lifespan, safety) across NMC, LFP, sodium-ion, and solid-state with a structured 11-chapter breakdown and 98.2% approval."
+    },
+    {
+      "rank": 2,
+      "video_id": "s0_93BrlEE4",
+      "url": "https://www.youtube.com/watch?v=s0_93BrlEE4",
+      "title": "LFP vs Sodium-Ion: Jeff Dahn Explains the Battery Tradeoffs",
+      "channel": "Electric Vehicle Society",
+      "upload_date": "2026-08-05",
+      "duration_s": 1617,
+      "level": "advanced",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Dr. Jeff Dahn compares energy density across NMC, LFP, and sodium-ion and presents lab cycle-life testing at 40 C alongside real-world degradation differences.",
+          "timestamp": null
+        },
+        {
+          "claim": "Reviews real fleet state-of-health, voltage, and temperature data from 191 air-cooled Zenfinity Energy e-rickshaws operating in India's extreme heat.",
+          "timestamp": null
+        },
+        {
+          "claim": "Evaluates sodium iron pyrophosphate energy density, cycle life, material abundance, and scalability for EVs versus stationary energy storage.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Best primary-source technical depth from renowned battery scientist Dr. Jeff Dahn, grounding LFP, NMC, and sodium-ion lifespan and energy-density trade-offs in lab data and real-world fleet telemetry rather than hype."
+    },
+    {
+      "rank": 3,
+      "video_id": "o-gT5mlNOFM",
+      "url": "https://www.youtube.com/watch?v=o-gT5mlNOFM",
+      "title": "Why GM and CATL Are Betting On a More Expensive Battery",
+      "channel": "Undecided with Matt Ferrell",
+      "upload_date": "2026-11-10",
+      "duration_s": 906,
+      "level": "intermediate",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Analyzes why sodium-ion momentum continues even after lithium prices crashed 90% and eroded sodium-ion's expected raw-material price advantage.",
+          "timestamp": null
+        },
+        {
+          "claim": "Covers commercial deployments including CATL targeting up to 20,000 sodium-ion vehicles and GM backing Peak Energy's $71M factory for grid BESS.",
+          "timestamp": null
+        },
+        {
+          "claim": "Dedicated final chapter examines manufacturing scale and when sodium-ion battery costs can drop below incumbent lithium-ion options.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Newest commercial and market-economics perspective (Nov 2026, 98.8% approval), explaining real industrial capital allocation and cost trajectories for sodium-ion in EVs and grid storage beyond chemistry specs alone."
+    }
+  ],
+  "notes": "Hybrid discovery combined web search with ytfind-cli search/enrichment (metadata, RYD ratios, and chapters verified for all 3 finalists). Transcript fetch returned YOUTUBE_RATE_LIMITED (bot-check) on all 3 IDs; per protocol, ytfind-cli was not retried in a loop, so verified_via_transcript=false and timestamp=null."
+}

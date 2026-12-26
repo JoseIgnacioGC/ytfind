@@ -1,0 +1,23 @@
+{
+  "query_id": "I1",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.4,
+      "depth_evidence": 8.8,
+      "diversity": 8.4,
+      "anti_clickbait": 9.0,
+      "overall": 9.0
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.9,
+      "depth_evidence": 8.2,
+      "diversity": 9.2,
+      "anti_clickbait": 9.0,
+      "overall": 8.7
+    }
+  ],
+  "rationale": "Candidate_A pairs three tightly focused interviews with leading mathematicians (Terence Tao on Dwarkesh, Kevin Buzzard, and Alex Kontorovich on 3Blue1Brown) supported by more specific intellectual arguments. Candidate_B offers slightly broader guest-role diversity by including Lean creator Leonardo de Moura alongside Tao and Ken Ono, but its top pick is less laser-focused and its evidence relies more on chapter summaries."
+}

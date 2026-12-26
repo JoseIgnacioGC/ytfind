@@ -1,0 +1,23 @@
+{
+  "query_id": "R2",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.6,
+      "depth_evidence": 9.1,
+      "diversity": 9.2,
+      "anti_clickbait": 9.2,
+      "overall": 9.4
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.1,
+      "depth_evidence": 8.0,
+      "diversity": 8.5,
+      "anti_clickbait": 8.4,
+      "overall": 8.2
+    }
+  ],
+  "rationale": "Candidate_A delivers three late-2026 picks with concrete quantitative evidence spanning a head-to-head chemistry comparison across all four requested trade-offs, primary lab and fleet data from Dr. Jeff Dahn, and commercial deployment economics. Candidate_B includes a stale March 2024 video and a narrower single-startup critique without a comprehensive cross-chemistry breakdown."
+}

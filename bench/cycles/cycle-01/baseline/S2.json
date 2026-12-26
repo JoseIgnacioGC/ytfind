@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "S2",
+  "arm": "baseline",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "spUNpyF58BY",
+      "url": "https://www.youtube.com/watch?v=spUNpyF58BY",
+      "title": "But what is the Fourier Transform? A visual introduction.",
+      "channel": "3Blue1Brown",
+      "upload_date": "2018-01-26",
+      "duration_s": 1182,
+      "level": "mixed",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Uses audio waveforms and mixed musical frequencies to motivate decomposing complex signals into pure sinusoidal components.",
+          "timestamp": null
+        },
+        {
+          "claim": "Introduces the geometric winding-machine analogy, wrapping a signal around a circle and tracking its center of mass to detect frequencies.",
+          "timestamp": null
+        },
+        {
+          "claim": "Connects the visual center-of-mass intuition directly to the continuous complex-exponential Fourier transform integral formula.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "The clearest visual introduction to how the Fourier transform actually works, moving seamlessly from sound waves to the winding-graph center-of-mass picture and into the real integral formula without hand-waving."
+    },
+    {
+      "rank": 2,
+      "video_id": "nmgFG7PUHfo",
+      "url": "https://www.youtube.com/watch?v=nmgFG7PUHfo",
+      "title": "The Most Underrated Algorithm",
+      "channel": "Veritasium",
+      "upload_date": "2022-11-03",
+      "duration_s": 1593,
+      "level": "beginner",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Explains why frequency decomposition appears across science and engineering, including audio processing, Wi-Fi, 5G, radar, and image compression.",
+          "timestamp": null
+        },
+        {
+          "claim": "Traces the Cold War forensic seismology motivation of distinguishing underground nuclear blasts from earthquakes via frequency analysis.",
+          "timestamp": null
+        },
+        {
+          "claim": "Covers the computational bottleneck behind naive Fourier transforms and the history of Gauss and Cooley-Tukey's Fast Fourier Transform.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Best companion for answering why Fourier analysis shows up everywhere in modern science, audio, and communications—combining crisp visual intuition with the real historical and practical power of the FFT."
+    },
+    {
+      "rank": 3,
+      "video_id": "h7apO7q16V0",
+      "url": "https://www.youtube.com/watch?v=h7apO7q16V0",
+      "title": "The Fast Fourier Transform (FFT): Most Ingenious Algorithm Ever?",
+      "channel": "Reducible",
+      "upload_date": "2020-11-14",
+      "duration_s": 1764,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Builds the math of the Discrete Fourier Transform and Fast Fourier Transform visually using polynomial multiplication and point-value evaluation.",
+          "timestamp": null
+        },
+        {
+          "claim": "Shows how complex roots of unity create symmetry that cuts computation from quadratic time to O(N log N) divide-and-conquer.",
+          "timestamp": null
+        },
+        {
+          "claim": "Derives the Inverse FFT visually alongside the forward transform to explain how frequency representations map cleanly back to signals.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "For viewers who want the deeper mathematical and algorithmic honesty behind how computers actually run Fourier transforms on audio and scientific data, explained visually step by step."
+    }
+  ],
+  "notes": "Baseline recommendations selected via web search without YouTube CLI or transcript access; timestamps intentionally omitted."
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="470" viewBox="0 0 920 470" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect width="920" height="470" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="32" y="42" fill="#e6edf3" font-size="20" font-weight="600">Factual Verification Metrics (%)</text>
+<text x="32" y="64" fill="#8b949e" font-size="13">Cycle: cycle-01 | 12 queries | Model: Gemini Helium (High) | Commit: 93d7c03</text>
+<rect x="32" y="86" width="12" height="12" rx="3" fill="#8b949e"/>
+<text x="50" y="96" fill="#e6edf3" font-size="12">Baseline (Web Only)</text>
+<rect x="209" y="86" width="12" height="12" rx="3" fill="#3fb950"/>
+<text x="227" y="96" fill="#e6edf3" font-size="12">ytfind-cli + Skill</text>
+<line x1="64" y1="394.0" x2="888.0" y2="394.0" stroke="#21262d" stroke-width="1"/>
+<text x="54.0" y="398.0" fill="#8b949e" font-size="11" text-anchor="end">0%</text>
+<line x1="64" y1="327.5" x2="888.0" y2="327.5" stroke="#21262d" stroke-width="1"/>
+<text x="54.0" y="331.5" fill="#8b949e" font-size="11" text-anchor="end">25%</text>
+<line x1="64" y1="261.0" x2="888.0" y2="261.0" stroke="#21262d" stroke-width="1"/>
+<text x="54.0" y="265.0" fill="#8b949e" font-size="11" text-anchor="end">50%</text>
+<line x1="64" y1="194.5" x2="888.0" y2="194.5" stroke="#21262d" stroke-width="1"/>
+<text x="54.0" y="198.5" fill="#8b949e" font-size="11" text-anchor="end">75%</text>
+<line x1="64" y1="128.0" x2="888.0" y2="128.0" stroke="#21262d" stroke-width="1"/>
+<text x="54.0" y="132.0" fill="#8b949e" font-size="11" text-anchor="end">100%</text>
+<rect x="78.0" y="128.0" width="51.7" height="266.0" rx="4" fill="#8b949e"/>
+<text x="103.8" y="138.0" fill="#e6edf3" font-size="10.5" font-weight="600" text-anchor="middle">100.0</text>
+<rect x="135.7" y="128.0" width="51.7" height="266.0" rx="4" fill="#3fb950"/>
+<text x="161.5" y="138.0" fill="#e6edf3" font-size="10.5" font-weight="600" text-anchor="middle">100.0</text>
+<text x="132.7" y="418.0" fill="#e6edf3" font-size="11.5" text-anchor="middle">Valid Video ID</text>
+<rect x="215.3" y="148.5" width="51.7" height="245.5" rx="4" fill="#8b949e"/>
+<text x="241.2" y="143.5" fill="#e6edf3" font-size="10.5" font-weight="600" text-anchor="middle">92.3</text>
+<rect x="273.0" y="129.1" width="51.7" height="264.9" rx="4" fill="#3fb950"/>
+<text x="298.8" y="138.0" fill="#e6edf3" font-size="10.5" font-weight="600" text-anchor="middle">99.6</text>
+<text x="270.0" y="418.0" fill="#e6edf3" font-size="11.5" text-anchor="middle">Metadata Accuracy</text>
+<rect x="352.7" y="394.0" width="51.7" height="0.0" rx="4" fill="#8b949e"/>
+<text x="378.5" y="389.0" fill="#e6edf3" font-size="10.5" font-weight="600" text-anchor="middle">0.0</text>
+<rect x="410.3" y="371.9" width="51.7" height="22.1" rx="4" fill="#3fb950"/>
+<text x="436.2" y="366.9" fill="#e6edf3" font-size="10.5" font-weight="600" text-anchor="middle">8.3</text>
+<text x="407.3" y="418.0" fill="#e6edf3" font-size="11.5" text-anchor="middle">Transcript Verified</text>
+<rect x="490.0" y="394.0" width="51.7" height="0.0" rx="4" fill="#8b949e"/>
+<text x="515.8" y="389.0" fill="#e6edf3" font-size="10.5" font-weight="600" text-anchor="middle">0.0</text>
+<rect x="547.7" y="128.0" width="51.7" height="266.0" rx="4" fill="#3fb950"/>
+<text x="573.5" y="138.0" fill="#e6edf3" font-size="10.5" font-weight="600" text-anchor="middle">100.0</text>
+<text x="544.7" y="418.0" fill="#e6edf3" font-size="11.5" text-anchor="middle">Timestamps In-Bounds</text>
+<rect x="627.3" y="133.9" width="51.7" height="260.1" rx="4" fill="#8b949e"/>
+<text x="653.2" y="138.0" fill="#e6edf3" font-size="10.5" font-weight="600" text-anchor="middle">97.8</text>
+<rect x="685.0" y="134.9" width="51.7" height="259.1" rx="4" fill="#3fb950"/>
+<text x="710.8" y="138.0" fill="#e6edf3" font-size="10.5" font-weight="600" text-anchor="middle">97.4</text>
+<text x="682.0" y="418.0" fill="#e6edf3" font-size="11.5" text-anchor="middle">Avg Approval Ratio</text>
+<rect x="764.7" y="226.2" width="51.7" height="167.8" rx="4" fill="#8b949e"/>
+<text x="790.5" y="221.2" fill="#e6edf3" font-size="10.5" font-weight="600" text-anchor="middle">63.1</text>
+<rect x="822.3" y="178.8" width="51.7" height="215.2" rx="4" fill="#3fb950"/>
+<text x="848.2" y="173.8" fill="#e6edf3" font-size="10.5" font-weight="600" text-anchor="middle">80.9</text>
+<text x="819.3" y="418.0" fill="#e6edf3" font-size="11.5" text-anchor="middle">Composite Factual</text>
+<text x="32" y="450" fill="#8b949e" font-size="11">All metrics re-verified post-hoc via YouTube metadata, Return YouTube Dislike, and SponsorBlock. Higher is better.</text>
+</svg>

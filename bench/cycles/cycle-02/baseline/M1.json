@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "M1",
+  "arm": "baseline",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "xKGNwCp2h0o",
+      "url": "https://www.youtube.com/watch?v=xKGNwCp2h0o",
+      "title": "Kernel de Linux: Scheduler, Memoria y VFS a Fondo",
+      "channel": "Alexander Zelada",
+      "upload_date": "2025-12-11",
+      "duration_s": 485,
+      "level": "advanced",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers the Linux kernel CPU scheduler (CFS), time allocation, and throttling behavior under load.",
+          "timestamp": null
+        },
+        {
+          "claim": "Explains Linux virtual memory internals including memory overcommit, RSS, OOM Killer, and Page Cache.",
+          "timestamp": null
+        },
+        {
+          "claim": "Discusses system calls across user and kernel space alongside the Virtual File System (VFS) layer in Spanish.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Best direct match for Linux internals in Spanish: concisely unpacks both the CFS scheduler and virtual memory mechanisms (overcommit, OOM Killer, Page Cache) along with VFS and system calls in a focused 8-minute deep dive."
+    },
+    {
+      "rank": 2,
+      "video_id": "Qb179PJiN8o",
+      "url": "https://www.youtube.com/watch?v=Qb179PJiN8o",
+      "title": "TRANSLATE VIRTUAL ADDRESSES TO PHYSICAL IN MEMORY PAGE | MMU | PAGE TABLE | OS | M.V.",
+      "channel": "FNE Profesor - Ciencias de la Computación",
+      "upload_date": "2023-09-28",
+      "duration_s": 920,
+      "level": "intermediate",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Explains virtual memory and paging mechanics in Spanish, separating logical pages from physical RAM frames.",
+          "timestamp": null
+        },
+        {
+          "claim": "Walks through how the MMU translates virtual addresses to physical addresses using the page table and validity bits.",
+          "timestamp": null
+        },
+        {
+          "claim": "Covers page hits and page faults when requested pages are absent from main memory.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Clear, structured Spanish walkthrough of how paging actually works under the hood—MMU translation, page tables, validity bits, and page faults—ideal if you want a visual, step-by-step mental model of virtual memory."
+    },
+    {
+      "rank": 3,
+      "video_id": "SJ4SnE9Mc58",
+      "url": "https://www.youtube.com/watch?v=SJ4SnE9Mc58",
+      "title": "CPU PROCESS PLANNING | FIFO | FCFS | SJF | PRIORITIES | ROUND ROBIN | SRTF | OS",
+      "channel": "FNE Profesor - Ciencias de la Computación",
+      "upload_date": "2023-09-10",
+      "duration_s": 1430,
+      "level": "intermediate",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Spanish lecture covering operating system CPU process scheduling theory and short-term queue dispatch.",
+          "timestamp": null
+        },
+        {
+          "claim": "Explains preemptive and non-preemptive scheduling algorithms including FIFO/FCFS, SJF, Priorities, Round Robin, and SRTF.",
+          "timestamp": null
+        },
+        {
+          "claim": "Covers performance metrics such as average execution time, waiting time, response time, and turnaround ratio.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Solid Spanish foundational lecture on operating system CPU scheduling algorithms and metrics, complementing the Linux-specific CFS overview in rank 1 with the core theory behind process scheduling."
+    }
+  ],
+  "notes": "Baseline run using search_web only; no YouTube CLI or transcript access used. English titles on ranks 2-3 reflect auto-translated YouTube metadata for Spanish-language lectures."
+}

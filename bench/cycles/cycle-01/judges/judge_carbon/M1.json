@@ -1,0 +1,23 @@
+{
+  "query_id": "M1",
+  "winner_label": "Candidate_B",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 8.5,
+      "depth_evidence": 8.3,
+      "diversity": 7.2,
+      "anti_clickbait": 8.6,
+      "overall": 8.2
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.9,
+      "depth_evidence": 7.5,
+      "diversity": 8.8,
+      "anti_clickbait": 9.1,
+      "overall": 8.5
+    }
+  ],
+  "rationale": "Candidate_B spans three distinct Spanish academic and computer science channels and includes a full 50-minute university lecture specifically examining Linux's CFS scheduler under the hood alongside native Spanish virtual-memory lectures. Candidate_A provides richer technical detail in its evidence bullets and upload dates, but repeats the same creator twice and relies on an 8-minute multi-topic summary for its only Linux-specific pick."
+}

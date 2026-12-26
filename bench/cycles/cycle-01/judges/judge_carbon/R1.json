@@ -1,0 +1,23 @@
+{
+  "query_id": "R1",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.4,
+      "depth_evidence": 8.8,
+      "diversity": 9.2,
+      "anti_clickbait": 8.7,
+      "overall": 9.1
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 7.7,
+      "depth_evidence": 8.1,
+      "diversity": 7.1,
+      "anti_clickbait": 7.5,
+      "overall": 7.6
+    }
+  ],
+  "rationale": "Candidate_A satisfies both recency and technical rigor with 2025–2026 picks from three distinct channels detailing first-wall materials, tritium breeding, HTS magnets, and a peer-reviewed critique of private fusion bottlenecks. Candidate_B repeats The Royal Institution twice with older 2023–2024 lectures and relies on an undated-duration industry trade-group roundup for its only 2026 pick."
+}

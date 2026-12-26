@@ -1,0 +1,23 @@
+{
+  "query_id": "C2",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 8.8,
+      "depth_evidence": 8.0,
+      "diversity": 8.5,
+      "anti_clickbait": 8.2,
+      "overall": 8.4
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.6,
+      "depth_evidence": 8.2,
+      "diversity": 8.5,
+      "anti_clickbait": 7.5,
+      "overall": 8.2
+    }
+  ],
+  "rationale": "Both candidates share the same strong Car Care Nut inspection centerpiece and a ChrisFix walkthrough, with Candidate_B offering deeper engine-bay focus and slightly sharper OBD2 detail. Candidate_A edges ahead via a much less clickbaity, more concrete dealership-traps pick from CarEdge compared with Candidate_B's 'NEGOTIATION HACK' video."
+}

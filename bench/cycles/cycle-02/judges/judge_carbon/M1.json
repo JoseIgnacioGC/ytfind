@@ -1,0 +1,31 @@
+{
+  "query_id": "M1",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.0,
+      "depth_evidence": 8.5,
+      "diversity": 8.7,
+      "anti_clickbait": 9.0,
+      "overall": 8.8
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.5,
+      "depth_evidence": 7.3,
+      "diversity": 7.6,
+      "anti_clickbait": 8.6,
+      "overall": 8.0
+    },
+    {
+      "label": "Candidate_C",
+      "relevance": 9.0,
+      "depth_evidence": 8.1,
+      "diversity": 8.7,
+      "anti_clickbait": 8.8,
+      "overall": 8.6
+    }
+  ],
+  "rationale": "Candidate_A and Candidate_C identify the same strong trio of Spanish videos across three distinct channels covering Linux paging/MMU/TLB internals, Linux RAM management, and OS CPU scheduling, with Candidate_A winning on more concrete evidence (chapter runtime share, scheduling metrics, and approval breakdowns) and cleaner presentation. Candidate_B repeats the same channel twice, relies on auto-translated English titles, and lacks chapter-verified evidence."
+}

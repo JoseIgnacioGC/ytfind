@@ -1,0 +1,23 @@
+{
+  "query_id": "S2",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.4,
+      "depth_evidence": 8.6,
+      "diversity": 9.3,
+      "anti_clickbait": 8.8,
+      "overall": 9.1
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 9.1,
+      "depth_evidence": 8.9,
+      "diversity": 8.8,
+      "anti_clickbait": 9.2,
+      "overall": 9.0
+    }
+  ],
+  "rationale": "Both candidates pair 3Blue1Brown and Veritasium well; Candidate_A narrowly wins by adding FloatHeadPhysics's deep physics explanation of why waves and physical systems decompose into sine waves, directly answering why Fourier transforms appear everywhere in science, whereas Candidate_B's Reducible pick is super rigorous visually but overlaps with Veritasium on the FFT algorithm."
+}

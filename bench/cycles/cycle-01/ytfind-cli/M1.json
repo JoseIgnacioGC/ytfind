@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "query_id": "M1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "epG_s806g6g",
+      "url": "https://www.youtube.com/watch?v=epG_s806g6g",
+      "title": "MEMORIA VIRTUAL Y PAGINACIÓN | DIRECCIONES VIRTUALES Y FÍSICAS | MMU Y TABLA DE PAGINAS | SO",
+      "channel": "FNE Profesor - Ciencias de la Computación",
+      "upload_date": null,
+      "duration_s": 676,
+      "level": "intermediate",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Explains virtual memory, paging, virtual vs. physical addresses, the MMU, and page tables in Spanish (per ytfind-cli title and description snippet).",
+          "timestamp": null
+        },
+        {
+          "claim": "11m16s (676s) focused video with 17,711 views on a dedicated Spanish computer science channel.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Most directly targeted Spanish explanation of how virtual memory, paging, the MMU, and page tables work under the hood, balancing depth and clarity in 11 minutes."
+    },
+    {
+      "rank": 2,
+      "video_id": "emZl4xnvp_c",
+      "url": "https://www.youtube.com/watch?v=emZl4xnvp_c",
+      "title": "Sistemas Operativos - 20211 - Planificación de procesos de Linux",
+      "channel": "Facultad de Ciencias - Redes de Computadoras",
+      "upload_date": null,
+      "duration_s": 2998,
+      "level": "advanced",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Provides an overview of how the Linux Completely Fair Scheduler (CFS) works (per ytfind-cli description snippet and search results noting kernel 2.6.23+).",
+          "timestamp": null
+        },
+        {
+          "claim": "Full 49m58s (2,998s) Spanish university lecture from Facultad de Ciencias - Redes de Computadoras (518 views).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Best choice for the operating system scheduling angle: a full 50-minute Spanish university lecture specifically examining Linux's CFS process scheduler under the hood."
+    },
+    {
+      "rank": 3,
+      "video_id": "trgih9B0JAk",
+      "url": "https://www.youtube.com/watch?v=trgih9B0JAk",
+      "title": "Arquitectura de Computadores II - Memoria virtual",
+      "channel": "universidadurjc",
+      "upload_date": null,
+      "duration_s": 315,
+      "level": "intermediate",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "University lecture by Prof. Óscar Robles for Arquitectura de Computadores II (Máster Online en Informática Aplicada) at URJC (per ytfind-cli description snippet).",
+          "timestamp": null
+        },
+        {
+          "claim": "Concise 5m15s (315s) Spanish academic video with 38,401 views covering virtual memory fundamentals.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Strong concise academic alternative from an official Spanish university channel (URJC) with high viewership when you want a crisp 5-minute architecture-level overview."
+    }
+  ],
+  "notes": "ytfind-cli search returned IDs, titles, channels, durations, views, and snippets (--enrich 0 avoided extra blocks). Metadata enrichment and transcript fetch hit YOUTUBE_RATE_LIMITED (bot check) from this IP, so verified_via_transcript=false, timestamp=null, upload_date=null. Excluded auto-translated English videos."
+}

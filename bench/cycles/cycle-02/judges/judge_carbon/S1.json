@@ -1,0 +1,31 @@
+{
+  "query_id": "S1",
+  "winner_label": "Candidate_B",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 7.8,
+      "depth_evidence": 6.8,
+      "diversity": 8.3,
+      "anti_clickbait": 8.2,
+      "overall": 7.7
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 9.5,
+      "depth_evidence": 8.9,
+      "diversity": 9.1,
+      "anti_clickbait": 8.9,
+      "overall": 9.1
+    },
+    {
+      "label": "Candidate_C",
+      "relevance": 9.1,
+      "depth_evidence": 8.5,
+      "diversity": 9.0,
+      "anti_clickbait": 9.2,
+      "overall": 8.9
+    }
+  ],
+  "rationale": "Candidate_B best satisfies methodological rigor by pairing a comprehensive archival critique produced with Thibault Le Texier, a 2026 historian interview with Le Texier and Gina Perry, and a concise peer-reviewed explainer grounded in specific studies on self-selection, demand characteristics, and guard coaching. Candidate_C is a strong runner-up combining a 2026 documentary with historian and journalist interviews, whereas Candidate_A omits durations and includes a 2011 video predating modern archival revelations."
+}

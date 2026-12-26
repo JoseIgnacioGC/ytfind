@@ -1,0 +1,31 @@
+{
+  "query_id": "M1",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.0,
+      "depth_evidence": 8.2,
+      "diversity": 8.8,
+      "anti_clickbait": 9.0,
+      "overall": 8.8
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.4,
+      "depth_evidence": 7.2,
+      "diversity": 7.0,
+      "anti_clickbait": 8.4,
+      "overall": 7.8
+    },
+    {
+      "label": "Candidate_C",
+      "relevance": 9.0,
+      "depth_evidence": 7.9,
+      "diversity": 8.8,
+      "anti_clickbait": 9.0,
+      "overall": 8.6
+    }
+  ],
+  "rationale": "Candidate_A and Candidate_C select the same strong, channel-diverse Spanish slate covering Linux paging/MMU/TLB internals, concise kernel RAM management, and OS CPU scheduling, with Candidate_A winning narrowly on richer concrete evidence details (quantifying the practical monitoring half and specific scheduling metrics) and cleaner approval grounding. Candidate_B lags by repeating the same channel across ranks 2 and 3, listing auto-translated English titles, and lacking engagement verification."
+}

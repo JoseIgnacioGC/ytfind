@@ -1,0 +1,23 @@
+{
+  "query_id": "I2",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.5,
+      "depth_evidence": 8.2,
+      "diversity": 9.4,
+      "anti_clickbait": 9.3,
+      "overall": 9.1
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.9,
+      "depth_evidence": 8.8,
+      "diversity": 8.9,
+      "anti_clickbait": 8.8,
+      "overall": 8.8
+    }
+  ],
+  "rationale": "Candidate_A directly covers all three prompt domains—inflation, historical productivity data, and financial crises—through top authorities Ben Bernanke, Robert J. Gordon, and Carmen Reinhart at high-credibility venues. Candidate_B supplies fuller duration metadata and three claims per video, but its lead episode focuses on reserve-currency history rather than directly on inflation, productivity, or financial crises."
+}

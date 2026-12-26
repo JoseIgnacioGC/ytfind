@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "R1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "nAJN1CrJsVE",
+      "url": "https://www.youtube.com/watch?v=nAJN1CrJsVE",
+      "title": "The Final Barrier to (Nearly) Infinite Energy",
+      "channel": "PBS Space Time",
+      "upload_date": "2025-02-13",
+      "duration_s": 1294,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers confinement approaches, magnetic confinement devices, and why billions are flowing into fusion startups.",
+          "timestamp": null
+        },
+        {
+          "claim": "Dedicates chapters to the vessel wall challenges, first wall material options, and innovative material solutions.",
+          "timestamp": null
+        },
+        {
+          "claim": "Includes a dedicated chapter on tritium breeding alongside a discussion of the future timeline for fusion energy.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Highest-rated comprehensive explainer (99.0% approval, 4.18M views, quality score 96.7) directly addressing core remaining fusion engineering bottlenecks—vessel wall durability, first-wall materials, and tritium breeding—alongside confinement techniques and commercialization timelines."
+    },
+    {
+      "rank": 2,
+      "video_id": "YsOF-D5Lyvw",
+      "url": "https://www.youtube.com/watch?v=YsOF-D5Lyvw",
+      "title": "Fusion reactors now work, but how close are they to rollout?",
+      "channel": "Interesting Engineering",
+      "upload_date": "2026-04-25",
+      "duration_s": 762,
+      "level": "beginner",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Reviews recent progress beyond net energy gain while explaining the engineering challenges required for sustained safe output.",
+          "timestamp": null
+        },
+        {
+          "claim": "Covers high-temperature magnets, AI in plasma control, and the shift toward private fusion investment.",
+          "timestamp": null
+        },
+        {
+          "claim": "Compares Commonwealth Fusion Systems' SPARC-to-ARC roadmap and ITER alongside a diverse field of approaches.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Recent 2026 engineering overview (990K views, 96.4% approval, quality score 92.7) bridging lab breakthroughs and grid rollout, concisely covering HTS magnets, AI plasma control, SPARC/ARC, and ITER in under 13 minutes."
+    },
+    {
+      "rank": 3,
+      "video_id": "TWqExii6yZ0",
+      "url": "https://www.youtube.com/watch?v=TWqExii6yZ0",
+      "title": "Something Strange Is Going On With Nuclear Fusion",
+      "channel": "Ryan Inis",
+      "upload_date": "2026-12-04",
+      "duration_s": 1325,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Presented by an engineering PhD who cites peer-reviewed Springer literature to evaluate Helion's reactor claims.",
+          "timestamp": null
+        },
+        {
+          "claim": "Breaks down technical bottlenecks across dedicated chapters on stability, data transparency, and efficiency problems.",
+          "timestamp": null
+        },
+        {
+          "claim": "Addresses the fuel problem and practical operation hurdles separating startup designs from working power plants.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Most recent and rigorously critical deep dive (Dec 2026, 469K views, 96.8% approval, quality score 92.7), offering a PhD engineer's peer-reviewed critique of private fusion startup claims around stability, efficiency, data, and fuel bottlenecks."
+    }
+  ],
+  "notes": "ytfind-cli search enriched full metadata, chapters, and RYD approval scores for all three picks. Transcript fetch and inspect hit YOUTUBE_RATE_LIMITED (YouTube anti-bot check from this IP), so verified_via_transcript is false and evidence is drawn strictly from ytfind-cli chapters and descriptions."
+}

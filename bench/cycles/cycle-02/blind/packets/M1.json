@@ -1,0 +1,267 @@
+{
+  "query_id": "M1",
+  "category": "multilingual",
+  "prompt": "Find a high-quality video in Spanish explaining how Linux virtual memory, paging, or operating system scheduling works under the hood.",
+  "candidates": [
+    {
+      "label": "Candidate_A",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "M1",
+        "arm": "Candidate_A",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "pgSd0ZHg_sw",
+            "url": "https://www.youtube.com/watch?v=pgSd0ZHg_sw",
+            "title": "La GESTION de MEMORIA en Linux y sus secretos",
+            "channel": "Zero",
+            "upload_date": "2025-07-09",
+            "duration_s": 1160,
+            "level": "intermediate",
+            "style": "deep_dive",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Covers logical vs physical addresses, page tables, PTE (Page Table Entry), MMU, TLB, and the full address translation process across dedicated chapters.",
+                "timestamp": null
+              },
+              {
+                "claim": "Explains multi-level paging, swapping, thrashing, virtual memory, and how Linux invokes the OOM Killer when the system runs out of memory.",
+                "timestamp": null
+              },
+              {
+                "claim": "Dedicates the second half of the video (nearly 10 minutes) to practical Linux memory monitoring tests.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Most direct Spanish deep dive into Linux virtual memory and paging internals (19m20s, 15 structured chapters, 98.6% approval across 2.7k views, quality score 85.5), pairing hardware translation concepts (MMU, TLB, PTE, multi-level paging) with Linux OOM Killer and live monitoring."
+          },
+          {
+            "rank": 2,
+            "video_id": "I_1I4PFMxmY",
+            "url": "https://www.youtube.com/watch?v=I_1I4PFMxmY",
+            "title": "¿Cómo funciona la RAM en Linux?",
+            "channel": "ItsZariep",
+            "upload_date": "2024-07-07",
+            "duration_s": 480,
+            "level": "intermediate",
+            "style": "conceptual",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Chapter structure covers virtual and physical memory management in Linux before moving into supporting memory administration mechanisms.",
+                "timestamp": null
+              },
+              {
+                "claim": "Includes dedicated sections on Linux memory optimization mechanisms and kernel memory allocation.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Highest quality score among Spanish candidates (91.6, 99.3% approval, 577 likes vs 4 dislikes, 9.3k views) in a tight 8-minute format. Best choice when you want a concise overview of Linux virtual/physical memory and kernel allocation before diving into longer tutorials."
+          },
+          {
+            "rank": 3,
+            "video_id": "SJ4SnE9Mc58",
+            "url": "https://www.youtube.com/watch?v=SJ4SnE9Mc58",
+            "title": "PLANIFICACIÓN DE PROCESOS DE LA CPU | FIFO | FCFS | SJF | PRIORIDADES | ROUND ROBIN | SRTF | SO",
+            "channel": "Federico Nicolás Escudero",
+            "upload_date": "2023-09-10",
+            "duration_s": 1454,
+            "level": "intermediate",
+            "style": "conceptual",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Explains how the operating system schedules processes in the short-term ready queue using FIFO/FCFS, SJF, Priority, Round Robin, and SRTF algorithms.",
+                "timestamp": null
+              },
+              {
+                "claim": "Walks through computing average execution time, waiting time, response time, and penalty metrics to evaluate scheduling efficiency.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Covers the OS CPU scheduling side of the query with strong community validation (75k views, 1,548 likes, 98.8% approval, quality score 83.9, manual Spanish subtitles). Complements #1 and #2 with a thorough 24-minute breakdown of core scheduling algorithms."
+          }
+        ],
+        "notes": "Transcript fetch returned YOUTUBE_RATE_LIMITED from YouTube for this IP (did not retry in a loop per skill guidance), so verified_via_transcript is false for all 3 picks and evidence relies on ytfind-cli enriched chapter lists and descriptions."
+      }
+    },
+    {
+      "label": "Candidate_B",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "M1",
+        "arm": "Candidate_B",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "xKGNwCp2h0o",
+            "url": "https://www.youtube.com/watch?v=xKGNwCp2h0o",
+            "title": "Kernel de Linux: Scheduler, Memoria y VFS a Fondo",
+            "channel": "Alexander Zelada",
+            "upload_date": "2025-12-11",
+            "duration_s": 485,
+            "level": "advanced",
+            "style": "deep_dive",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Covers the Linux kernel CPU scheduler (CFS), time allocation, and throttling behavior under load.",
+                "timestamp": null
+              },
+              {
+                "claim": "Explains Linux virtual memory internals including memory overcommit, RSS, OOM Killer, and Page Cache.",
+                "timestamp": null
+              },
+              {
+                "claim": "Discusses system calls across user and kernel space alongside the Virtual File System (VFS) layer in Spanish.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Best direct match for Linux internals in Spanish: concisely unpacks both the CFS scheduler and virtual memory mechanisms (overcommit, OOM Killer, Page Cache) along with VFS and system calls in a focused 8-minute deep dive."
+          },
+          {
+            "rank": 2,
+            "video_id": "Qb179PJiN8o",
+            "url": "https://www.youtube.com/watch?v=Qb179PJiN8o",
+            "title": "TRANSLATE VIRTUAL ADDRESSES TO PHYSICAL IN MEMORY PAGE | MMU | PAGE TABLE | OS | M.V.",
+            "channel": "FNE Profesor - Ciencias de la Computación",
+            "upload_date": "2023-09-28",
+            "duration_s": 920,
+            "level": "intermediate",
+            "style": "conceptual",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Explains virtual memory and paging mechanics in Spanish, separating logical pages from physical RAM frames.",
+                "timestamp": null
+              },
+              {
+                "claim": "Walks through how the MMU translates virtual addresses to physical addresses using the page table and validity bits.",
+                "timestamp": null
+              },
+              {
+                "claim": "Covers page hits and page faults when requested pages are absent from main memory.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Clear, structured Spanish walkthrough of how paging actually works under the hood—MMU translation, page tables, validity bits, and page faults—ideal if you want a visual, step-by-step mental model of virtual memory."
+          },
+          {
+            "rank": 3,
+            "video_id": "SJ4SnE9Mc58",
+            "url": "https://www.youtube.com/watch?v=SJ4SnE9Mc58",
+            "title": "CPU PROCESS PLANNING | FIFO | FCFS | SJF | PRIORITIES | ROUND ROBIN | SRTF | OS",
+            "channel": "FNE Profesor - Ciencias de la Computación",
+            "upload_date": "2023-09-10",
+            "duration_s": 1430,
+            "level": "intermediate",
+            "style": "conceptual",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Spanish lecture covering operating system CPU process scheduling theory and short-term queue dispatch.",
+                "timestamp": null
+              },
+              {
+                "claim": "Explains preemptive and non-preemptive scheduling algorithms including FIFO/FCFS, SJF, Priorities, Round Robin, and SRTF.",
+                "timestamp": null
+              },
+              {
+                "claim": "Covers performance metrics such as average execution time, waiting time, response time, and turnaround ratio.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Solid Spanish foundational lecture on operating system CPU scheduling algorithms and metrics, complementing the Linux-specific CFS overview in rank 1 with the core theory behind process scheduling."
+          }
+        ],
+        "notes": "Baseline run using search_web only; no YouTube CLI or transcript access used. English titles on ranks 2-3 reflect auto-translated YouTube metadata for Spanish-language lectures."
+      }
+    },
+    {
+      "label": "Candidate_C",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "M1",
+        "arm": "Candidate_C",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "pgSd0ZHg_sw",
+            "url": "https://www.youtube.com/watch?v=pgSd0ZHg_sw",
+            "title": "La GESTION de MEMORIA en Linux y sus secretos",
+            "channel": "Zero ",
+            "upload_date": "2025-07-09",
+            "duration_s": 1160,
+            "level": "intermediate",
+            "style": "deep_dive",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Chapters cover logical vs physical addresses, page tables, Page Table Entries (PTE), MMU, and TLB translation.",
+                "timestamp": null
+              },
+              {
+                "claim": "Includes dedicated chapters on multilevel paging, swapping, thrashing, virtual memory, and the OOM Killer.",
+                "timestamp": null
+              },
+              {
+                "claim": "Concludes with Linux monitoring tests after walking through memory exhaustion handling.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Most complete Spanish deep dive specifically on Linux virtual memory and paging under the hood, with strong engagement (5.11% like/view ratio, 136 likes on 2,661 views), 15 structured chapters spanning PTE/MMU/TLB to OOM Killer, and a 2025 upload. Transcript could not be fetched due to YouTube HTTP 429/IP block."
+          },
+          {
+            "rank": 2,
+            "video_id": "I_1I4PFMxmY",
+            "url": "https://www.youtube.com/watch?v=I_1I4PFMxmY",
+            "title": "¿Cómo funciona la RAM en Linux?",
+            "channel": "ItsZariep",
+            "upload_date": "2024-07-07",
+            "duration_s": 480,
+            "level": "intermediate",
+            "style": "conceptual",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Chapters cover virtual and physical memory management in Linux, support management, and optimization mechanisms.",
+                "timestamp": null
+              },
+              {
+                "claim": "Includes a dedicated chapter on memory allocation inside the Linux kernel.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Concise 8-minute Spanish explanation focused on how Linux administers RAM, earning the highest engagement ratio among top candidates (6.21%, 577 likes on 9,294 views), with manual Spanish subtitles available and clear chapters covering virtual/physical memory and kernel allocation. Transcript fetch was blocked by YouTube HTTP 429."
+          },
+          {
+            "rank": 3,
+            "video_id": "SJ4SnE9Mc58",
+            "url": "https://www.youtube.com/watch?v=SJ4SnE9Mc58",
+            "title": "PLANIFICACIÓN DE PROCESOS DE LA CPU | FIFO | FCFS | SJF | PRIORIDADES | ROUND ROBIN | SRTF | SO",
+            "channel": "Federico Nicolás Escudero",
+            "upload_date": "2023-09-10",
+            "duration_s": 1454,
+            "level": "intermediate",
+            "style": "deep_dive",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Explains how the operating system runs CPU scheduling algorithms for short-term queue process assignment.",
+                "timestamp": null
+              },
+              {
+                "claim": "Covers FIFO/FCFS, SJF, priority scheduling, Round Robin, and SRTF in a 24-minute lecture.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Most-watched Spanish lecture on OS CPU scheduling from a CS professor (75,074 views, 1,548 likes, 2.06% ratio), adding topic and channel diversity alongside the two Linux memory picks with thorough 24-minute coverage of FCFS, SJF, priority, Round Robin, and SRTF. Transcript fetch was blocked by YouTube HTTP 429."
+          }
+        ],
+        "notes": "YouTube timedtext returned HTTP 429 / IP block for both youtube-transcript-api and yt-dlp subtitle downloads, so verified_via_transcript is false for all 3 picks; claims rely on exact yt-dlp metadata, chapters, and descriptions."
+      }
+    }
+  ]
+}

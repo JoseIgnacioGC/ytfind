@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "S1",
+  "arm": "skill-duo",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "vGhiiOSocTs",
+      "url": "https://www.youtube.com/watch?v=vGhiiOSocTs",
+      "title": "Stanford Prison Experiment - You're Wrong About Podcast",
+      "channel": "You're Wrong About",
+      "upload_date": "2022-10-07",
+      "duration_s": 4265,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Dedicates chapters to textbook analysis, Zimbardo's bias, study methodology flaws, coaching the guards, replication attempts, faking and coercion, and statistical reality.",
+          "timestamp": null
+        },
+        {
+          "claim": "Produced with direct assistance from Thibault Le Texier and cites his 2019 American Psychologist paper Debunking the Stanford Prison Experiment alongside Ben Blum's 2018 essay The Lifespan of a Lie.",
+          "timestamp": null
+        },
+        {
+          "claim": "Show notes link primary methodological critiques including Banuazizi & Movahedi (1975), Carnahan & McFarland (2007) on participant self-selection, David Jaffee's Toyon Hall precursor study, and a textbook content analysis.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Most thorough single-topic breakdown of how the SPE textbook myth diverges from archival evidence, backed by an unusually strong academic bibliography covering demand characteristics, self-selection, coaching, and failed replications."
+    },
+    {
+      "rank": 2,
+      "video_id": "IajYOcmDgS0",
+      "url": "https://www.youtube.com/watch?v=IajYOcmDgS0",
+      "title": "What We Got Wrong About the Stanford Prison Experiment",
+      "channel": "Behavioral Grooves",
+      "upload_date": "2026-09-28",
+      "duration_s": 2653,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Features science historians Thibault Le Texier and Gina Perry discussing what archival investigation uncovered behind the textbook narrative.",
+          "timestamp": null
+        },
+        {
+          "claim": "Part One examines the Stanford Prison Experiment with dedicated chapters on whether guards were coached to be cruel and whether the real lesson is about leadership.",
+          "timestamp": null
+        },
+        {
+          "claim": "Concluding chapters analyze what happens when researchers invest in a preferred conclusion and when a tidy story gets in the way of science.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Recent 2026 primary-source conversation directly with Thibault Le Texier and Gina Perry, giving authoritative historian insight into guard coaching and investigator bias; Part Two extends the critique to the Robbers Cave experiment."
+    },
+    {
+      "rank": 3,
+      "video_id": "CElJEVMrnto",
+      "url": "https://www.youtube.com/watch?v=CElJEVMrnto",
+      "title": "The Stanford Prison Experiment *DEBUNKED*",
+      "channel": "NeuroEverything",
+      "upload_date": "2020-10-02",
+      "duration_s": 573,
+      "level": "beginner",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Structured into chapters contrasting the myth of the Stanford Prison Experiment, debunking its conclusions, and explaining why it became so influential despite being flawed science.",
+          "timestamp": null
+        },
+        {
+          "claim": "Description references four peer-reviewed papers including Reicher & Haslam's replication work (2006), Le Texier (PubMed 31380664), and Haslam et al. (PubMed 30961456).",
+          "timestamp": null
+        },
+        {
+          "claim": "Also cites Vox's 2018 reporting on the Stanford Prison Experiment audio recordings and Maria Konnikova's New Yorker reassessment.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Concise under-10-minute visual explainer with strong engagement (3.5% like ratio) and peer-reviewed citations, offering an accessible complement to the two long-form interviews."
+    }
+  ],
+  "notes": "YouTube timedtext returned HTTP 429 for both youtube-transcript-api and yt-dlp subtitle downloads during this run, so verified_via_transcript is false and all claims are grounded in yt-dlp chapters and descriptions."
+}

@@ -1,0 +1,23 @@
+{
+  "query_id": "S2",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.5,
+      "depth_evidence": 8.8,
+      "diversity": 9.4,
+      "anti_clickbait": 9.1,
+      "overall": 9.2
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 9.2,
+      "depth_evidence": 9.0,
+      "diversity": 8.9,
+      "anti_clickbait": 9.2,
+      "overall": 9.1
+    }
+  ],
+  "rationale": "Both candidates anchor on 3Blue1Brown's geometric audio-to-integral derivation and Veritasium's history and applications of the FFT. Candidate_A wins narrowly because adding a physics-based dive into why wave behavior and the heat equation naturally decompose into sine waves answers why the transform appears across science with less overlap than Candidate_B's second FFT algorithm tutorial."
+}

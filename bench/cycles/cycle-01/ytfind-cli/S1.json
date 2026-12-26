@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "query_id": "S1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "IajYOcmDgS0",
+      "url": "https://www.youtube.com/watch?v=IajYOcmDgS0",
+      "title": "What We Got Wrong About the Stanford Prison Experiment",
+      "channel": "Behavioral Grooves",
+      "upload_date": null,
+      "duration_s": 2653,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Features science historians Thibault Le Texier (author of the 2019 American Psychologist archival debunking) and Gina Perry revisiting the Stanford Prison Experiment and Robbers Cave.",
+          "timestamp": null
+        },
+        {
+          "claim": "Examines archival evidence showing pre-written conclusions, explicit rules and coaching given to guards, and demand characteristics shaping participant behavior.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Direct primary-source discussion with the science historian who exposed the Stanford Prison Experiment archives (Thibault Le Texier) alongside Gina Perry, giving a rigorous scholarly critique of its methodology rather than repeating the textbook story."
+    },
+    {
+      "rank": 2,
+      "video_id": "sulVoOPFJYM",
+      "url": "https://www.youtube.com/watch?v=sulVoOPFJYM",
+      "title": "A Critical Look at the Stanford Prison Experiment | Robert Wright & Ben Blum [The Wright Show]",
+      "channel": "NonzeroClips",
+      "upload_date": null,
+      "duration_s": 3934,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "In-depth interview with journalist Ben Blum on his 2018 investigative essay challenging Philip Zimbardo's Stanford Prison Experiment (The Lifespan of a Lie).",
+          "timestamp": null
+        },
+        {
+          "claim": "Covers how Zimbardo shaped the narrative and coached participants, faked or exaggerated prisoner breakdowns, and why the myth persisted in culture and textbooks.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Long-form conversation with Ben Blum, whose investigative reporting broke open modern public scrutiny of the study. Ideal companion to Le Texier's archival critique for understanding both the flawed evidence and the narrative's staying power."
+    },
+    {
+      "rank": 3,
+      "video_id": "WaZCHpqEei0",
+      "url": "https://www.youtube.com/watch?v=WaZCHpqEei0",
+      "title": "The Experiment - Critical Social Psychology (3/30)",
+      "channel": "OpenLearn from The Open University",
+      "upload_date": null,
+      "duration_s": 713,
+      "level": "intermediate",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Professor Alex Haslam presents a modern critical social psychology take on Zimbardo's 1971 study through the lens of the BBC Prison Study (Reicher & Haslam).",
+          "timestamp": null
+        },
+        {
+          "claim": "Reframes guard and prisoner dynamics around shared group identity, leadership, and power rather than automatic role conformity.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Concise 12-minute academic lecture from an official university channel (Open University) offering a peer-reviewed empirical counter-perspective via the BBC Prison Study rather than a pop-psychology recap."
+    }
+  ],
+  "notes": "ytfind-cli flat search succeeded across queries, but yt-dlp enrichment and youtube-transcript-api hit YOUTUBE_RATE_LIMITED (anti-bot check). Left upload_date null and verified_via_transcript=false; claims are grounded in ytfind-cli descriptions and web verification."
+}

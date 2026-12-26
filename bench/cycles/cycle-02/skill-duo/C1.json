@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "query_id": "C1",
+  "arm": "skill-duo",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "Ng0zpx95tA0",
+      "url": "https://www.youtube.com/watch?v=Ng0zpx95tA0",
+      "title": "Sony WH-1000XM6: The Audiophile's Perspective",
+      "channel": "crinacle",
+      "upload_date": "2025-06-29",
+      "duration_s": 1052,
+      "level": "mixed",
+      "style": "review",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Description credits SoundGuys for isolation and ANC data and SuperReview for stock analog measurements, with no affiliate or retail links.",
+          "timestamp": null
+        },
+        {
+          "claim": "Chapters cover muddy sound, the companion app argument, preferred EQ settings, technical performance, isolation performance, and adaptive ANC.",
+          "timestamp": null
+        },
+        {
+          "claim": "Compares the XM6 against predecessors and competing headphones across 16 structured chapters covering build, comfort, transparency mode, and connectivity.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Direct, hype-free ANC headphone review with 496k views and a 2.89% like ratio that skips affiliate links in favor of SoundGuys isolation data, SuperReview analog measurements, and critical chapters on muddy tuning and adaptive ANC."
+    },
+    {
+      "rank": 2,
+      "video_id": "Vfygk6vW8j0",
+      "url": "https://www.youtube.com/watch?v=Vfygk6vW8j0",
+      "title": "Palmer Orbit 11 Studio Monitor Review.",
+      "channel": "Audio Science Review",
+      "upload_date": "2026-03-16",
+      "duration_s": 1744,
+      "level": "intermediate",
+      "style": "review",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Chapters progress from physical design and specs into anechoic measurements and distortion and power testing.",
+          "timestamp": null
+        },
+        {
+          "claim": "Pairs objective measurement chapters with listening tests, EQ adjustments, and a final verdict, linking directly to the full ASR forum text review.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Recent 2026 studio monitor review with a standout 4.45% like ratio (1,369 likes on 30,739 views) and zero affiliate or sponsor links, structured around anechoic, distortion, and power measurements plus EQ listening tests."
+    },
+    {
+      "rank": 3,
+      "video_id": "Ui1Gh_s_sX0",
+      "url": "https://www.youtube.com/watch?v=Ui1Gh_s_sX0",
+      "title": "Genelec 8331A.  A truly accurate desktop friendly monitor.",
+      "channel": "Erin's Audio Corner",
+      "upload_date": "2022-03-09",
+      "duration_s": 955,
+      "level": "intermediate",
+      "style": "review",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "All tests are conducted using KLIPPEL hardware and software, with full written review data linked directly on erinsaudiocorner.com.",
+          "timestamp": null
+        },
+        {
+          "claim": "Chapters break down speaker features and specs, frequency response data, directivity and polar data, distortion and limitations, and final thoughts.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Independent, reader-funded (Patreon/PayPal only, zero affiliate links) studio monitor review backed by KLIPPEL measurements covering frequency response, polar directivity, and distortion limits."
+    }
+  ],
+  "notes": "Transcript fetching failed with HTTP 429 / IP block on YouTube timedtext for both youtube-transcript-api and yt-dlp, so verified_via_transcript is false for all 3 picks and evidence relies strictly on verified chapter titles and video descriptions."
+}

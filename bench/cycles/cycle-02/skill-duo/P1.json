@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "P1",
+  "arm": "skill-duo",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "xGy4hWO_rTw",
+      "url": "https://www.youtube.com/watch?v=xGy4hWO_rTw",
+      "title": "Super-Simple Whetstone Knife Sharpening Techniques",
+      "channel": "Knifewear",
+      "upload_date": "2023-01-30",
+      "duration_s": 1590,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": true,
+      "evidence": [
+        {
+          "claim": "Compares 15 degrees per side for Japanese knives against about 22.5 degrees per side for Western knives, showing both the nickel-stack trick (3 nickels for 15 degrees, 4 for 20) and an angle clip.",
+          "timestamp": "05:59"
+        },
+        {
+          "claim": "Warns against scooping the knife with an inconsistent angle, which rounds off the edge instead of forming a crisp bevel, and stresses that consistency beats an exact degree.",
+          "timestamp": "05:48"
+        },
+        {
+          "claim": "Shows how to verify burr formation along the entire edge by sound before flipping sides, then deburrs using a ceramic honing rod and leather paddle strop.",
+          "timestamp": "12:20"
+        }
+      ],
+      "why_pick": "Most approachable end-to-end kitchen knife whetstone walkthrough from a specialty knife shop, covering soaking, stone flattening, angle finding, burr detection, deburring, and beginner mistakes like scooping the blade."
+    },
+    {
+      "rank": 2,
+      "video_id": "TkzG4giI8To",
+      "url": "https://www.youtube.com/watch?v=TkzG4giI8To",
+      "title": "Beginner's Guide to Whetstone Sharpening",
+      "channel": "Ethan Chlebowski",
+      "upload_date": "2019-10-13",
+      "duration_s": 1843,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": true,
+      "evidence": [
+        {
+          "claim": "Explains double-bevel edge geometry (typically 15 to 25 degrees per side) and advises beginners to match the existing factory bevel rather than overthinking precise angle measurements.",
+          "timestamp": "03:43"
+        },
+        {
+          "claim": "Defines the burr as a raised lip of metal felt with the thumb pad or thumbnail, analogizing alternating sides to bending a paper clip until the burr weakens and breaks off.",
+          "timestamp": "05:15"
+        },
+        {
+          "claim": "Uses the Sharpie marker trick to verify edge contact and applies light pressure only on edge-trailing strokes to maintain consistent bevel contact from heel to tip.",
+          "timestamp": "10:03"
+        }
+      ],
+      "why_pick": "Structures kitchen knife sharpening around four clear fundamentals—abrasive, angle, burr, and consistency—making the mechanics behind edge formation and stroke pressure easy for first-timers to grasp."
+    },
+    {
+      "rank": 3,
+      "video_id": "ip_MHACrqKs",
+      "url": "https://www.youtube.com/watch?v=ip_MHACrqKs",
+      "title": "How To Sharpen a Chisel (The Correct Method)",
+      "channel": "Matt Estlea",
+      "upload_date": "2021-12-27",
+      "duration_s": 1597,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": true,
+      "evidence": [
+        {
+          "claim": "Explains that chisels ship with a 25-degree primary bevel and shows adding a 30-degree secondary bevel for edge durability, noting consistency between sharpenings matters more than exact degrees.",
+          "timestamp": "01:50"
+        },
+        {
+          "claim": "Recommends flattening the finer side of a waterstone before the coarser side and rinsing between them so coarse grit does not contaminate the polishing surface.",
+          "timestamp": "19:54"
+        },
+        {
+          "claim": "Polishes the secondary bevel to 6000 grit, then lays the chisel back flat on the stone to remove the burr off the back before finishing on a leather strop.",
+          "timestamp": "21:33"
+        }
+      ],
+      "why_pick": "Comprehensive step-by-step woodworking chisel tutorial covering bevel geometry, back lapping, waterstone maintenance, honing to 6000 grit, burr removal, and stropping with a real-time demo."
+    }
+  ],
+  "notes": "Pairs two top kitchen knife whetstone tutorials with one full chisel waterstone tutorial to cover both tools requested. All three fetched auto-generated English transcripts."
+}

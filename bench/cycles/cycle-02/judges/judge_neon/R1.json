@@ -1,0 +1,31 @@
+{
+  "query_id": "R1",
+  "winner_label": "Candidate_C",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 8.9,
+      "depth_evidence": 9.4,
+      "diversity": 9.2,
+      "anti_clickbait": 8.5,
+      "overall": 9.0
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 7.2,
+      "depth_evidence": 6.8,
+      "diversity": 7.0,
+      "anti_clickbait": 7.2,
+      "overall": 7.0
+    },
+    {
+      "label": "Candidate_C",
+      "relevance": 9.4,
+      "depth_evidence": 9.3,
+      "diversity": 9.2,
+      "anti_clickbait": 8.8,
+      "overall": 9.3
+    }
+  ],
+  "rationale": "Candidate_C best satisfies the recency and sourcing requirements with three transcript-verified May 2026 videos spanning tokamak scaling bottlenecks, DOE-validated HTS/ITER/grid updates, and a Max Planck stellarator interview. Candidate_A offers outstanding physics depth but relies on a February 2025 video with an outdated ITER timeline and a startup visit with a disclosed host investment, while Candidate_B includes stale 2023-2024 lectures and duplicates the Royal Institution channel."
+}

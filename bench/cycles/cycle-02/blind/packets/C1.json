@@ -1,0 +1,263 @@
+{
+  "query_id": "C1",
+  "category": "consumer",
+  "prompt": "Find an honest, measurement-driven review of active noise-canceling headphones or studio monitors that cuts through affiliate hype and sponsored talking points.",
+  "candidates": [
+    {
+      "label": "Candidate_A",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "C1",
+        "arm": "Candidate_A",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "FfWijCRMUHI",
+            "url": "https://www.youtube.com/watch?v=FfWijCRMUHI",
+            "title": "Genelec 8361A: Amazing Powered Speaker!",
+            "channel": "Audio Science Review",
+            "upload_date": "2021-11-13",
+            "duration_s": 1063,
+            "level": "advanced",
+            "style": "review",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Presents Klippel Near-Field Scanner measurements showing flat on-axis response (+/-1.8 dB from 300 Hz to 5 kHz) and deep bass extension (~30.8 Hz at -6 dB).",
+                "timestamp": null
+              },
+              {
+                "claim": "Evaluates coaxial point-source directivity, built-in DSP room correction, and low distortion at high playback levels rather than marketing talking points.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Independent, measurement-driven studio monitor review by Audio Science Review backed by Klippel anechoic spinorama and distortion data, setting an objective benchmark without affiliate hype."
+          },
+          {
+            "rank": 2,
+            "video_id": "BexMcyrxPq0",
+            "url": "https://www.youtube.com/watch?v=BexMcyrxPq0",
+            "title": "Edifier MR4 Powered Studio Monitors Review",
+            "channel": "Erin's Audio Corner",
+            "upload_date": "2022-01-12",
+            "duration_s": 4702,
+            "level": "intermediate",
+            "style": "review",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Tests budget 2-way powered monitors on a Klippel Near-Field Scanner, exposing a 2-4 kHz crossover dip and minor midrange resonances alongside wide horizontal dispersion.",
+                "timestamp": null
+              },
+              {
+                "claim": "Quantifies practical limits including ~65-70 Hz bass extension and compression/distortion when pushed loud, contrasting real data with budget-speaker marketing claims.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Long-form, candid Klippel-based review of affordable desktop studio monitors that clearly highlights both acoustic compromises and genuine value instead of repeating promotional copy."
+          },
+          {
+            "rank": 3,
+            "video_id": "u4svKONAmTo",
+            "url": "https://www.youtube.com/watch?v=u4svKONAmTo",
+            "title": "Sony WH-1000XM6 Review: The Audiophile Perspective",
+            "channel": "Recording Now",
+            "upload_date": "2025-05-23",
+            "duration_s": 1666,
+            "level": "mixed",
+            "style": "review",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Reviews Sony's flagship ANC headphones from an audio-focused perspective covering comfort, build quality, active noise cancellation, battery life, and sound quality.",
+                "timestamp": null
+              },
+              {
+                "claim": "Compares the WH-1000XM6 directly against the XM4/XM5 and rivals including AirPods Max, Bose QuietComfort Ultra, Sonos Ace, and Sennheiser Momentum 4.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Addresses the ANC headphones angle of the query with an in-depth audiophile-oriented comparison against major competitors, complementing the two Klippel-measured studio monitor reviews."
+          }
+        ],
+        "notes": "Baseline web search only (no YouTube CLI tools or transcripts). Video IDs verified against YouTube URL search results; timestamps omitted as unverified."
+      }
+    },
+    {
+      "label": "Candidate_B",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "C1",
+        "arm": "Candidate_B",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "Ng0zpx95tA0",
+            "url": "https://www.youtube.com/watch?v=Ng0zpx95tA0",
+            "title": "Sony WH-1000XM6: The Audiophile's Perspective",
+            "channel": "crinacle",
+            "upload_date": "2025-06-29",
+            "duration_s": 1052,
+            "level": "mixed",
+            "style": "review",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Description credits SoundGuys for isolation and ANC data and SuperReview for stock analog measurements, with no affiliate or retail links.",
+                "timestamp": null
+              },
+              {
+                "claim": "Chapters cover muddy sound, the companion app argument, preferred EQ settings, technical performance, isolation performance, and adaptive ANC.",
+                "timestamp": null
+              },
+              {
+                "claim": "Compares the XM6 against predecessors and competing headphones across 16 structured chapters covering build, comfort, transparency mode, and connectivity.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Direct, hype-free ANC headphone review with 496k views and a 2.89% like ratio that skips affiliate links in favor of SoundGuys isolation data, SuperReview analog measurements, and critical chapters on muddy tuning and adaptive ANC."
+          },
+          {
+            "rank": 2,
+            "video_id": "Vfygk6vW8j0",
+            "url": "https://www.youtube.com/watch?v=Vfygk6vW8j0",
+            "title": "Palmer Orbit 11 Studio Monitor Review.",
+            "channel": "Audio Science Review",
+            "upload_date": "2026-03-16",
+            "duration_s": 1744,
+            "level": "intermediate",
+            "style": "review",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Chapters progress from physical design and specs into anechoic measurements and distortion and power testing.",
+                "timestamp": null
+              },
+              {
+                "claim": "Pairs objective measurement chapters with listening tests, EQ adjustments, and a final verdict, linking directly to the full ASR forum text review.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Recent 2026 studio monitor review with a standout 4.45% like ratio (1,369 likes on 30,739 views) and zero affiliate or sponsor links, structured around anechoic, distortion, and power measurements plus EQ listening tests."
+          },
+          {
+            "rank": 3,
+            "video_id": "Ui1Gh_s_sX0",
+            "url": "https://www.youtube.com/watch?v=Ui1Gh_s_sX0",
+            "title": "Genelec 8331A.  A truly accurate desktop friendly monitor.",
+            "channel": "Erin's Audio Corner",
+            "upload_date": "2022-03-09",
+            "duration_s": 955,
+            "level": "intermediate",
+            "style": "review",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "All tests are conducted using KLIPPEL hardware and software, with full written review data linked directly on erinsaudiocorner.com.",
+                "timestamp": null
+              },
+              {
+                "claim": "Chapters break down speaker features and specs, frequency response data, directivity and polar data, distortion and limitations, and final thoughts.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Independent, reader-funded (Patreon/PayPal only, zero affiliate links) studio monitor review backed by KLIPPEL measurements covering frequency response, polar directivity, and distortion limits."
+          }
+        ],
+        "notes": "Transcript fetching failed with HTTP 429 / IP block on YouTube timedtext for both youtube-transcript-api and yt-dlp, so verified_via_transcript is false for all 3 picks and evidence relies strictly on verified chapter titles and video descriptions."
+      }
+    },
+    {
+      "label": "Candidate_C",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "C1",
+        "arm": "Candidate_C",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "Vfygk6vW8j0",
+            "url": "https://www.youtube.com/watch?v=Vfygk6vW8j0",
+            "title": "Palmer Orbit 11 Studio Monitor Review.",
+            "channel": "Audio Science Review",
+            "upload_date": "2026-03-16",
+            "duration_s": 1744,
+            "level": "advanced",
+            "style": "review",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Dedicates over seven minutes to \"Anechoic measurements\" (282s to 732s) covering objective speaker response before listening impressions.",
+                "timestamp": null
+              },
+              {
+                "claim": "Includes a dedicated \"Distortion and power\" chapter (732s to 1262s) alongside \"Listening tests and EQ\" (1262s to 1515s) to tie subjective notes to data.",
+                "timestamp": null
+              },
+              {
+                "claim": "Links directly to the companion Audio Science Review forum text review; enriched metadata shows 0% SponsorBlock sponsor segments and 98.6% approval (1,369 likes / 20 dislikes).",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Recent (2026-03-16), zero-sponsor, measurement-first studio monitor review from Audio Science Review with 98.6% approval (quality score 90.6), dedicating ~16 minutes directly to anechoic, distortion, and power measurements before listening tests and EQ."
+          },
+          {
+            "rank": 2,
+            "video_id": "Ui1Gh_s_sX0",
+            "url": "https://www.youtube.com/watch?v=Ui1Gh_s_sX0",
+            "title": "Genelec 8331A.  A truly accurate desktop friendly monitor.",
+            "channel": "Erin's Audio Corner",
+            "upload_date": "2022-03-09",
+            "duration_s": 955,
+            "level": "intermediate",
+            "style": "review",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Separates \"Frequency response data\" (230s to 491s), \"Directivity and polar data\" (491s to 647s), and \"Distortion and limitations\" (647s to 814s) into objective chapters.",
+                "timestamp": null
+              },
+              {
+                "claim": "Description states all tests are conducted with KLIPPEL hardware and software, funded via Patreon/PayPal out of pocket, with a full written data report linked.",
+                "timestamp": null
+              },
+              {
+                "claim": "Shows 99.5% approval (1,267 likes / 6 dislikes) and 0% SponsorBlock sponsor share across 69,281 views.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Independent Klippel-measured studio monitor review with the highest viewer approval among finalists (99.5%, 0% sponsored). A tighter 16-minute alternative to #1 that highlights polar directivity and real distortion limitations for desktop nearfield buyers."
+          },
+          {
+            "rank": 3,
+            "video_id": "kdUiFcpfBm8",
+            "url": "https://www.youtube.com/watch?v=kdUiFcpfBm8",
+            "title": "Sony WH-1000XM6 Review — Overhyped Or Just Right?",
+            "channel": "RTINGS Audio",
+            "upload_date": "2025-07-03",
+            "duration_s": 821,
+            "level": "mixed",
+            "style": "review",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Chapters systematically break down \"Sound\" (137s to 278s), \"Noise Isolation\" (278s to 375s), \"Microphone\" (375s to 465s), and \"Comparisons\" (618s to 699s).",
+                "timestamp": null
+              },
+              {
+                "claim": "Evaluates the $450 flagship Sony WH-1000XM6's trade-offs directly in \"Verdict\" (699s to 782s) and links to RTINGS' standardized written lab test page.",
+                "timestamp": null
+              },
+              {
+                "claim": "Enriched metadata shows 97.1% approval (203 likes / 6 dislikes) and 0% SponsorBlock sponsor share (note: description discloses an RTINGS affiliate link).",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Best pick if the buyer specifically wants active noise-canceling headphones instead of studio monitors: tests the flagship WH-1000XM6's hype with standardized Sound, Noise Isolation, and Microphone chapters and 0% sponsored talking points."
+          }
+        ],
+        "notes": "Transcript fetch returned YOUTUBE_RATE_LIMITED from this IP for all 3 finalists, so verified_via_transcript is false and timestamps are null; per ytfind-cli protocol, did not retry in a loop. All metadata, chapters, SponsorBlock ratios, and RYD scores come directly from ytfind-cli search/inspect."
+      }
+    }
+  ]
+}

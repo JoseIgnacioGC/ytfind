@@ -1,0 +1,275 @@
+{
+  "query_id": "S1",
+  "category": "timeless",
+  "prompt": "Find a rigorous, modern explanation of the Stanford prison experiment that examines its methodological flaws rather than repeating the classic textbook narrative uncritically.",
+  "candidates": [
+    {
+      "label": "Candidate_A",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "S1",
+        "arm": "Candidate_A",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "sulVoOPFJYM",
+            "url": "https://www.youtube.com/watch?v=sulVoOPFJYM",
+            "title": "A Critical Look at the Stanford Prison Experiment | Robert Wright & Ben Blum [The Wright Show]",
+            "channel": "MeaningofLife.tv",
+            "upload_date": "2018-08-03",
+            "duration_s": null,
+            "level": "intermediate",
+            "style": "talk_podcast",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Ben Blum discusses his 2018 investigative exposé 'The Lifespan of a Lie,' using archival recordings and participant interviews to challenge the textbook narrative.",
+                "timestamp": null
+              },
+              {
+                "claim": "Examines evidence that experimenters actively coached and prodded guards to act aggressively rather than letting cruelty emerge spontaneously from assigned roles.",
+                "timestamp": null
+              },
+              {
+                "claim": "Discusses participant admissions of faked emotional breakdowns and why the myth remained durable in psychology textbooks and popular culture.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Primary-source long-form interview with investigative journalist Ben Blum directly walking through the archival evidence and participant admissions that dismantled the standard Stanford Prison Experiment narrative."
+          },
+          {
+            "rank": 2,
+            "video_id": "CElJEVMrnto",
+            "url": "https://www.youtube.com/watch?v=CElJEVMrnto",
+            "title": "The Stanford Prison Experiment *DEBUNKED*",
+            "channel": "NeuroEverything",
+            "upload_date": "2020-10-02",
+            "duration_s": 574,
+            "level": "intermediate",
+            "style": "conceptual",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Synthesizes modern debunking evidence showing how demand characteristics, scripted behavior, and lack of a control group undermine the 1971 study's scientific validity.",
+                "timestamp": null
+              },
+              {
+                "claim": "Highlights active researcher intervention, coaching of guards, and participant admissions that dramatic breakdowns were exaggerated or staged.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Concise post-2018 breakdown ideal for quickly grasping the core methodological flaws and debunking evidence without having to sit through an hour-long podcast."
+          },
+          {
+            "rank": 3,
+            "video_id": "WaZCHpqEei0",
+            "url": "https://www.youtube.com/watch?v=WaZCHpqEei0",
+            "title": "The Experiment - Critical Social Psychology (3/30)",
+            "channel": "OpenLearn from The Open University",
+            "upload_date": "2011-07-26",
+            "duration_s": null,
+            "level": "advanced",
+            "style": "deep_dive",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Features Professor Alex Haslam discussing the BBC Prison Study conducted with Steve Reicher as a critical test of Zimbardo's conclusions from a social identity perspective.",
+                "timestamp": null
+              },
+              {
+                "claim": "Contrasts Stanford's uncritical role-conformity narrative with findings that guards did not automatically become tyrannical and prisoners organized collectively to challenge authority.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Academic university lecture offering an empirical counter-study (the BBC Prison Study) that challenges Zimbardo's theoretical claims about power and automatic conformity to social roles."
+          }
+        ],
+        "notes": "Baseline arm using web search only; verified_via_transcript is false and all timestamps are null. Duration omitted where search snippets differed slightly."
+      }
+    },
+    {
+      "label": "Candidate_B",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "S1",
+        "arm": "Candidate_B",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "vGhiiOSocTs",
+            "url": "https://www.youtube.com/watch?v=vGhiiOSocTs",
+            "title": "Stanford Prison Experiment - You're Wrong About Podcast",
+            "channel": "You're Wrong About",
+            "upload_date": "2022-10-07",
+            "duration_s": 4265,
+            "level": "intermediate",
+            "style": "talk_podcast",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Dedicates chapters to textbook analysis, Zimbardo's bias, study methodology flaws, coaching the guards, replication attempts, faking and coercion, and statistical reality.",
+                "timestamp": null
+              },
+              {
+                "claim": "Produced with direct assistance from Thibault Le Texier and cites his 2019 American Psychologist paper Debunking the Stanford Prison Experiment alongside Ben Blum's 2018 essay The Lifespan of a Lie.",
+                "timestamp": null
+              },
+              {
+                "claim": "Show notes link primary methodological critiques including Banuazizi & Movahedi (1975), Carnahan & McFarland (2007) on participant self-selection, David Jaffee's Toyon Hall precursor study, and a textbook content analysis.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Most thorough single-topic breakdown of how the SPE textbook myth diverges from archival evidence, backed by an unusually strong academic bibliography covering demand characteristics, self-selection, coaching, and failed replications."
+          },
+          {
+            "rank": 2,
+            "video_id": "IajYOcmDgS0",
+            "url": "https://www.youtube.com/watch?v=IajYOcmDgS0",
+            "title": "What We Got Wrong About the Stanford Prison Experiment",
+            "channel": "Behavioral Grooves",
+            "upload_date": "2026-09-28",
+            "duration_s": 2653,
+            "level": "intermediate",
+            "style": "talk_podcast",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Features science historians Thibault Le Texier and Gina Perry discussing what archival investigation uncovered behind the textbook narrative.",
+                "timestamp": null
+              },
+              {
+                "claim": "Part One examines the Stanford Prison Experiment with dedicated chapters on whether guards were coached to be cruel and whether the real lesson is about leadership.",
+                "timestamp": null
+              },
+              {
+                "claim": "Concluding chapters analyze what happens when researchers invest in a preferred conclusion and when a tidy story gets in the way of science.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Recent 2026 primary-source conversation directly with Thibault Le Texier and Gina Perry, giving authoritative historian insight into guard coaching and investigator bias; Part Two extends the critique to the Robbers Cave experiment."
+          },
+          {
+            "rank": 3,
+            "video_id": "CElJEVMrnto",
+            "url": "https://www.youtube.com/watch?v=CElJEVMrnto",
+            "title": "The Stanford Prison Experiment *DEBUNKED*",
+            "channel": "NeuroEverything",
+            "upload_date": "2020-10-02",
+            "duration_s": 573,
+            "level": "beginner",
+            "style": "conceptual",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Structured into chapters contrasting the myth of the Stanford Prison Experiment, debunking its conclusions, and explaining why it became so influential despite being flawed science.",
+                "timestamp": null
+              },
+              {
+                "claim": "Description references four peer-reviewed papers including Reicher & Haslam's replication work (2006), Le Texier (PubMed 31380664), and Haslam et al. (PubMed 30961456).",
+                "timestamp": null
+              },
+              {
+                "claim": "Also cites Vox's 2018 reporting on the Stanford Prison Experiment audio recordings and Maria Konnikova's New Yorker reassessment.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Concise under-10-minute visual explainer with strong engagement (3.5% like ratio) and peer-reviewed citations, offering an accessible complement to the two long-form interviews."
+          }
+        ],
+        "notes": "YouTube timedtext returned HTTP 429 for both youtube-transcript-api and yt-dlp subtitle downloads during this run, so verified_via_transcript is false and all claims are grounded in yt-dlp chapters and descriptions."
+      }
+    },
+    {
+      "label": "Candidate_C",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "S1",
+        "arm": "Candidate_C",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "-ip1_VRItV0",
+            "url": "https://www.youtube.com/watch?v=-ip1_VRItV0",
+            "title": "Unlocking the Truth About the Stanford Prison Experiment (Full Episode)| National Geographic",
+            "channel": "National Geographic",
+            "upload_date": "2026-01-31",
+            "duration_s": 2661,
+            "level": "mixed",
+            "style": "deep_dive",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Chapters 'Training and rules' and 'Acting the role' examine how participants were briefed and performed their assigned roles.",
+                "timestamp": null
+              },
+              {
+                "claim": "Chapters 'Leadership intervention', 'Shaping the narrative', and 'Debunking the lie' trace experimenter steering and myth-making.",
+                "timestamp": null
+              },
+              {
+                "claim": "Description states original participants directly refute Dr. Zimbardo's long-held claims 50 years after the experiment.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Most modern (2026), accessible full-length documentary dedicated entirely to refuting the classic Stanford Prison Experiment narrative, with 12 chapters, 164k views, and 97.3% approval."
+          },
+          {
+            "rank": 2,
+            "video_id": "IajYOcmDgS0",
+            "url": "https://www.youtube.com/watch?v=IajYOcmDgS0",
+            "title": "What We Got Wrong About the Stanford Prison Experiment",
+            "channel": "Behavioral Grooves",
+            "upload_date": "2026-09-28",
+            "duration_s": 2653,
+            "level": "intermediate",
+            "style": "talk_podcast",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Features science historians Thibault Le Texier and Gina Perry examining flaws behind psychology's classic textbook studies.",
+                "timestamp": null
+              },
+              {
+                "claim": "Chapters explicitly cover 'Were the Guards Coached to Be Cruel?' and 'Is the Real Lesson About Leadership?'.",
+                "timestamp": null
+              },
+              {
+                "claim": "Second half parallels the Robbers Cave experiment to inspect how tidy narratives override messy experimental science.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Highest-rigor modern critique (Sept 2026, quality_score 90.4), featuring Thibault Le Texier directly on guard coaching and leadership bias. Ranked #2 because half the episode covers Robbers Cave."
+          },
+          {
+            "rank": 3,
+            "video_id": "sulVoOPFJYM",
+            "url": "https://www.youtube.com/watch?v=sulVoOPFJYM",
+            "title": "A Critical Look at the Stanford Prison Experiment | Robert Wright & Ben Blum [The Wright Show]",
+            "channel": "NonzeroClips",
+            "upload_date": "2018-08-03",
+            "duration_s": 3934,
+            "level": "intermediate",
+            "style": "talk_podcast",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Opens with Ben Blum's investigative essay challenging Philip Zimbardo's famous Stanford Prison Experiment.",
+                "timestamp": null
+              },
+              {
+                "claim": "Dedicated chapters inspect how a study about prisoners became one about guards and evidence that Zimbardo improperly influenced it.",
+                "timestamp": null
+              },
+              {
+                "claim": "Concluding chapters discuss unexpected political effects and what explains the experiment's enduring textbook durability.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Deep-dive 65-minute conversation (95.2% approval) with Ben Blum focusing solely on his primary-source investigation into experimenter interference and why the classic narrative survived so long."
+          }
+        ],
+        "notes": "Transcript fetch via ytfind-cli hit YOUTUBE_RATE_LIMITED (IP block), so verified_via_transcript is false and evidence relies on enriched chapter/description metadata; not retried in a loop per skill guidance. Note initial transcript CLI call also placed '--' before flags."
+      }
+    }
+  ]
+}

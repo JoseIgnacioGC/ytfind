@@ -1,0 +1,283 @@
+{
+  "query_id": "I1",
+  "category": "interviews",
+  "prompt": "Recommend compelling long-form interviews or podcasts featuring respected mathematicians or scientists discussing how automation and computers are changing mathematical discovery.",
+  "candidates": [
+    {
+      "label": "Candidate_A",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "I1",
+        "arm": "Candidate_A",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "Q8Fkpi18QXU",
+            "url": "https://www.youtube.com/watch?v=Q8Fkpi18QXU",
+            "title": "Terence Tao – How the world's top mathematician uses AI",
+            "channel": "Dwarkesh Patel",
+            "upload_date": "2026-03-20",
+            "duration_s": 5024,
+            "level": "mixed",
+            "style": "talk_podcast",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Terence Tao explains that AI makes hypothesis generation nearly free, shifting the main bottleneck in mathematics and science from generating ideas to verifying them and filtering out flawed or hallucinated arguments.",
+                "timestamp": null
+              },
+              {
+                "claim": "Tao compares scientific discovery to Kepler cycling through flawed hypotheses using Tycho Brahe's data, illustrating why human judgment and formal verification remain central alongside automated tools.",
+                "timestamp": null
+              },
+              {
+                "claim": "He describes using AI practically for coding, plotting, and literature review while explaining why frontier mathematical proofs still depend on human intuition and frameworks like Lean.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "A focused, grounded interview with Fields Medalist Terence Tao directly addressing how computers and AI alter mathematical discovery, verification bottlenecks, and day-to-day research workflows."
+          },
+          {
+            "rank": 2,
+            "video_id": "FapDpeOoumA",
+            "url": "https://www.youtube.com/watch?v=FapDpeOoumA",
+            "title": "AI Formalized Fermat's Last Theorem. Now What? | Kevin Buzzard | aboutlogic #26",
+            "channel": "aboutlogic",
+            "upload_date": "2026-12-02",
+            "duration_s": 4199,
+            "level": "mixed",
+            "style": "talk_podcast",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Algebraic number theorist Kevin Buzzard responds to AI agents formalizing Fermat's Last Theorem in Lean and evaluates what massive machine-checked proofs mean for mathematicians' understanding.",
+                "timestamp": null
+              },
+              {
+                "claim": "He contrasts linear human-written papers with large non-linear formal proof libraries, noting why raw AI-generated Lean code cannot simply be dropped into Mathlib.",
+                "timestamp": null
+              },
+              {
+                "claim": "The conversation examines how PhD training, curiosity-driven research, and error-checking in mathematical literature must adapt as automated formalization scales up.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Kevin Buzzard has been a leading voice in formalizing mathematics in Lean; this episode sharply examines the gap between machine-verified proofs and human mathematical insight."
+          },
+          {
+            "rank": 3,
+            "video_id": "n4iX1vKXza8",
+            "url": "https://www.youtube.com/watch?v=n4iX1vKXza8",
+            "title": "Alex Kontorovich on the Wildest Year in Math History | The 3b1b Podcast",
+            "channel": "3Blue1Brown",
+            "upload_date": "2026-12-18",
+            "duration_s": 6848,
+            "level": "mixed",
+            "style": "talk_podcast",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Rutgers number theorist Alex Kontorovich joins Grant Sanderson to discuss how AI-assisted results and rapid auto-formalization are reshaping expectations in pure mathematics.",
+                "timestamp": null
+              },
+              {
+                "claim": "They explore how mathematicians inspect and trust AI-generated proofs via Lean formalizations, including major milestones involving Fermat's Last Theorem and quasi-Riemann hypothesis claims.",
+                "timestamp": null
+              },
+              {
+                "claim": "The episode reflects on what mathematicians should value going forward—human intuition, problem framing, and understanding—as mechanical proof steps become increasingly automated.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Hosted by Grant Sanderson, this candid long-form conversation captures a working number theorist's perspective on AI-assisted proofs, Lean verification, and shifting values in mathematical research."
+          }
+        ],
+        "notes": "Baseline arm using only web search; metadata sourced from search results and not verified via YouTube transcripts."
+      }
+    },
+    {
+      "label": "Candidate_B",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "I1",
+        "arm": "Candidate_B",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "Q8Fkpi18QXU",
+            "url": "https://www.youtube.com/watch?v=Q8Fkpi18QXU",
+            "title": "Terence Tao – How the world’s top mathematician uses AI",
+            "channel": "Dwarkesh Patel",
+            "upload_date": "2026-03-20",
+            "duration_s": 5024,
+            "level": "mixed",
+            "style": "talk_podcast",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Description contrasts tight RL verification loops with scientific discovery, citing how Kepler and Copernicus faced decades-long epistemic verification loops.",
+                "timestamp": null
+              },
+              {
+                "claim": "Chapters cover the deductive overhang, selection bias in reported AI discoveries, and how AI makes papers richer and broader rather than deeper.",
+                "timestamp": null
+              },
+              {
+                "claim": "Later chapters examine whether humans can extract understanding from AI-solved problems, semi-formal scientific languages, and human-AI hybrids in math.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "83-minute conversation with Fields Medalist Terence Tao (531K views, 1.85% like ratio) exploring verification loops, AI-generated proofs, and human-AI collaboration in mathematical discovery."
+          },
+          {
+            "rank": 2,
+            "video_id": "KzdYKeAqWhY",
+            "url": "https://www.youtube.com/watch?v=KzdYKeAqWhY",
+            "title": "Creator of Lean: Handwritten Math Will Change Dramatically | Leonardo de Moura",
+            "channel": "Ryan Peterman",
+            "upload_date": "2026-08-10",
+            "duration_s": 4087,
+            "level": "intermediate",
+            "style": "talk_podcast",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Description introduces Leonardo de Moura, creator of Lean and the Z3 theorem prover, discussing why LLMs combined with Lean reshape software and mathematics.",
+                "timestamp": null
+              },
+              {
+                "claim": "Chapters cover how formal verification works, proof assistants versus programming languages, and how Lean has assisted in mathematical breakthroughs.",
+                "timestamp": null
+              },
+              {
+                "claim": "Additional chapters discuss how Lean will impact handwritten math, the Z3 theorem prover project, Lean versus competitors, and the future of Lean.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "68-minute interview with Lean and Z3 creator Leonardo de Moura (58K views, 1.75% like ratio), giving a rigorous tool-builder perspective on formal verification and automated proof assistants."
+          },
+          {
+            "rank": 3,
+            "video_id": "omuJpoV-Ko4",
+            "url": "https://www.youtube.com/watch?v=omuJpoV-Ko4",
+            "title": "The Strip Mining of Mathematical Proofs (with Hugo Duminil-Copin) - Numberphile Podcast",
+            "channel": "Numberphile2",
+            "upload_date": "2026-10-14",
+            "duration_s": 2012,
+            "level": "mixed",
+            "style": "talk_podcast",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Description notes Fields Medalist Hugo Duminil-Copin reacting to 16 proofs among hundreds recently published by OpenAI and asking what comes next for mathematics.",
+                "timestamp": null
+              },
+              {
+                "claim": "Chapters cover mathematics as a human endeavor, a critique of AI in mathematics, and human understanding versus computation.",
+                "timestamp": null
+              },
+              {
+                "claim": "Remaining chapters address the future of math careers, creativity and serendipity, personal research and AI use, and the value of mathematical outreach.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "33-minute Numberphile Podcast episode featuring Fields Medalist Hugo Duminil-Copin (105K views, 1.68% like ratio), adding a candid human-centered critique of automated proof generation."
+          }
+        ],
+        "notes": "YouTube timedtext returned HTTP 429/IpBlocked via youtube-transcript-api and yt-dlp; evidence is grounded strictly in fetched chapter titles and descriptions (verified_via_transcript=false)."
+      }
+    },
+    {
+      "label": "Candidate_C",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "I1",
+        "arm": "Candidate_C",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "Q8Fkpi18QXU",
+            "url": "https://www.youtube.com/watch?v=Q8Fkpi18QXU",
+            "title": "Terence Tao – How the world’s top mathematician uses AI",
+            "channel": "Dwarkesh Patel",
+            "upload_date": "2026-03-20",
+            "duration_s": 5024,
+            "level": "mixed",
+            "style": "talk_podcast",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Chapters cover how long verification loops work in scientific discovery, opening with Kepler's discovery of planetary motion compared to high-temperature LLMs.",
+                "timestamp": null
+              },
+              {
+                "claim": "Chapters examine the deductive overhang, selection bias in reported AI discoveries, and whether AI makes papers richer and broader rather than deeper.",
+                "timestamp": null
+              },
+              {
+                "claim": "Chapters conclude with proposals for a semi-formal language for scientists and why human-AI hybrids will dominate mathematics longer than expected.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Fields Medalist Terence Tao delivers the highest-scoring interview (QS 94.8, 98.1% approval, 531k views) on how automation reshapes mathematical discovery, verification loops, and human understanding."
+          },
+          {
+            "rank": 2,
+            "video_id": "KzdYKeAqWhY",
+            "url": "https://www.youtube.com/watch?v=KzdYKeAqWhY",
+            "title": "Creator of Lean: Handwritten Math Will Change Dramatically | Leonardo de Moura",
+            "channel": "Ryan Peterman",
+            "upload_date": "2026-08-10",
+            "duration_s": 4087,
+            "level": "intermediate",
+            "style": "talk_podcast",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Chapters explain how formal verification works, proof assistants versus programming languages, and why LLMs combined with Lean reshape math and software.",
+                "timestamp": null
+              },
+              {
+                "claim": "Dedicated chapters cover how Lean has assisted in mathematical breakthroughs and how formalization will impact handwritten mathematics.",
+                "timestamp": null
+              },
+              {
+                "claim": "Later chapters trace the Z3 theorem prover project, compare Lean against competitors, and outline the future of Lean.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Direct perspective from the creator of Lean and Z3 (QS 90.5, 98.2% approval, 58k views), pairing hands-on tool-building insights with a lucid look at automated proof infrastructure."
+          },
+          {
+            "rank": 3,
+            "video_id": "FapDpeOoumA",
+            "url": "https://www.youtube.com/watch?v=FapDpeOoumA",
+            "title": "AI Formalized Fermat's Last Theorem. Now What? | Kevin Buzzard | aboutlogic #26",
+            "channel": "aboutlogic",
+            "upload_date": "2026-12-02",
+            "duration_s": 4199,
+            "level": "advanced",
+            "style": "talk_podcast",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Chapters examine AI formalizing Fermat's Last Theorem, non-linear proof structures, the apply tactic, and treating proofs as levels of a game.",
+                "timestamp": null
+              },
+              {
+                "claim": "Middle chapters debate ugly AI proofs, AI-generated Lean libraries, whether OpenAI's Lean files prove what PDFs claim, and hidden hypotheses.",
+                "timestamp": null
+              },
+              {
+                "claim": "Closing chapters tackle what mathematicians mean by understanding, the crystalline cohomology error, Navier-Stokes formalization, and PhD training.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Imperial College London number theorist Kevin Buzzard offers an unvarnished practitioner view (QS 88.4, 97.3% approval) on AI formalizing Fermat's Last Theorem and reshaping math research and PhD training."
+          }
+        ],
+        "notes": "Transcript verification failed because ytfind-cli transcript hit YOUTUBE_RATE_LIMITED (IP blocked on youtube_transcript_api) for all 3 finalists; did not retry in a loop. Metadata, chapters, and quality scores were verified via ytfind-cli inspect."
+      }
+    }
+  ]
+}

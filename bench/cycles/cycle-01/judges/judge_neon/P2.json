@@ -1,0 +1,23 @@
+{
+  "query_id": "P2",
+  "winner_label": "Candidate_B",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 8.6,
+      "depth_evidence": 7.4,
+      "diversity": 8.5,
+      "anti_clickbait": 8.5,
+      "overall": 8.2
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 9.5,
+      "depth_evidence": 9.6,
+      "diversity": 9.0,
+      "anti_clickbait": 9.2,
+      "overall": 9.4
+    }
+  ],
+  "rationale": "Candidate_B clearly wins with transcript-verified, timestamped, concrete dialing-in guidance across all three picks—explicitly addressing the anti-gadget requirement at 10:07 in rank 1 and transparently noting optional branded tools in rank 3. Candidate_A selects reputable classic channels like James Hoffmann, but provides unverified, generic evidence without addressing the anti-gadget constraint."
+}

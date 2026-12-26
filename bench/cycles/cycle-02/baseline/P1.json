@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "query_id": "P1",
+  "arm": "baseline",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "TkzG4giI8To",
+      "url": "https://www.youtube.com/watch?v=TkzG4giI8To",
+      "title": "Beginner's Guide to Whetstone Sharpening",
+      "channel": "Ethan Chlebowski",
+      "upload_date": "2019-10-13",
+      "duration_s": 1780,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers four core fundamentals of whetstone sharpening: abrasive grit selection, holding a consistent 15-to-25-degree angle, burr formation, and consistency.",
+          "timestamp": null
+        },
+        {
+          "claim": "Demonstrates an end-to-end kitchen knife sharpening walkthrough while calling out mistakes such as inconsistent angles, skipping burr checks, and dragging coarse grit onto finer stones.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Most balanced beginner-friendly, step-by-step whetstone tutorial that explains angles, burr formation, and common mistakes clearly in one video."
+    },
+    {
+      "rank": 2,
+      "video_id": "2Vu6Dq00v7I",
+      "url": "https://www.youtube.com/watch?v=2Vu6Dq00v7I",
+      "title": "Sharpening a Knife on a Stone (Knife Skills Series, Ep. 5)",
+      "channel": "Helen Rennie",
+      "upload_date": "2018-10-11",
+      "duration_s": 854,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Shows how to build muscle memory for 15-degree Japanese and 20-degree Western angles using Wedgek angle guides before transitioning to freehand sharpening.",
+          "timestamp": null
+        },
+        {
+          "claim": "Explains raising a continuous burr with push-stroke fingertip pressure, shearing it off lightly on higher grit, and avoiding mistakes like heavy deburring pressure, counting strokes, or skipping stone flattening.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Concise, methodical 14-minute guide tailored for home cooks, ideal if you want practical pressure cues, angle-guide tips, and common pitfalls without a long runtime."
+    },
+    {
+      "rank": 3,
+      "video_id": "Yk3IcKUtp8U",
+      "url": "https://www.youtube.com/watch?v=Yk3IcKUtp8U",
+      "title": "Blade Sharpening Fundamentals",
+      "channel": "Carter Cutlery",
+      "upload_date": null,
+      "duration_s": null,
+      "level": "mixed",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Full-length instructional masterclass by Murray Carter covering freehand sharpening geometry, maintaining consistent angles without rocking, and stone progression.",
+          "timestamp": null
+        },
+        {
+          "claim": "Stresses burr formation and clean burr removal alongside live troubleshooting of common errors such as wrong pressure, shifting angles, and skipping steps.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Comprehensive deep-dive reference for learners who want exhaustive freehand technique, edge geometry fundamentals, and live mistake troubleshooting."
+    }
+  ],
+  "notes": "Baseline web search recommendations; metadata verified via search snippets only and no transcripts inspected."
+}

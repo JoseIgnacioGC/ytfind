@@ -1,0 +1,171 @@
+{
+  "query_id": "C2",
+  "category": "consumer",
+  "prompt": "Recommend a realistic video on buying a used car without getting burned, focusing on mechanical inspection, service history, and common dealership traps.",
+  "candidates": [
+    {
+      "label": "Candidate_A",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "C2",
+        "arm": "Candidate_A",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "PAxh4gqwHbY",
+            "url": "https://www.youtube.com/watch?v=PAxh4gqwHbY",
+            "title": "How To Properly Inspect a Used Car So You Wouldn't Buy a Lemon",
+            "channel": "The Car Care Nut",
+            "upload_date": "2025-05-24",
+            "duration_s": 3703,
+            "level": "mixed",
+            "style": "deep_dive",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Video chapters cover test drive, under-hood inspection, exterior check, computer scan, under-car lift inspection, and service history check.",
+                "timestamp": null
+              },
+              {
+                "claim": "Walkthrough combines a physical under-car and engine-bay evaluation with an OBD computer scan before reviewing maintenance records.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Best single realistic guide for avoiding a mechanical lemon: a master technician and shop owner walks through a full 61-minute inspection covering test driving, under-hood, exterior, computer scanning, lift checks, and service history."
+          },
+          {
+            "rank": 2,
+            "video_id": "6wFPGbRLwaQ",
+            "url": "https://www.youtube.com/watch?v=6wFPGbRLwaQ",
+            "title": "NEVER Answer These Questions When Buying a Car | Former Dealer Shares Car Buying Tips",
+            "channel": "CarEdge",
+            "upload_date": "2023-08-22",
+            "duration_s": 542,
+            "level": "beginner",
+            "style": "conceptual",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Breaks down dealership word tracks around browsing urgency, trade-ins, down payments, and monthly payment targets that reduce buyer leverage.",
+                "timestamp": null
+              },
+              {
+                "claim": "Explains keeping negotiations anchored on the out-the-door (OTD) price and avoiding financing or trade-in disclosure until price is set.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Directly covers the dealership traps pillar in under 10 minutes: a former dealer exposes common sales-floor questions used to inflate deals and shows how to steer negotiations back to the out-the-door price."
+          },
+          {
+            "rank": 3,
+            "video_id": "vC8LbvYk6es",
+            "url": "https://www.youtube.com/watch?v=vC8LbvYk6es",
+            "title": "How to Inspect a Used Car for Purchase",
+            "channel": "ChrisFix",
+            "upload_date": "2016-01-09",
+            "duration_s": 602,
+            "level": "beginner",
+            "style": "hands_on",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Walks through a parked roadside exterior inspection covering body panel gaps, rust, glass, tires, brake rotors, and inspection stickers.",
+                "timestamp": null
+              },
+              {
+                "claim": "Pairs the 10-minute video with a downloadable checklist PDF as the opening installment of a multi-part used-car buying series.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Best concise starter checklist when inspecting a car in person before scheduling a mechanic: shows beginners how to spot accident repairs, uneven tire wear, rust, and basic red flags in 10 minutes."
+          }
+        ],
+        "notes": "ytfind-cli search returned exact titles, channels, and durations, but enrich/transcript failed with YOUTUBE_RATE_LIMITED (anti-bot check on this IP). Dates and chapter summaries were supplemented via web search; verified_via_transcript is false and timestamps are null."
+      }
+    },
+    {
+      "label": "Candidate_B",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "C2",
+        "arm": "Candidate_B",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "PAxh4gqwHbY",
+            "url": "https://www.youtube.com/watch?v=PAxh4gqwHbY",
+            "title": "How To Properly Inspect a Used Car So You Wouldn't Buy a Lemon",
+            "channel": "The Car Care Nut",
+            "upload_date": "2025-05-24",
+            "duration_s": 3512,
+            "level": "mixed",
+            "style": "deep_dive",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Walks through a master technician's step-by-step inspection covering the test drive, under-the-hood checks, exterior panels, and under-car condition.",
+                "timestamp": null
+              },
+              {
+                "claim": "Covers performing an OBD2 computer scan to catch cleared fault codes and unready monitors before purchasing.",
+                "timestamp": null
+              },
+              {
+                "claim": "Reviews how to verify a used vehicle's service history and maintenance consistency to spot neglect.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Most thorough single video from a master technician directly addressing mechanical inspection and service history verification to avoid buying a lemon."
+          },
+          {
+            "rank": 2,
+            "video_id": "Uyl7mS0kW54",
+            "url": "https://www.youtube.com/watch?v=Uyl7mS0kW54",
+            "title": "NEGOTIATION HACK (Out the Door Price is KILLER) Kevin Hunter The Homework Guy",
+            "channel": "Kevin Hunter The Homework Guy",
+            "upload_date": "2024-04-27",
+            "duration_s": 1059,
+            "level": "beginner",
+            "style": "conceptual",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Explains using a written out-the-door price to counter dealership tactics that hide junk fees and add-ons behind monthly payment quotes.",
+                "timestamp": null
+              },
+              {
+                "claim": "Breaks down how to navigate dealer negotiation traps and avoid losing leverage during the buying process.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Directly fills the dealership-traps gap by teaching practical negotiation defenses against hidden fees and payment-focused sales pitches."
+          },
+          {
+            "rank": 3,
+            "video_id": "HDv5bUR_Plo",
+            "url": "https://www.youtube.com/watch?v=HDv5bUR_Plo",
+            "title": "How to Check a Used Car Before Buying (Checking the Engine)",
+            "channel": "ChrisFix",
+            "upload_date": "2016-04-23",
+            "duration_s": 1863,
+            "level": "beginner",
+            "style": "hands_on",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Demonstrates hands-on engine bay inspection checks including fluids, belts, hoses, and mechanical red flags for DIY buyers.",
+                "timestamp": null
+              },
+              {
+                "claim": "Pairs with a widely used printable inspection checklist to evaluate vehicles methodically in person.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Accessible, beginner-friendly mechanical walkthrough that pairs cleanly with a printable checklist when inspecting a used car in person."
+          }
+        ],
+        "notes": "Baseline search_web recommendations; no transcripts inspected, so verified_via_transcript is false and all timestamps are null."
+      }
+    }
+  ]
+}

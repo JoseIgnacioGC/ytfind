@@ -1,0 +1,31 @@
+{
+  "query_id": "P1",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.6,
+      "depth_evidence": 9.5,
+      "diversity": 9.5,
+      "anti_clickbait": 9.5,
+      "overall": 9.5
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.2,
+      "depth_evidence": 7.0,
+      "diversity": 7.8,
+      "anti_clickbait": 8.8,
+      "overall": 7.9
+    },
+    {
+      "label": "Candidate_C",
+      "relevance": 9.3,
+      "depth_evidence": 9.3,
+      "diversity": 8.8,
+      "anti_clickbait": 9.4,
+      "overall": 9.2
+    }
+  ],
+  "rationale": "Candidate_A excels with three transcript-verified, timestamped tutorials that cleanly complement one another—a complete knife walkthrough (Knifewear), a dedicated beginner-mistakes diagnostic (Ethan Chlebowski), and a strictly freehand chisel masterclass (Paul Sellers). Candidate_C is also strong and transcript-verified but repeats two ~28-minute beginner knife guides and does not confirm jig-free hand sharpening on its chisel pick, while Candidate_B lacks transcripts, timestamps, and complete metadata."
+}

@@ -1,0 +1,23 @@
+{
+  "query_id": "P1",
+  "winner_label": "Candidate_B",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.1,
+      "depth_evidence": 8.3,
+      "diversity": 8.4,
+      "anti_clickbait": 9.2,
+      "overall": 8.7
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 9.3,
+      "depth_evidence": 8.7,
+      "diversity": 9.3,
+      "anti_clickbait": 9.1,
+      "overall": 9.1
+    }
+  ],
+  "rationale": "Candidate_B covers both kitchen knives and woodworking chisels across three distinct specialist perspectives, backed by complete date and duration metadata and concrete chapter-level mechanics on angles, burrs, back-flattening, and beginner mistakes. Candidate_A selects strong freehand knife tutorials but omits chisels entirely and lacks upload date and runtime metadata on its third pick."
+}

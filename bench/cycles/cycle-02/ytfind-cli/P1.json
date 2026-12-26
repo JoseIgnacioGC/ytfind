@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "P1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "xGy4hWO_rTw",
+      "url": "https://www.youtube.com/watch?v=xGy4hWO_rTw",
+      "title": "Super-Simple Whetstone Knife Sharpening Techniques",
+      "channel": "Knifewear",
+      "upload_date": "2023-01-30",
+      "duration_s": 1590,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": true,
+      "evidence": [
+        {
+          "claim": "Sets target angles at 15 degrees per side for Japanese knives and about 22.5 degrees for Western knives, showing both freehand halving and a stacked-nickel guide (three for 15 deg, four for 20 deg).",
+          "timestamp": "05:08"
+        },
+        {
+          "claim": "Demonstrates checking for a burr along the opposite bevel with the thumb pad (feeling rough like Velcro) and warns not to advance until the burr spans the entire blade length.",
+          "timestamp": "09:13"
+        },
+        {
+          "claim": "Shows how to deburr by drawing the full edge side-to-side like snapping off a tin-can lid, plus truing a worn stone flat before moving to the 1000-grit stone.",
+          "timestamp": "15:15"
+        }
+      ],
+      "why_pick": "Most complete step-by-step kitchen knife whetstone tutorial (90.1 quality score, 97.5% approval, 2.37M views): covers soaking, exact angle-finding tricks, burr formation and removal, tip handling, stone flattening, and paper testing without skipping fundamentals."
+    },
+    {
+      "rank": 2,
+      "video_id": "tahaaHxhbsA",
+      "url": "https://www.youtube.com/watch?v=tahaaHxhbsA",
+      "title": "Whetstone Sharpening Mistakes that Most Beginners Make",
+      "channel": "Ethan Chlebowski",
+      "upload_date": "2020-05-20",
+      "duration_s": 505,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": true,
+      "evidence": [
+        {
+          "claim": "Addresses Mistake #1 (inconsistent angle) with the Sharpie marker trick to visualize exactly where the whetstone removes steel along the bevel and adjust angle height.",
+          "timestamp": "01:11"
+        },
+        {
+          "claim": "Addresses Mistake #2 (wrong pressure) using a kitchen scale to calibrate 4-6 lb of pressure for normal knives and up to 8 lb for dull ones, plus Mistake #3 (picking the right starting grit).",
+          "timestamp": "03:12"
+        },
+        {
+          "claim": "Addresses Mistake #4 (switching stones too soon): establish and flip a full-length burr on the 1000-grit stone and pass a cut test before moving to higher polishing grits.",
+          "timestamp": "05:14"
+        }
+      ],
+      "why_pick": "Tightest troubleshooting companion specifically focused on common whetstone mistakes (89.4 quality score, 97.4% approval, 11.4M views). Pairs actionable diagnostics like the Sharpie test and scale pressure check with clear burr progression rules."
+    },
+    {
+      "rank": 3,
+      "video_id": "GN4yr7vp4I4",
+      "url": "https://www.youtube.com/watch?v=GN4yr7vp4I4",
+      "title": "How to Sharpen a Chisel | Paul Sellers",
+      "channel": "Paul Sellers",
+      "upload_date": "2017-02-27",
+      "duration_s": 433,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": true,
+      "evidence": [
+        {
+          "claim": "Warns against obsessing over completely removing a hollow back on a new chisel; keep the back dead flat near the edge without lifting and polish through coarse, medium, and 1200-grit superfine.",
+          "timestamp": "01:00"
+        },
+        {
+          "claim": "Demonstrates finding the factory bevel angle purely freehand with no jigs, rocking slightly to create a subtle camber, and checking for an even burr along the underside across each grit.",
+          "timestamp": "04:05"
+        },
+        {
+          "claim": "Removes the burr across the full chisel width on the fine stone, then strops 30 pulls on a compound-charged leather strop before buffing the back to confirm zero burr remains.",
+          "timestamp": "05:05"
+        }
+      ],
+      "why_pick": "Covers the chisel side of the query with pure freehand technique and zero jigs (92.3 quality score, 98.6% approval, 964K views, manual English captions). Concise 7-minute masterclass from back initialization to bevel angle feel, burr checks, and stropping."
+    }
+  ],
+  "notes": "All three finalists verified via ytfind-cli transcript with SponsorBlock stripping; covers both kitchen knives and chisels by hand."
+}

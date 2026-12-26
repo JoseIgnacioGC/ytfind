@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "query_id": "S1",
+  "arm": "baseline",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "sulVoOPFJYM",
+      "url": "https://www.youtube.com/watch?v=sulVoOPFJYM",
+      "title": "A Critical Look at the Stanford Prison Experiment | Robert Wright & Ben Blum [The Wright Show]",
+      "channel": "MeaningofLife.tv",
+      "upload_date": "2018-08-03",
+      "duration_s": null,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Ben Blum discusses his 2018 investigative exposé 'The Lifespan of a Lie,' using archival recordings and participant interviews to challenge the textbook narrative.",
+          "timestamp": null
+        },
+        {
+          "claim": "Examines evidence that experimenters actively coached and prodded guards to act aggressively rather than letting cruelty emerge spontaneously from assigned roles.",
+          "timestamp": null
+        },
+        {
+          "claim": "Discusses participant admissions of faked emotional breakdowns and why the myth remained durable in psychology textbooks and popular culture.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Primary-source long-form interview with investigative journalist Ben Blum directly walking through the archival evidence and participant admissions that dismantled the standard Stanford Prison Experiment narrative."
+    },
+    {
+      "rank": 2,
+      "video_id": "CElJEVMrnto",
+      "url": "https://www.youtube.com/watch?v=CElJEVMrnto",
+      "title": "The Stanford Prison Experiment *DEBUNKED*",
+      "channel": "NeuroEverything",
+      "upload_date": "2020-10-02",
+      "duration_s": 574,
+      "level": "intermediate",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Synthesizes modern debunking evidence showing how demand characteristics, scripted behavior, and lack of a control group undermine the 1971 study's scientific validity.",
+          "timestamp": null
+        },
+        {
+          "claim": "Highlights active researcher intervention, coaching of guards, and participant admissions that dramatic breakdowns were exaggerated or staged.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Concise post-2018 breakdown ideal for quickly grasping the core methodological flaws and debunking evidence without having to sit through an hour-long podcast."
+    },
+    {
+      "rank": 3,
+      "video_id": "WaZCHpqEei0",
+      "url": "https://www.youtube.com/watch?v=WaZCHpqEei0",
+      "title": "The Experiment - Critical Social Psychology (3/30)",
+      "channel": "OpenLearn from The Open University",
+      "upload_date": "2011-07-26",
+      "duration_s": null,
+      "level": "advanced",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Features Professor Alex Haslam discussing the BBC Prison Study conducted with Steve Reicher as a critical test of Zimbardo's conclusions from a social identity perspective.",
+          "timestamp": null
+        },
+        {
+          "claim": "Contrasts Stanford's uncritical role-conformity narrative with findings that guards did not automatically become tyrannical and prisoners organized collectively to challenge authority.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Academic university lecture offering an empirical counter-study (the BBC Prison Study) that challenges Zimbardo's theoretical claims about power and automatic conformity to social roles."
+    }
+  ],
+  "notes": "Baseline arm using web search only; verified_via_transcript is false and all timestamps are null. Duration omitted where search snippets differed slightly."
+}

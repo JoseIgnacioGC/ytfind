@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "query_id": "P2",
+  "arm": "baseline",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "lFwJF-_SUr0",
+      "url": "https://www.youtube.com/watch?v=lFwJF-_SUr0",
+      "title": "How I Dial-In Espresso - Part #1",
+      "channel": "James Hoffmann",
+      "upload_date": "2019-09-26",
+      "duration_s": 910,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Demonstrates a repeatable workflow for dialing in a new bag of coffee by adjusting grind size, dose, and yield.",
+          "timestamp": null
+        },
+        {
+          "claim": "Uses shot time as a diagnostic reading after fixing dose and yield, letting taste guide incremental grind adjustments.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "A practical, hands-on walkthrough from James Hoffmann showing real-time shot dialing focused on grind size, extraction time, and tasting decisions for home setups."
+    },
+    {
+      "rank": 2,
+      "video_id": "TrQfn4jcWS8",
+      "url": "https://www.youtube.com/watch?v=TrQfn4jcWS8",
+      "title": "HOW TO DIAL IN ESPRESSO: Quick and Easy Guide",
+      "channel": "Lance Hedrick",
+      "upload_date": "2021-12-14",
+      "duration_s": 426,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Breaks down beginner-friendly espresso dialing using dose-to-yield ratios such as 1:2 or 1:2.5 and target brew times.",
+          "timestamp": null
+        },
+        {
+          "claim": "Explains how to adjust grind size and navigate sour, sweet, and bitter taste notes to fine-tune each shot.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Concise 7-minute guide that distills dialing in into clear ratio, grind, time, and taste adjustments anyone can apply immediately at home."
+    },
+    {
+      "rank": 3,
+      "video_id": "ihswJ9vtqXk",
+      "url": "https://www.youtube.com/watch?v=ihswJ9vtqXk",
+      "title": "Espresso Recipe: How to make consistently better tasting coffee",
+      "channel": "Seven Miles Coffee Roasters",
+      "upload_date": null,
+      "duration_s": 465,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Structures an espresso recipe around three measurable pillars: dry coffee dose, liquid yield, and extraction time.",
+          "timestamp": null
+        },
+        {
+          "claim": "Shows the iterative loop of adjusting grind size to alter puck resistance, checking shot time, and evaluating flavor until the coffee tastes balanced.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Straightforward 8-minute tutorial connecting dose, yield, grind changes, and shot timing directly to cup taste, ideal as a second perspective alongside Hoffmann and Hedrick."
+    }
+  ],
+  "notes": "Baseline arm using web search only; upload_date left null where unconfirmed and no transcript verification performed."
+}

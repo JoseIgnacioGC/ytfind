@@ -1,0 +1,121 @@
+{
+  "cycle_id": "cycle-02",
+  "timestamp_utc": "2026-12-26T21:59:11.373166400+00:00",
+  "ytfind_commit": "4b51a6b",
+  "model": "Gemini Helium (High)",
+  "note": "Cycle 2 (3-arm: baseline vs skill-duo vs ytfind-cli v0.2; 2 blind judges)",
+  "query_ids": [
+    "C1",
+    "I1",
+    "M1",
+    "P1",
+    "R1",
+    "S1"
+  ],
+  "arms": [
+    {
+      "arm": "baseline",
+      "query_count": 6,
+      "rec_count": 18,
+      "valid_json_rate": 1.0,
+      "video_exists_rate": 1.0,
+      "hallucination_rate": 0.0,
+      "title_match_avg": 0.914,
+      "channel_match_rate": 0.778,
+      "duration_accuracy_rate": 0.0,
+      "date_accuracy_rate": 0.0,
+      "metadata_accuracy_rate": 0.846,
+      "transcript_verified_rate": 0.0,
+      "timestamp_validity_rate": 0.0,
+      "captions_rate": 0.0,
+      "short_rate": 0.0,
+      "avg_approval_ratio": 0.971,
+      "avg_quality_score": null,
+      "avg_age_days": null,
+      "avg_sponsor_ratio": null,
+      "avg_judge_score": 7.825,
+      "judge_rank1_win_rate": 0.0,
+      "factual_composite": 61.322,
+      "category_scores": {
+        "consumer": 79.59,
+        "hands_on": 77.87,
+        "interviews": 83.05,
+        "multilingual": 72.962,
+        "recent": 74.15,
+        "timeless": 78.97
+      }
+    },
+    {
+      "arm": "skill-duo",
+      "query_count": 6,
+      "rec_count": 18,
+      "valid_json_rate": 1.0,
+      "video_exists_rate": 1.0,
+      "hallucination_rate": 0.0,
+      "title_match_avg": 1.0,
+      "channel_match_rate": 0.944,
+      "duration_accuracy_rate": 0.0,
+      "date_accuracy_rate": 0.0,
+      "metadata_accuracy_rate": 0.972,
+      "transcript_verified_rate": 0.333,
+      "timestamp_validity_rate": 1.0,
+      "captions_rate": 0.0,
+      "short_rate": 0.0,
+      "avg_approval_ratio": 0.98,
+      "avg_quality_score": null,
+      "avg_age_days": null,
+      "avg_sponsor_ratio": null,
+      "avg_judge_score": 8.975,
+      "judge_rank1_win_rate": 0.333,
+      "factual_composite": 84.179,
+      "category_scores": {
+        "consumer": 83.78,
+        "hands_on": 95.5,
+        "interviews": 84.82,
+        "multilingual": 82.89,
+        "recent": 96.09,
+        "timeless": 84.98
+      }
+    },
+    {
+      "arm": "ytfind-cli",
+      "query_count": 6,
+      "rec_count": 18,
+      "valid_json_rate": 1.0,
+      "video_exists_rate": 1.0,
+      "hallucination_rate": 0.0,
+      "title_match_avg": 1.0,
+      "channel_match_rate": 0.944,
+      "duration_accuracy_rate": 0.0,
+      "date_accuracy_rate": 0.0,
+      "metadata_accuracy_rate": 0.972,
+      "transcript_verified_rate": 0.333,
+      "timestamp_validity_rate": 1.0,
+      "captions_rate": 0.0,
+      "short_rate": 0.0,
+      "avg_approval_ratio": 0.981,
+      "avg_quality_score": null,
+      "avg_age_days": null,
+      "avg_sponsor_ratio": null,
+      "avg_judge_score": 9.042,
+      "judge_rank1_win_rate": 0.667,
+      "factual_composite": 84.189,
+      "category_scores": {
+        "consumer": 84.34,
+        "hands_on": 97.28,
+        "interviews": 85.79,
+        "multilingual": 83.89,
+        "recent": 94.79,
+        "timeless": 84.0
+      }
+    }
+  ],
+  "judge_stats": {
+    "judges": [
+      "judge_carbon",
+      "judge_neon"
+    ],
+    "queries_judged": 6,
+    "pairwise_winner_agreement": 1.0
+  }
+}

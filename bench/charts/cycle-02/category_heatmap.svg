@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="416" viewBox="0 0 820 416" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect width="820" height="416" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="32" y="42" fill="#e6edf3" font-size="20" font-weight="600">Performance by Topic Category</text>
+<text x="32" y="64" fill="#8b949e" font-size="13">Cycle: cycle-02 | Combined score (50% factual + 50% blind judge, 0–100)</text>
+<text x="312.5" y="98" fill="#e6edf3" font-size="12" font-weight="600" text-anchor="middle">Baseline (Web Only)</text>
+<text x="497.5" y="98" fill="#e6edf3" font-size="12" font-weight="600" text-anchor="middle">Skill Duo (yt-dlp + yta)</text>
+<text x="682.5" y="98" fill="#e6edf3" font-size="12" font-weight="600" text-anchor="middle">ytfind-cli + Skill</text>
+<text x="36" y="137.0" fill="#e6edf3" font-size="13">consumer</text>
+<rect x="226.0" y="112.0" width="173.0" height="36" rx="6" fill="#2d4f38" stroke="#30363d" stroke-width="1"/>
+<text x="312.5" y="135.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">79.6</text>
+<rect x="411.0" y="112.0" width="173.0" height="36" rx="6" fill="#2d4f38" stroke="#30363d" stroke-width="1"/>
+<text x="497.5" y="135.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">83.8</text>
+<rect x="596.0" y="112.0" width="173.0" height="36" rx="6" fill="#2d4f38" stroke="#30363d" stroke-width="1"/>
+<text x="682.5" y="135.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">84.3</text>
+<text x="36" y="183.0" fill="#e6edf3" font-size="13">hands on</text>
+<rect x="226.0" y="158.0" width="173.0" height="36" rx="6" fill="#2d4f38" stroke="#30363d" stroke-width="1"/>
+<text x="312.5" y="181.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">77.9</text>
+<rect x="411.0" y="158.0" width="173.0" height="36" rx="6" fill="#1f6f3d" stroke="#30363d" stroke-width="1"/>
+<text x="497.5" y="181.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">95.5</text>
+<rect x="596.0" y="158.0" width="173.0" height="36" rx="6" fill="#1f6f3d" stroke="#30363d" stroke-width="1"/>
+<text x="682.5" y="181.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">97.3</text>
+<text x="36" y="229.0" fill="#e6edf3" font-size="13">interviews</text>
+<rect x="226.0" y="204.0" width="173.0" height="36" rx="6" fill="#2d4f38" stroke="#30363d" stroke-width="1"/>
+<text x="312.5" y="227.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">83.0</text>
+<rect x="411.0" y="204.0" width="173.0" height="36" rx="6" fill="#2d4f38" stroke="#30363d" stroke-width="1"/>
+<text x="497.5" y="227.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">84.8</text>
+<rect x="596.0" y="204.0" width="173.0" height="36" rx="6" fill="#1f6f3d" stroke="#30363d" stroke-width="1"/>
+<text x="682.5" y="227.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">85.8</text>
+<text x="36" y="275.0" fill="#e6edf3" font-size="13">multilingual</text>
+<rect x="226.0" y="250.0" width="173.0" height="36" rx="6" fill="#2d4f38" stroke="#30363d" stroke-width="1"/>
+<text x="312.5" y="273.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">73.0</text>
+<rect x="411.0" y="250.0" width="173.0" height="36" rx="6" fill="#2d4f38" stroke="#30363d" stroke-width="1"/>
+<text x="497.5" y="273.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">82.9</text>
+<rect x="596.0" y="250.0" width="173.0" height="36" rx="6" fill="#2d4f38" stroke="#30363d" stroke-width="1"/>
+<text x="682.5" y="273.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">83.9</text>
+<text x="36" y="321.0" fill="#e6edf3" font-size="13">recent</text>
+<rect x="226.0" y="296.0" width="173.0" height="36" rx="6" fill="#2d4f38" stroke="#30363d" stroke-width="1"/>
+<text x="312.5" y="319.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">74.2</text>
+<rect x="411.0" y="296.0" width="173.0" height="36" rx="6" fill="#1f6f3d" stroke="#30363d" stroke-width="1"/>
+<text x="497.5" y="319.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">96.1</text>
+<rect x="596.0" y="296.0" width="173.0" height="36" rx="6" fill="#1f6f3d" stroke="#30363d" stroke-width="1"/>
+<text x="682.5" y="319.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">94.8</text>
+<text x="36" y="367.0" fill="#e6edf3" font-size="13">timeless</text>
+<rect x="226.0" y="342.0" width="173.0" height="36" rx="6" fill="#2d4f38" stroke="#30363d" stroke-width="1"/>
+<text x="312.5" y="365.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">79.0</text>
+<rect x="411.0" y="342.0" width="173.0" height="36" rx="6" fill="#2d4f38" stroke="#30363d" stroke-width="1"/>
+<text x="497.5" y="365.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">85.0</text>
+<rect x="596.0" y="342.0" width="173.0" height="36" rx="6" fill="#2d4f38" stroke="#30363d" stroke-width="1"/>
+<text x="682.5" y="365.0" fill="#e6edf3" font-size="13" font-weight="600" text-anchor="middle">84.0</text>
+</svg>

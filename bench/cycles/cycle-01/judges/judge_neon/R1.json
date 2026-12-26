@@ -1,0 +1,23 @@
+{
+  "query_id": "R1",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.3,
+      "depth_evidence": 8.7,
+      "diversity": 9.2,
+      "anti_clickbait": 8.8,
+      "overall": 9.1
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 7.6,
+      "depth_evidence": 8.2,
+      "diversity": 7.2,
+      "anti_clickbait": 8.4,
+      "overall": 7.8
+    }
+  ],
+  "rationale": "Candidate_A fulfills the recency and engineering-bottleneck intent with three distinct 2025–2026 channels covering first-wall materials, tritium breeding, HTS magnets, and a PhD engineer's peer-reviewed critique of startup claims. Candidate_B relies on two older Royal Institution lectures (2023 and 2024, duplicating the channel) plus an industry trade-group news recap."
+}

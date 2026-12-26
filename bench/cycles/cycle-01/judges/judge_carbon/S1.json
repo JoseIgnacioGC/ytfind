@@ -1,0 +1,23 @@
+{
+  "query_id": "S1",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.5,
+      "depth_evidence": 8.5,
+      "diversity": 9.0,
+      "anti_clickbait": 9.4,
+      "overall": 9.1
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.9,
+      "depth_evidence": 8.3,
+      "diversity": 8.8,
+      "anti_clickbait": 8.6,
+      "overall": 8.6
+    }
+  ],
+  "rationale": "Candidate_A assembles three complementary primary-source critiques—pairing archival historian Thibault Le Texier and Gina Perry with investigative journalist Ben Blum and BBC Prison Study co-author Alex Haslam—for stronger scholarly rigor. Candidate_B shares two of those picks (with missing durations) and replaces the Le Texier archival interview with a brief secondary YouTube summary."
+}

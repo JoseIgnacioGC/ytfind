@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "C1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "Vfygk6vW8j0",
+      "url": "https://www.youtube.com/watch?v=Vfygk6vW8j0",
+      "title": "Palmer Orbit 11 Studio Monitor Review.",
+      "channel": "Audio Science Review",
+      "upload_date": "2026-03-16",
+      "duration_s": 1744,
+      "level": "advanced",
+      "style": "review",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Dedicates over seven minutes to \"Anechoic measurements\" (282s to 732s) covering objective speaker response before listening impressions.",
+          "timestamp": null
+        },
+        {
+          "claim": "Includes a dedicated \"Distortion and power\" chapter (732s to 1262s) alongside \"Listening tests and EQ\" (1262s to 1515s) to tie subjective notes to data.",
+          "timestamp": null
+        },
+        {
+          "claim": "Links directly to the companion Audio Science Review forum text review; enriched metadata shows 0% SponsorBlock sponsor segments and 98.6% approval (1,369 likes / 20 dislikes).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Recent (2026-03-16), zero-sponsor, measurement-first studio monitor review from Audio Science Review with 98.6% approval (quality score 90.6), dedicating ~16 minutes directly to anechoic, distortion, and power measurements before listening tests and EQ."
+    },
+    {
+      "rank": 2,
+      "video_id": "Ui1Gh_s_sX0",
+      "url": "https://www.youtube.com/watch?v=Ui1Gh_s_sX0",
+      "title": "Genelec 8331A.  A truly accurate desktop friendly monitor.",
+      "channel": "Erin's Audio Corner",
+      "upload_date": "2022-03-09",
+      "duration_s": 955,
+      "level": "intermediate",
+      "style": "review",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Separates \"Frequency response data\" (230s to 491s), \"Directivity and polar data\" (491s to 647s), and \"Distortion and limitations\" (647s to 814s) into objective chapters.",
+          "timestamp": null
+        },
+        {
+          "claim": "Description states all tests are conducted with KLIPPEL hardware and software, funded via Patreon/PayPal out of pocket, with a full written data report linked.",
+          "timestamp": null
+        },
+        {
+          "claim": "Shows 99.5% approval (1,267 likes / 6 dislikes) and 0% SponsorBlock sponsor share across 69,281 views.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Independent Klippel-measured studio monitor review with the highest viewer approval among finalists (99.5%, 0% sponsored). A tighter 16-minute alternative to #1 that highlights polar directivity and real distortion limitations for desktop nearfield buyers."
+    },
+    {
+      "rank": 3,
+      "video_id": "kdUiFcpfBm8",
+      "url": "https://www.youtube.com/watch?v=kdUiFcpfBm8",
+      "title": "Sony WH-1000XM6 Review — Overhyped Or Just Right?",
+      "channel": "RTINGS Audio",
+      "upload_date": "2025-07-03",
+      "duration_s": 821,
+      "level": "mixed",
+      "style": "review",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Chapters systematically break down \"Sound\" (137s to 278s), \"Noise Isolation\" (278s to 375s), \"Microphone\" (375s to 465s), and \"Comparisons\" (618s to 699s).",
+          "timestamp": null
+        },
+        {
+          "claim": "Evaluates the $450 flagship Sony WH-1000XM6's trade-offs directly in \"Verdict\" (699s to 782s) and links to RTINGS' standardized written lab test page.",
+          "timestamp": null
+        },
+        {
+          "claim": "Enriched metadata shows 97.1% approval (203 likes / 6 dislikes) and 0% SponsorBlock sponsor share (note: description discloses an RTINGS affiliate link).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Best pick if the buyer specifically wants active noise-canceling headphones instead of studio monitors: tests the flagship WH-1000XM6's hype with standardized Sound, Noise Isolation, and Microphone chapters and 0% sponsored talking points."
+    }
+  ],
+  "notes": "Transcript fetch returned YOUTUBE_RATE_LIMITED from this IP for all 3 finalists, so verified_via_transcript is false and timestamps are null; per ytfind-cli protocol, did not retry in a loop. All metadata, chapters, SponsorBlock ratios, and RYD scores come directly from ytfind-cli search/inspect."
+}

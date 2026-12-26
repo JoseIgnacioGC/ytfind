@@ -1,0 +1,86 @@
+[
+  {
+    "query_id": "R1",
+    "label_to_arm": {
+      "Candidate_A": "ytfind-cli",
+      "Candidate_B": "baseline"
+    }
+  },
+  {
+    "query_id": "R2",
+    "label_to_arm": {
+      "Candidate_A": "ytfind-cli",
+      "Candidate_B": "baseline"
+    }
+  },
+  {
+    "query_id": "P1",
+    "label_to_arm": {
+      "Candidate_A": "baseline",
+      "Candidate_B": "ytfind-cli"
+    }
+  },
+  {
+    "query_id": "P2",
+    "label_to_arm": {
+      "Candidate_A": "baseline",
+      "Candidate_B": "ytfind-cli"
+    }
+  },
+  {
+    "query_id": "I1",
+    "label_to_arm": {
+      "Candidate_A": "baseline",
+      "Candidate_B": "ytfind-cli"
+    }
+  },
+  {
+    "query_id": "I2",
+    "label_to_arm": {
+      "Candidate_A": "baseline",
+      "Candidate_B": "ytfind-cli"
+    }
+  },
+  {
+    "query_id": "S1",
+    "label_to_arm": {
+      "Candidate_A": "ytfind-cli",
+      "Candidate_B": "baseline"
+    }
+  },
+  {
+    "query_id": "S2",
+    "label_to_arm": {
+      "Candidate_A": "ytfind-cli",
+      "Candidate_B": "baseline"
+    }
+  },
+  {
+    "query_id": "M1",
+    "label_to_arm": {
+      "Candidate_A": "baseline",
+      "Candidate_B": "ytfind-cli"
+    }
+  },
+  {
+    "query_id": "M2",
+    "label_to_arm": {
+      "Candidate_A": "baseline",
+      "Candidate_B": "ytfind-cli"
+    }
+  },
+  {
+    "query_id": "C1",
+    "label_to_arm": {
+      "Candidate_A": "ytfind-cli",
+      "Candidate_B": "baseline"
+    }
+  },
+  {
+    "query_id": "C2",
+    "label_to_arm": {
+      "Candidate_A": "ytfind-cli",
+      "Candidate_B": "baseline"
+    }
+  }
+]

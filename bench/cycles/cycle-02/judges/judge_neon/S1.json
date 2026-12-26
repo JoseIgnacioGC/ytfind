@@ -1,0 +1,31 @@
+{
+  "query_id": "S1",
+  "winner_label": "Candidate_B",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 8.3,
+      "depth_evidence": 7.2,
+      "diversity": 8.8,
+      "anti_clickbait": 8.6,
+      "overall": 8.1
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 9.2,
+      "depth_evidence": 8.9,
+      "diversity": 9.0,
+      "anti_clickbait": 8.8,
+      "overall": 9.0
+    },
+    {
+      "label": "Candidate_C",
+      "relevance": 9.0,
+      "depth_evidence": 8.3,
+      "diversity": 9.2,
+      "anti_clickbait": 9.1,
+      "overall": 8.8
+    }
+  ],
+  "rationale": "Candidate_B best meets the request for a rigorous, modern methodological critique by pairing a heavily bibliography-backed podcast breakdown (citing Le Texier, Carnahan & McFarland, and Banuazizi & Movahedi), a 2026 interview with Thibault Le Texier and Gina Perry, and a concise PubMed-cited explainer. Candidate_C is a strong runner-up with a 2026 National Geographic documentary and Ben Blum's interview but is slightly less methodologically granular, while Candidate_A includes a pre-2018 2011 lecture and omits metadata."
+}

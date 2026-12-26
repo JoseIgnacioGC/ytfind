@@ -1,0 +1,50 @@
+[
+  {
+    "query_id": "R1",
+    "label_to_arm": {
+      "Candidate_A": "ytfind-cli",
+      "Candidate_B": "baseline",
+      "Candidate_C": "skill-duo"
+    }
+  },
+  {
+    "query_id": "P1",
+    "label_to_arm": {
+      "Candidate_A": "ytfind-cli",
+      "Candidate_B": "baseline",
+      "Candidate_C": "skill-duo"
+    }
+  },
+  {
+    "query_id": "I1",
+    "label_to_arm": {
+      "Candidate_A": "baseline",
+      "Candidate_B": "skill-duo",
+      "Candidate_C": "ytfind-cli"
+    }
+  },
+  {
+    "query_id": "S1",
+    "label_to_arm": {
+      "Candidate_A": "baseline",
+      "Candidate_B": "skill-duo",
+      "Candidate_C": "ytfind-cli"
+    }
+  },
+  {
+    "query_id": "M1",
+    "label_to_arm": {
+      "Candidate_A": "ytfind-cli",
+      "Candidate_B": "baseline",
+      "Candidate_C": "skill-duo"
+    }
+  },
+  {
+    "query_id": "C1",
+    "label_to_arm": {
+      "Candidate_A": "baseline",
+      "Candidate_B": "skill-duo",
+      "Candidate_C": "ytfind-cli"
+    }
+  }
+]

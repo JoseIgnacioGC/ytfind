@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "I1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "HUkBz-cdB-k",
+      "url": "https://www.youtube.com/watch?v=HUkBz-cdB-k",
+      "title": "Terence Tao: Hardest Problems in Mathematics, Physics & the Future of AI | Lex Fridman Podcast #472",
+      "channel": "Lex Fridman",
+      "upload_date": "2025-06-14",
+      "duration_s": 11674,
+      "level": "mixed",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Features dedicated chapters on AI-assisted theorem proving, the Lean programming language, and DeepMind's AlphaProof.",
+          "timestamp": null
+        },
+        {
+          "claim": "Explores the evolving dynamic between human mathematicians and AI, including whether AI could eventually win a Fields Medal.",
+          "timestamp": null
+        },
+        {
+          "claim": "Pairs foundational mathematical perspective with discussion of large-scale collaboration and hard open problems in math and physics.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "A landmark 3h14m podcast with Fields Medalist Terence Tao (2.2M+ views) directly addressing Lean, AlphaProof, and how automation is reshaping mathematical discovery."
+    },
+    {
+      "rank": 2,
+      "video_id": "KzdYKeAqWhY",
+      "url": "https://www.youtube.com/watch?v=KzdYKeAqWhY",
+      "title": "Creator of Lean: Handwritten Math Will Change Dramatically | Leonardo de Moura",
+      "channel": "Ryan Peterman",
+      "upload_date": "2026-08-10",
+      "duration_s": 4087,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Chapters cover how formal verification works, proof assistants versus programming languages, and Lean's role in mathematical breakthroughs.",
+          "timestamp": null
+        },
+        {
+          "claim": "Includes a dedicated chapter on how Lean will impact handwritten math alongside discussion of the Z3 theorem prover he started.",
+          "timestamp": null
+        },
+        {
+          "claim": "Compares Lean with competing proof assistants and outlines the future roadmap for Lean paired with large language models.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "A 68-minute interview with the creator of Lean and Z3 himself, giving an authoritative tool-builder perspective on formal verification, Mathlib, and LLM-verified proofs."
+    },
+    {
+      "rank": 3,
+      "video_id": "m_3qW6XCx8I",
+      "url": "https://www.youtube.com/watch?v=m_3qW6XCx8I",
+      "title": "Ken Ono on what’s left for mathematicians to do when AI can prove theorems faster than they can",
+      "channel": "London Institute for Mathematical Sciences",
+      "upload_date": "2026-12-04",
+      "duration_s": 4479,
+      "level": "mixed",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Recorded conversation with number theorist Ken Ono and science writer Ananyo Bhattacharya on how AI is disrupting pure mathematics.",
+          "timestamp": null
+        },
+        {
+          "claim": "Ono argues human mathematicians will shift toward acting like orchestra conductors—framing deep conceptual questions while AI accelerates proofs.",
+          "timestamp": null
+        },
+        {
+          "claim": "Discusses Lean formalization projects and ensuring rigor and reuse rather than unverified AI-generated outputs.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "A timely 75-minute late-2026 interview offering a working number theorist's perspective on human creativity, formalization, and what remains uniquely human in math."
+    }
+  ],
+  "notes": "ytfind-cli search returned exact IDs, titles, channels, and durations for all 3 picks; enrichment and transcripts hit YOUTUBE_RATE_LIMITED (IP anti-bot check) across both yt-dlp and youtube-transcript-api, so verified_via_transcript is false with null timestamps. Upload dates and chapter summaries were cross-checked via web search."
+}

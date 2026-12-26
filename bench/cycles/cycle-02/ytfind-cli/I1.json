@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "I1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "Q8Fkpi18QXU",
+      "url": "https://www.youtube.com/watch?v=Q8Fkpi18QXU",
+      "title": "Terence Tao – How the world’s top mathematician uses AI",
+      "channel": "Dwarkesh Patel",
+      "upload_date": "2026-03-20",
+      "duration_s": 5024,
+      "level": "mixed",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Chapters cover how long verification loops work in scientific discovery, opening with Kepler's discovery of planetary motion compared to high-temperature LLMs.",
+          "timestamp": null
+        },
+        {
+          "claim": "Chapters examine the deductive overhang, selection bias in reported AI discoveries, and whether AI makes papers richer and broader rather than deeper.",
+          "timestamp": null
+        },
+        {
+          "claim": "Chapters conclude with proposals for a semi-formal language for scientists and why human-AI hybrids will dominate mathematics longer than expected.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Fields Medalist Terence Tao delivers the highest-scoring interview (QS 94.8, 98.1% approval, 531k views) on how automation reshapes mathematical discovery, verification loops, and human understanding."
+    },
+    {
+      "rank": 2,
+      "video_id": "KzdYKeAqWhY",
+      "url": "https://www.youtube.com/watch?v=KzdYKeAqWhY",
+      "title": "Creator of Lean: Handwritten Math Will Change Dramatically | Leonardo de Moura",
+      "channel": "Ryan Peterman",
+      "upload_date": "2026-08-10",
+      "duration_s": 4087,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Chapters explain how formal verification works, proof assistants versus programming languages, and why LLMs combined with Lean reshape math and software.",
+          "timestamp": null
+        },
+        {
+          "claim": "Dedicated chapters cover how Lean has assisted in mathematical breakthroughs and how formalization will impact handwritten mathematics.",
+          "timestamp": null
+        },
+        {
+          "claim": "Later chapters trace the Z3 theorem prover project, compare Lean against competitors, and outline the future of Lean.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Direct perspective from the creator of Lean and Z3 (QS 90.5, 98.2% approval, 58k views), pairing hands-on tool-building insights with a lucid look at automated proof infrastructure."
+    },
+    {
+      "rank": 3,
+      "video_id": "FapDpeOoumA",
+      "url": "https://www.youtube.com/watch?v=FapDpeOoumA",
+      "title": "AI Formalized Fermat's Last Theorem. Now What? | Kevin Buzzard | aboutlogic #26",
+      "channel": "aboutlogic",
+      "upload_date": "2026-12-02",
+      "duration_s": 4199,
+      "level": "advanced",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Chapters examine AI formalizing Fermat's Last Theorem, non-linear proof structures, the apply tactic, and treating proofs as levels of a game.",
+          "timestamp": null
+        },
+        {
+          "claim": "Middle chapters debate ugly AI proofs, AI-generated Lean libraries, whether OpenAI's Lean files prove what PDFs claim, and hidden hypotheses.",
+          "timestamp": null
+        },
+        {
+          "claim": "Closing chapters tackle what mathematicians mean by understanding, the crystalline cohomology error, Navier-Stokes formalization, and PhD training.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Imperial College London number theorist Kevin Buzzard offers an unvarnished practitioner view (QS 88.4, 97.3% approval) on AI formalizing Fermat's Last Theorem and reshaping math research and PhD training."
+    }
+  ],
+  "notes": "Transcript verification failed because ytfind-cli transcript hit YOUTUBE_RATE_LIMITED (IP blocked on youtube_transcript_api) for all 3 finalists; did not retry in a loop. Metadata, chapters, and quality scores were verified via ytfind-cli inspect."
+}

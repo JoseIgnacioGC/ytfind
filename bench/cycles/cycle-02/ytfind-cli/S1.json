@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "S1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "-ip1_VRItV0",
+      "url": "https://www.youtube.com/watch?v=-ip1_VRItV0",
+      "title": "Unlocking the Truth About the Stanford Prison Experiment (Full Episode)| National Geographic",
+      "channel": "National Geographic",
+      "upload_date": "2026-01-31",
+      "duration_s": 2661,
+      "level": "mixed",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Chapters 'Training and rules' and 'Acting the role' examine how participants were briefed and performed their assigned roles.",
+          "timestamp": null
+        },
+        {
+          "claim": "Chapters 'Leadership intervention', 'Shaping the narrative', and 'Debunking the lie' trace experimenter steering and myth-making.",
+          "timestamp": null
+        },
+        {
+          "claim": "Description states original participants directly refute Dr. Zimbardo's long-held claims 50 years after the experiment.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Most modern (2026), accessible full-length documentary dedicated entirely to refuting the classic Stanford Prison Experiment narrative, with 12 chapters, 164k views, and 97.3% approval."
+    },
+    {
+      "rank": 2,
+      "video_id": "IajYOcmDgS0",
+      "url": "https://www.youtube.com/watch?v=IajYOcmDgS0",
+      "title": "What We Got Wrong About the Stanford Prison Experiment",
+      "channel": "Behavioral Grooves",
+      "upload_date": "2026-09-28",
+      "duration_s": 2653,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Features science historians Thibault Le Texier and Gina Perry examining flaws behind psychology's classic textbook studies.",
+          "timestamp": null
+        },
+        {
+          "claim": "Chapters explicitly cover 'Were the Guards Coached to Be Cruel?' and 'Is the Real Lesson About Leadership?'.",
+          "timestamp": null
+        },
+        {
+          "claim": "Second half parallels the Robbers Cave experiment to inspect how tidy narratives override messy experimental science.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Highest-rigor modern critique (Sept 2026, quality_score 90.4), featuring Thibault Le Texier directly on guard coaching and leadership bias. Ranked #2 because half the episode covers Robbers Cave."
+    },
+    {
+      "rank": 3,
+      "video_id": "sulVoOPFJYM",
+      "url": "https://www.youtube.com/watch?v=sulVoOPFJYM",
+      "title": "A Critical Look at the Stanford Prison Experiment | Robert Wright & Ben Blum [The Wright Show]",
+      "channel": "NonzeroClips",
+      "upload_date": "2018-08-03",
+      "duration_s": 3934,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Opens with Ben Blum's investigative essay challenging Philip Zimbardo's famous Stanford Prison Experiment.",
+          "timestamp": null
+        },
+        {
+          "claim": "Dedicated chapters inspect how a study about prisoners became one about guards and evidence that Zimbardo improperly influenced it.",
+          "timestamp": null
+        },
+        {
+          "claim": "Concluding chapters discuss unexpected political effects and what explains the experiment's enduring textbook durability.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Deep-dive 65-minute conversation (95.2% approval) with Ben Blum focusing solely on his primary-source investigation into experimenter interference and why the classic narrative survived so long."
+    }
+  ],
+  "notes": "Transcript fetch via ytfind-cli hit YOUTUBE_RATE_LIMITED (IP block), so verified_via_transcript is false and evidence relies on enriched chapter/description metadata; not retried in a loop per skill guidance. Note initial transcript CLI call also placed '--' before flags."
+}

@@ -1,0 +1,23 @@
+{
+  "query_id": "P2",
+  "winner_label": "Candidate_B",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 8.8,
+      "depth_evidence": 7.6,
+      "diversity": 8.6,
+      "anti_clickbait": 9.1,
+      "overall": 8.4
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 9.5,
+      "depth_evidence": 9.8,
+      "diversity": 9.1,
+      "anti_clickbait": 8.9,
+      "overall": 9.5
+    }
+  ],
+  "rationale": "Candidate_B supports every pick with specific, timestamped shot-by-shot evidence—including live grind adjustments, a salami-shot tasting exercise, tactile grind calibration, and explicit pushback against pricey puck-prep gadgets. Candidate_A chooses credible educators but relies on generic, unverified summaries and misses an upload date on its third pick."
+}

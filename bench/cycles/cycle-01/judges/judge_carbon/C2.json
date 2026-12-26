@@ -1,0 +1,23 @@
+{
+  "query_id": "C2",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.2,
+      "depth_evidence": 8.4,
+      "diversity": 9.0,
+      "anti_clickbait": 8.9,
+      "overall": 8.9
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 9.1,
+      "depth_evidence": 8.2,
+      "diversity": 8.7,
+      "anti_clickbait": 8.4,
+      "overall": 8.6
+    }
+  ],
+  "rationale": "Both candidates anchor on the same master-technician inspection guide and cover all three prompt pillars, but Candidate_A pairs it with a sharper former-dealer breakdown of sales-floor word tracks and a 10-minute roadside walkaround that complements the 61-minute deep dive cleanly. Candidate_B overlaps slightly more on under-hood mechanical checks and uses louder clickbait title framing on its negotiation pick."
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "query_id": "M2",
+  "arm": "baseline",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "hFUzP6JukQw",
+      "url": "https://www.youtube.com/watch?v=hFUzP6JukQw",
+      "title": "¡Materia cuántica! Condensados de Bose-Einstein, superfluidos, superconductores",
+      "channel": "Instituto de Física Teórica IFT",
+      "upload_date": "2017-09-26",
+      "duration_s": null,
+      "level": "intermediate",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Published on the official Instituto de Física Teórica (IFT UAM-CSIC) channel and presented by predoctoral researcher Sebastián Montes.",
+          "timestamp": null
+        },
+        {
+          "claim": "Explains quantum states of matter at ultra-low temperatures, including Bose-Einstein condensates, superfluids, and superconductors.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Institutionally credible Spanish-language explanation from Spain's IFT UAM-CSIC covering real macroscopic quantum phenomena at ultra-low temperatures without mystical framing."
+    },
+    {
+      "rank": 2,
+      "video_id": "Bvfn6eUhUAc",
+      "url": "https://www.youtube.com/watch?v=Bvfn6eUhUAc",
+      "title": "Las Leyes de la Termodinámica en 5 Minutos",
+      "channel": "QuantumFracture",
+      "upload_date": null,
+      "duration_s": null,
+      "level": "beginner",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers the fundamental laws of thermodynamics, including energy conservation (First Law) and entropy/irreversibility (Second Law).",
+          "timestamp": null
+        },
+        {
+          "claim": "Created by physicist José Luis Crespo on QuantumFracture and references standard university textbooks such as Zemansky and Callen.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Concise, rigorous Spanish-language introduction to thermodynamics and entropy by physicist José Luis Crespo, visually grounding the laws in standard textbook physics."
+    },
+    {
+      "rank": 3,
+      "video_id": "zOX-gbH7J64",
+      "url": "https://www.youtube.com/watch?v=zOX-gbH7J64",
+      "title": "¿Qué es la mecánica cuántica?",
+      "channel": "Date un Voltio",
+      "upload_date": "2016-12-06",
+      "duration_s": null,
+      "level": "beginner",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Hosted by physicist Javier Santaolalla on Date un Voltio and cited in Spanish educational resources such as Santillana.",
+          "timestamp": null
+        },
+        {
+          "claim": "Introduces foundational quantum mechanics concepts including quantization, wave-particle duality, superposition, the double-slit experiment, and the uncertainty principle.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Clear Spanish-language conceptual primer on the core pillars of quantum mechanics by physicist Javier Santaolalla, focused on foundational physics rather than mystical clickbait."
+    }
+  ],
+  "notes": "Baseline web search only; exact durations and transcripts were not inspected."
+}

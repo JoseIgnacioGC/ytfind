@@ -1,0 +1,31 @@
+{
+  "query_id": "P1",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.6,
+      "depth_evidence": 9.6,
+      "diversity": 9.4,
+      "anti_clickbait": 9.4,
+      "overall": 9.5
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.0,
+      "depth_evidence": 6.5,
+      "diversity": 7.2,
+      "anti_clickbait": 8.2,
+      "overall": 7.4
+    },
+    {
+      "label": "Candidate_C",
+      "relevance": 9.2,
+      "depth_evidence": 9.3,
+      "diversity": 8.7,
+      "anti_clickbait": 9.0,
+      "overall": 9.1
+    }
+  ],
+  "rationale": "Candidate_A delivers timestamp-verified transcript evidence across three complementary videos: a full kitchen-knife whetstone walkthrough, a dedicated beginner mistakes clinic with concrete pressure/angle checks, and a pure freehand (jig-free) chisel tutorial. Candidate_C also provides solid transcript-verified picks but overlaps two 26-31 minute beginner knife guides, while Candidate_B omits chisels, timestamps, and complete metadata."
+}

@@ -1,0 +1,95 @@
+{
+  "cycle_id": "cycle-01",
+  "timestamp_utc": "2026-12-26T21:35:07.893579600+00:00",
+  "ytfind_commit": "93d7c03",
+  "model": "Gemini Helium (High)",
+  "note": "Cycle 1 pilot (baseline vs ytfind-cli; 2 blind judges; watch-page IP bot-check hit after wave 1)",
+  "query_ids": [
+    "C1",
+    "C2",
+    "I1",
+    "I2",
+    "M1",
+    "M2",
+    "P1",
+    "P2",
+    "R1",
+    "R2",
+    "S1",
+    "S2"
+  ],
+  "arms": [
+    {
+      "arm": "baseline",
+      "query_count": 12,
+      "rec_count": 36,
+      "valid_json_rate": 1.0,
+      "video_exists_rate": 1.0,
+      "hallucination_rate": 0.0,
+      "title_match_avg": 0.957,
+      "channel_match_rate": 0.889,
+      "duration_accuracy_rate": 0.0,
+      "date_accuracy_rate": 0.0,
+      "metadata_accuracy_rate": 0.923,
+      "transcript_verified_rate": 0.0,
+      "timestamp_validity_rate": 0.0,
+      "captions_rate": 0.0,
+      "short_rate": 0.0,
+      "avg_approval_ratio": 0.978,
+      "avg_quality_score": null,
+      "avg_age_days": null,
+      "avg_sponsor_ratio": null,
+      "avg_judge_score": 8.483,
+      "judge_rank1_win_rate": 0.208,
+      "factual_composite": 63.086,
+      "category_scores": {
+        "consumer": 82.075,
+        "hands_on": 81.87,
+        "interviews": 85.33,
+        "multilingual": 77.266,
+        "recent": 79.62,
+        "timeless": 83.8
+      }
+    },
+    {
+      "arm": "ytfind-cli",
+      "query_count": 12,
+      "rec_count": 36,
+      "valid_json_rate": 1.0,
+      "video_exists_rate": 1.0,
+      "hallucination_rate": 0.0,
+      "title_match_avg": 0.993,
+      "channel_match_rate": 1.0,
+      "duration_accuracy_rate": 0.0,
+      "date_accuracy_rate": 0.0,
+      "metadata_accuracy_rate": 0.996,
+      "transcript_verified_rate": 0.083,
+      "timestamp_validity_rate": 1.0,
+      "captions_rate": 0.0,
+      "short_rate": 0.0,
+      "avg_approval_ratio": 0.974,
+      "avg_quality_score": null,
+      "avg_age_days": null,
+      "avg_sponsor_ratio": null,
+      "avg_judge_score": 8.992,
+      "judge_rank1_win_rate": 0.792,
+      "factual_composite": 80.897,
+      "category_scores": {
+        "consumer": 83.435,
+        "hands_on": 91.195,
+        "interviews": 83.375,
+        "multilingual": 83.129,
+        "recent": 86.02,
+        "timeless": 85.545
+      }
+    }
+  ],
+  "judge_stats": {
+    "judges": [
+      "judge_carbon",
+      "judge_neon"
+    ],
+    "queries_judged": 12,
+    "pairwise_winner_agreement": 0.917
+  }
+}

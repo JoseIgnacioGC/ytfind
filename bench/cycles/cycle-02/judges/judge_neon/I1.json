@@ -1,0 +1,31 @@
+{
+  "query_id": "I1",
+  "winner_label": "Candidate_C",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.2,
+      "depth_evidence": 7.8,
+      "diversity": 8.5,
+      "anti_clickbait": 9.0,
+      "overall": 8.6
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.8,
+      "depth_evidence": 8.1,
+      "diversity": 9.4,
+      "anti_clickbait": 9.2,
+      "overall": 8.9
+    },
+    {
+      "label": "Candidate_C",
+      "relevance": 9.4,
+      "depth_evidence": 8.4,
+      "diversity": 9.1,
+      "anti_clickbait": 9.2,
+      "overall": 9.1
+    }
+  ],
+  "rationale": "Candidate_C delivers three genuinely long-form (68-83 min) interviews spanning a Fields Medalist (Tao), Lean/Z3's creator (de Moura), and a leading formalization mathematician (Buzzard), backed by the most detailed chapter-level evidence and approval metrics. Candidate_B offers the widest ideological contrast by adding Hugo Duminil-Copin's critique but includes a shorter 33-minute episode, while Candidate_A overlaps on December 2026 Fermat's Last Theorem coverage with unverified web-snippet evidence."
+}

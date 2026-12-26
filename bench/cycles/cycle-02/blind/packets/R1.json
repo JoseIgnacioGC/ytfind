@@ -1,0 +1,283 @@
+{
+  "query_id": "R1",
+  "category": "recent",
+  "prompt": "Find a recent, well-sourced video explaining the current state of fusion energy research and what major engineering bottlenecks remain.",
+  "candidates": [
+    {
+      "label": "Candidate_A",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "R1",
+        "arm": "Candidate_A",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "YsOF-D5Lyvw",
+            "url": "https://www.youtube.com/watch?v=YsOF-D5Lyvw",
+            "title": "Fusion reactors now work, but how close are they to rollout?",
+            "channel": "Interesting Engineering",
+            "upload_date": "2026-04-25",
+            "duration_s": 762,
+            "level": "intermediate",
+            "style": "deep_dive",
+            "verified_via_transcript": true,
+            "evidence": [
+              {
+                "claim": "CFS's REBCO high-temperature superconducting magnets operate at 20 K instead of ITER's 4 K niobium-tin coils, and confinement pressure scales as the fourth power of magnetic field strength.",
+                "timestamp": "04:05"
+              },
+              {
+                "claim": "At CES in January 2026, CFS announced installation of the first of 18 removable toroidal field magnets on SPARC in Devens, Massachusetts, with first plasma targeted for 2027.",
+                "timestamp": "07:10"
+              },
+              {
+                "claim": "Key unresolved bottlenecks remain: breeding scarce tritium with lithium blankets at scale, qualifying RAFM steels and tungsten alloys for 14 MeV neutron flux, and finalizing fusion-specific regulations.",
+                "timestamp": "10:15"
+              }
+            ],
+            "why_pick": "Most directly answers the query: uploaded April 2026, zero sponsors, 991K views (96.4% approval), covering current hardware progress across 40+ startups and ITER alongside the core remaining bottlenecks (tritium breeding, 14 MeV neutron materials, licensing)."
+          },
+          {
+            "rank": 2,
+            "video_id": "nAJN1CrJsVE",
+            "url": "https://www.youtube.com/watch?v=nAJN1CrJsVE",
+            "title": "The Final Barrier to (Nearly) Infinite Energy",
+            "channel": "PBS Space Time",
+            "upload_date": "2025-02-13",
+            "duration_s": 1294,
+            "level": "intermediate",
+            "style": "deep_dive",
+            "verified_via_transcript": true,
+            "evidence": [
+              {
+                "claim": "Because fast neutrons escape magnetic confinement and tritium has a 12-year half-life, reactors need a lithium breeding blanket plus a neutron multiplier behind the first wall to replace consumed tritium.",
+                "timestamp": "11:34"
+              },
+              {
+                "claim": "Tungsten has the highest melting point of all metals and low sputtering, but its 74 protons let it retain 20-30 electrons inside the plasma, causing severe radiative line-emission cooling.",
+                "timestamp": "12:35"
+              },
+              {
+                "claim": "In 2023, ITER reverted its first-wall plan from beryllium back to tungsten and is testing boron powder coatings to limit tungsten contamination, though boron risks retaining radioactive tritium.",
+                "timestamp": "16:40"
+              }
+            ],
+            "why_pick": "Best rigorous physics-and-materials deep dive (99.0% approval, 4.18M views) on the toughest unsolved engineering bottleneck: first-wall survivability, neutron multipliers, tritium breeding, and material trade-offs (note: cites an outdated 2025 ITER first-plasma estimate)."
+          },
+          {
+            "rank": 3,
+            "video_id": "bPUAKW1Dyek",
+            "url": "https://www.youtube.com/watch?v=bPUAKW1Dyek",
+            "title": "It's Happening - Europe is Building an Impossible Fusion Reactor",
+            "channel": "Dr Ben Miles",
+            "upload_date": "2026-08-16",
+            "duration_s": 2099,
+            "level": "intermediate",
+            "style": "deep_dive",
+            "verified_via_transcript": true,
+            "evidence": [
+              {
+                "claim": "Pulsed tokamaks must repeatedly ramp and discharge the central solenoid, subjecting reactor structures to tens of thousands of thermal expansion-contraction cycles and forcing downtime.",
+                "timestamp": "13:52"
+              },
+              {
+                "claim": "Niobium-titanium coils at 4 K quench past roughly 12 T, limiting fusion output; REBCO stays superconducting up to 90 K and 20 T, enabling far stronger fields in compact designs.",
+                "timestamp": "26:07"
+              },
+              {
+                "claim": "Because REBCO is a brittle ceramic tape that bends easily in only one direction, fitting it into tightly curved 3D non-planar stellarator coil grooves is a major manufacturing challenge.",
+                "timestamp": "27:07"
+              }
+            ],
+            "why_pick": "August 2026 on-site Munich lab visit with Proxima Fusion CEO Francesco Sciortino (98.3% approval, 4.00M views). Explains tokamak pulsing fatigue vs. continuous stellarators and REBCO coil manufacturing limits. Note: host discloses investing in Proxima Fusion."
+          }
+        ],
+        "notes": "All 3 finalists fetched and transcript-verified with SponsorBlock stripping via ytfind-cli (0.1.0). Diversified across industry overview (2026), materials physics (2025), and on-site stellarator engineering interview (2026)."
+      }
+    },
+    {
+      "label": "Candidate_B",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "R1",
+        "arm": "Candidate_B",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "jI5K7PCiW3Y",
+            "url": "https://www.youtube.com/watch?v=jI5K7PCiW3Y",
+            "title": "The latest developments in fusion energy – with the UKAEA",
+            "channel": "The Royal Institution",
+            "upload_date": "2024-04-16",
+            "duration_s": 7175,
+            "level": "mixed",
+            "style": "deep_dive",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Hosted by The Royal Institution in partnership with the UK Atomic Energy Authority (UKAEA), surveying major fusion programs.",
+                "timestamp": null
+              },
+              {
+                "claim": "Covers JET plasma physics, tritium experiments, and AI/machine learning methods for avoiding plasma disruptions.",
+                "timestamp": null
+              },
+              {
+                "claim": "Examines ITER engineering challenges, cryogenic systems, large-scale assembly, and NIF inertial confinement milestones.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Most authoritative, deeply sourced lecture combining UKAEA specialists on JET, ITER, and NIF to explain current fusion progress and major engineering hurdles."
+          },
+          {
+            "rank": 2,
+            "video_id": "kgqnS4UzMXU",
+            "url": "https://www.youtube.com/watch?v=kgqnS4UzMXU",
+            "title": "Fusion News - Top Stories of 2026",
+            "channel": "Fusion Industry Association",
+            "upload_date": "2026-12-23",
+            "duration_s": null,
+            "level": "intermediate",
+            "style": "review",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Year-in-review by the Fusion Industry Association covering 2026 milestones across CFS, Proxima Fusion, Helion Energy, and laser fusion.",
+                "timestamp": null
+              },
+              {
+                "claim": "Covers China's EAST tokamak breaking theoretical plasma density limits and major 2026 private financing rounds.",
+                "timestamp": null
+              },
+              {
+                "claim": "Features FIA CEO Andrew Holland addressing global regulatory trends, government policies, and commercial supply chain challenges.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Most recent industry synthesis from the Fusion Industry Association, capturing 2026 research breakthroughs, funding, policy, and supply chain bottlenecks."
+          },
+          {
+            "rank": 3,
+            "video_id": "zYjiNj9E4h8",
+            "url": "https://www.youtube.com/watch?v=zYjiNj9E4h8",
+            "title": "Could nuclear fusion energy power the future? – with Melanie Windridge",
+            "channel": "The Royal Institution",
+            "upload_date": "2023-06-15",
+            "duration_s": 3523,
+            "level": "mixed",
+            "style": "conceptual",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Royal Institution lecture by plasma physicist Dr. Melanie Windridge explaining fusion's shift from physics toward an engineering era.",
+                "timestamp": null
+              },
+              {
+                "claim": "Covers tokamak magnetic confinement, high-temperature superconducting magnets, thermal loads, and plasma-facing materials.",
+                "timestamp": null
+              },
+              {
+                "claim": "Discusses deuterium-tritium fuel cycle physics and operational challenges for reaching net energy gain.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Clear, expert-led lecture linking tokamak fundamentals directly to the magnet, materials, and tritium engineering bottlenecks facing commercial fusion."
+          }
+        ],
+        "notes": "Baseline search_web results only; no YouTube CLI tools or transcript access used."
+      }
+    },
+    {
+      "label": "Candidate_C",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "R1",
+        "arm": "Candidate_C",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "0mgQc5cVYds",
+            "url": "https://www.youtube.com/watch?v=0mgQc5cVYds",
+            "title": "The Tokamak Problem: Can We Ever Make Fusion Practical?",
+            "channel": "Isaac Arthur",
+            "upload_date": "2026-05-07",
+            "duration_s": 2062,
+            "level": "intermediate",
+            "style": "deep_dive",
+            "verified_via_transcript": true,
+            "evidence": [
+              {
+                "claim": "States that the fusion triple product has outpaced Moore's Law over the past fifty years, improving by thousands of times since early machines.",
+                "timestamp": "23:54"
+              },
+              {
+                "claim": "Explains that fusion neutrons carry about 80% of reaction energy, activating reactor walls, creating gas bubbles, and displacing lattice atoms so alloys turn brittle.",
+                "timestamp": "25:47"
+              },
+              {
+                "claim": "Clarifies that ITER targets Q of about 10 in plasma heating gain—not net grid electricity—and is meant to expose scaling bottlenecks like wall damage, magnet degradation, and heat extraction.",
+                "timestamp": "28:25"
+              }
+            ],
+            "why_pick": "Recent May 2026 deep dive with manual English captions giving the clearest big-picture synthesis of fusion's current state versus its core engineering bottlenecks: Q versus grid power, high-energy neutron wall damage, scaling limits, maintenance, and alternative approaches like stellarators and inertial confinement."
+          },
+          {
+            "rank": 2,
+            "video_id": "isqK8RyTnCs",
+            "url": "https://www.youtube.com/watch?v=isqK8RyTnCs",
+            "title": "It's Happening - World's First Fusion Plant Applies to Join the Grid",
+            "channel": "Dr Ben Miles",
+            "upload_date": "2026-05-31",
+            "duration_s": 1232,
+            "level": "intermediate",
+            "style": "deep_dive",
+            "verified_via_transcript": true,
+            "evidence": [
+              {
+                "claim": "Reports ITER is now estimated at over 20 billion euros with first plasma scheduled for 2033 and full deuterium-tritium operations in 2039, versus its original 5 billion euro, 2020 plan.",
+                "timestamp": "08:06"
+              },
+              {
+                "claim": "Details independent DOE review panel validation of the SPARC-scale toroidal field magnet in September 2025, followed by completion of the first of 18 REBCO coils in January 2026.",
+                "timestamp": "11:07"
+              },
+              {
+                "claim": "Highlights that despite high-field magnet progress, tritium production, neutron damage, remote maintenance, and closing the fuel cycle remain real, multi-year engineering bottlenecks.",
+                "timestamp": "19:51"
+              }
+            ],
+            "why_pick": "Most up-to-date May 31, 2026 overview of commercial fusion's state of play, combining primary-source commentary from Commonwealth Fusion Systems' co-founder and CSO with sober PhD skepticism, updated ITER timelines, DOE-validated 20 T REBCO magnet milestones, and the April 2026 PJM grid filing."
+          },
+          {
+            "rank": 3,
+            "video_id": "xx1nEz6A4S4",
+            "url": "https://www.youtube.com/watch?v=xx1nEz6A4S4",
+            "title": "Germany's world record! How close are they to a fusion power plant?",
+            "channel": "German Science Guy",
+            "upload_date": "2026-05-19",
+            "duration_s": 915,
+            "level": "mixed",
+            "style": "conceptual",
+            "verified_via_transcript": true,
+            "evidence": [
+              {
+                "claim": "Reports Wendelstein 7-X set a stellarator triple-product world record in May 2025 (OP2.3 campaign), holding plasma up to 30 million degrees stably for 43 seconds.",
+                "timestamp": "04:00"
+              },
+              {
+                "claim": "Explains that neutron bombardment activates thousands of tons of reactor steel walls, creating radioactive waste requiring roughly 100 years of storage.",
+                "timestamp": "11:01"
+              },
+              {
+                "claim": "Identifies breeding tritium from lithium embedded in the reactor blanket—and keeping that fuel cycle stable under reactor stresses—as perhaps the greatest remaining hurdle.",
+                "timestamp": "13:18"
+              }
+            ],
+            "why_pick": "Complements the tokamak focus with a May 2026 stellarator perspective featuring an interview with Max Planck Institute's Prof. Dr. Klinger on Wendelstein 7-X's May 2025 record, Oak Ridge pellet-injector collaboration, net-energy deficits, magnet/LCOE economics, activated steel waste, and tritium breeding."
+          }
+        ],
+        "notes": "All three picks are from May 2026 with distinct channels and perspectives (tokamak scaling synthesis, private HTS magnets/DOE/grid milestones, and stellarators/Max Planck research). PBS Space Time (nAJN1CrJsVE, Feb 2025) was also transcript-checked for deep wall-materials context but excluded due to age and an outdated ITER first-plasma date."
+      }
+    }
+  ]
+}

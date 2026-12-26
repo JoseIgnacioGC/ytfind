@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "R1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "YsOF-D5Lyvw",
+      "url": "https://www.youtube.com/watch?v=YsOF-D5Lyvw",
+      "title": "Fusion reactors now work, but how close are they to rollout?",
+      "channel": "Interesting Engineering",
+      "upload_date": "2026-04-25",
+      "duration_s": 762,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": true,
+      "evidence": [
+        {
+          "claim": "CFS's REBCO high-temperature superconducting magnets operate at 20 K instead of ITER's 4 K niobium-tin coils, and confinement pressure scales as the fourth power of magnetic field strength.",
+          "timestamp": "04:05"
+        },
+        {
+          "claim": "At CES in January 2026, CFS announced installation of the first of 18 removable toroidal field magnets on SPARC in Devens, Massachusetts, with first plasma targeted for 2027.",
+          "timestamp": "07:10"
+        },
+        {
+          "claim": "Key unresolved bottlenecks remain: breeding scarce tritium with lithium blankets at scale, qualifying RAFM steels and tungsten alloys for 14 MeV neutron flux, and finalizing fusion-specific regulations.",
+          "timestamp": "10:15"
+        }
+      ],
+      "why_pick": "Most directly answers the query: uploaded April 2026, zero sponsors, 991K views (96.4% approval), covering current hardware progress across 40+ startups and ITER alongside the core remaining bottlenecks (tritium breeding, 14 MeV neutron materials, licensing)."
+    },
+    {
+      "rank": 2,
+      "video_id": "nAJN1CrJsVE",
+      "url": "https://www.youtube.com/watch?v=nAJN1CrJsVE",
+      "title": "The Final Barrier to (Nearly) Infinite Energy",
+      "channel": "PBS Space Time",
+      "upload_date": "2025-02-13",
+      "duration_s": 1294,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": true,
+      "evidence": [
+        {
+          "claim": "Because fast neutrons escape magnetic confinement and tritium has a 12-year half-life, reactors need a lithium breeding blanket plus a neutron multiplier behind the first wall to replace consumed tritium.",
+          "timestamp": "11:34"
+        },
+        {
+          "claim": "Tungsten has the highest melting point of all metals and low sputtering, but its 74 protons let it retain 20-30 electrons inside the plasma, causing severe radiative line-emission cooling.",
+          "timestamp": "12:35"
+        },
+        {
+          "claim": "In 2023, ITER reverted its first-wall plan from beryllium back to tungsten and is testing boron powder coatings to limit tungsten contamination, though boron risks retaining radioactive tritium.",
+          "timestamp": "16:40"
+        }
+      ],
+      "why_pick": "Best rigorous physics-and-materials deep dive (99.0% approval, 4.18M views) on the toughest unsolved engineering bottleneck: first-wall survivability, neutron multipliers, tritium breeding, and material trade-offs (note: cites an outdated 2025 ITER first-plasma estimate)."
+    },
+    {
+      "rank": 3,
+      "video_id": "bPUAKW1Dyek",
+      "url": "https://www.youtube.com/watch?v=bPUAKW1Dyek",
+      "title": "It's Happening - Europe is Building an Impossible Fusion Reactor",
+      "channel": "Dr Ben Miles",
+      "upload_date": "2026-08-16",
+      "duration_s": 2099,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": true,
+      "evidence": [
+        {
+          "claim": "Pulsed tokamaks must repeatedly ramp and discharge the central solenoid, subjecting reactor structures to tens of thousands of thermal expansion-contraction cycles and forcing downtime.",
+          "timestamp": "13:52"
+        },
+        {
+          "claim": "Niobium-titanium coils at 4 K quench past roughly 12 T, limiting fusion output; REBCO stays superconducting up to 90 K and 20 T, enabling far stronger fields in compact designs.",
+          "timestamp": "26:07"
+        },
+        {
+          "claim": "Because REBCO is a brittle ceramic tape that bends easily in only one direction, fitting it into tightly curved 3D non-planar stellarator coil grooves is a major manufacturing challenge.",
+          "timestamp": "27:07"
+        }
+      ],
+      "why_pick": "August 2026 on-site Munich lab visit with Proxima Fusion CEO Francesco Sciortino (98.3% approval, 4.00M views). Explains tokamak pulsing fatigue vs. continuous stellarators and REBCO coil manufacturing limits. Note: host discloses investing in Proxima Fusion."
+    }
+  ],
+  "notes": "All 3 finalists fetched and transcript-verified with SponsorBlock stripping via ytfind-cli (0.1.0). Diversified across industry overview (2026), materials physics (2025), and on-site stellarator engineering interview (2026)."
+}

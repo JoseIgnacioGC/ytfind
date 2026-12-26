@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "R1",
+  "arm": "skill-duo",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "0mgQc5cVYds",
+      "url": "https://www.youtube.com/watch?v=0mgQc5cVYds",
+      "title": "The Tokamak Problem: Can We Ever Make Fusion Practical?",
+      "channel": "Isaac Arthur",
+      "upload_date": "2026-05-07",
+      "duration_s": 2062,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": true,
+      "evidence": [
+        {
+          "claim": "States that the fusion triple product has outpaced Moore's Law over the past fifty years, improving by thousands of times since early machines.",
+          "timestamp": "23:54"
+        },
+        {
+          "claim": "Explains that fusion neutrons carry about 80% of reaction energy, activating reactor walls, creating gas bubbles, and displacing lattice atoms so alloys turn brittle.",
+          "timestamp": "25:47"
+        },
+        {
+          "claim": "Clarifies that ITER targets Q of about 10 in plasma heating gain—not net grid electricity—and is meant to expose scaling bottlenecks like wall damage, magnet degradation, and heat extraction.",
+          "timestamp": "28:25"
+        }
+      ],
+      "why_pick": "Recent May 2026 deep dive with manual English captions giving the clearest big-picture synthesis of fusion's current state versus its core engineering bottlenecks: Q versus grid power, high-energy neutron wall damage, scaling limits, maintenance, and alternative approaches like stellarators and inertial confinement."
+    },
+    {
+      "rank": 2,
+      "video_id": "isqK8RyTnCs",
+      "url": "https://www.youtube.com/watch?v=isqK8RyTnCs",
+      "title": "It's Happening - World's First Fusion Plant Applies to Join the Grid",
+      "channel": "Dr Ben Miles",
+      "upload_date": "2026-05-31",
+      "duration_s": 1232,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": true,
+      "evidence": [
+        {
+          "claim": "Reports ITER is now estimated at over 20 billion euros with first plasma scheduled for 2033 and full deuterium-tritium operations in 2039, versus its original 5 billion euro, 2020 plan.",
+          "timestamp": "08:06"
+        },
+        {
+          "claim": "Details independent DOE review panel validation of the SPARC-scale toroidal field magnet in September 2025, followed by completion of the first of 18 REBCO coils in January 2026.",
+          "timestamp": "11:07"
+        },
+        {
+          "claim": "Highlights that despite high-field magnet progress, tritium production, neutron damage, remote maintenance, and closing the fuel cycle remain real, multi-year engineering bottlenecks.",
+          "timestamp": "19:51"
+        }
+      ],
+      "why_pick": "Most up-to-date May 31, 2026 overview of commercial fusion's state of play, combining primary-source commentary from Commonwealth Fusion Systems' co-founder and CSO with sober PhD skepticism, updated ITER timelines, DOE-validated 20 T REBCO magnet milestones, and the April 2026 PJM grid filing."
+    },
+    {
+      "rank": 3,
+      "video_id": "xx1nEz6A4S4",
+      "url": "https://www.youtube.com/watch?v=xx1nEz6A4S4",
+      "title": "Germany's world record! How close are they to a fusion power plant?",
+      "channel": "German Science Guy",
+      "upload_date": "2026-05-19",
+      "duration_s": 915,
+      "level": "mixed",
+      "style": "conceptual",
+      "verified_via_transcript": true,
+      "evidence": [
+        {
+          "claim": "Reports Wendelstein 7-X set a stellarator triple-product world record in May 2025 (OP2.3 campaign), holding plasma up to 30 million degrees stably for 43 seconds.",
+          "timestamp": "04:00"
+        },
+        {
+          "claim": "Explains that neutron bombardment activates thousands of tons of reactor steel walls, creating radioactive waste requiring roughly 100 years of storage.",
+          "timestamp": "11:01"
+        },
+        {
+          "claim": "Identifies breeding tritium from lithium embedded in the reactor blanket—and keeping that fuel cycle stable under reactor stresses—as perhaps the greatest remaining hurdle.",
+          "timestamp": "13:18"
+        }
+      ],
+      "why_pick": "Complements the tokamak focus with a May 2026 stellarator perspective featuring an interview with Max Planck Institute's Prof. Dr. Klinger on Wendelstein 7-X's May 2025 record, Oak Ridge pellet-injector collaboration, net-energy deficits, magnet/LCOE economics, activated steel waste, and tritium breeding."
+    }
+  ],
+  "notes": "All three picks are from May 2026 with distinct channels and perspectives (tokamak scaling synthesis, private HTS magnets/DOE/grid milestones, and stellarators/Max Planck research). PBS Space Time (nAJN1CrJsVE, Feb 2025) was also transcript-checked for deep wall-materials context but excluded due to age and an outdated ITER first-plasma date."
+}

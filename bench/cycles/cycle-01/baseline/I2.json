@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "query_id": "I2",
+  "arm": "baseline",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "QFgRxdqf5zA",
+      "url": "https://www.youtube.com/watch?v=QFgRxdqf5zA",
+      "title": "Ben Bernanke: The Fed from the Great Inflation to COVID-19",
+      "channel": "Brookings Institution",
+      "upload_date": "2022-05-23",
+      "duration_s": 4646,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Former Federal Reserve Chair Ben Bernanke traces 70 years of monetary policy from the 1970s Great Inflation through Volcker, the 2008 crisis, and COVID-19.",
+          "timestamp": null
+        },
+        {
+          "claim": "Includes a moderated conversation and Q&A with David Wessel, director of the Hutchins Center on Fiscal and Monetary Policy at Brookings.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Authoritative conversation with a former Fed Chair and Nobel laureate examining seven decades of inflation, crises, and central-banking history based on his book 21st Century Monetary Policy."
+    },
+    {
+      "rank": 2,
+      "video_id": "lfUe8isVdhU",
+      "url": "https://www.youtube.com/watch?v=lfUe8isVdhU",
+      "title": "360. Measuring Labor Productivity feat. Robert J. Gordon",
+      "channel": "unSILOed Podcast with Greg LaBlanc",
+      "upload_date": "2023-11-27",
+      "duration_s": 5155,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Economist Robert J. Gordon explains how labor productivity and total factor productivity (TFP) are measured and why GDP misses aspects of living standards.",
+          "timestamp": null
+        },
+        {
+          "claim": "Examines historical U.S. productivity data, highlighting why 1929-1950 saw unusually rapid growth compared to modern decades and assessing AI's potential impact.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Long-form podcast conversation with the author of The Rise and Fall of American Growth focused specifically on historical productivity data, TFP measurement, and innovation cycles."
+    },
+    {
+      "rank": 3,
+      "video_id": "0DP7INGrUIc",
+      "url": "https://www.youtube.com/watch?v=0DP7INGrUIc",
+      "title": "Carmen Reinhart (Harvard): Why Global Debt Is Becoming Dangerous Again",
+      "channel": "Prague Finance Institute",
+      "upload_date": "2026-05-18",
+      "duration_s": null,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Harvard macroeconomist Carmen Reinhart discusses why private debt repeatedly converts into public debt during systemic financial crises.",
+          "timestamp": null
+        },
+        {
+          "claim": "Draws on historical financial crisis research, including work with Kenneth Rogoff, to examine sovereign debt burdens and inflation risks.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "In-depth interview with a leading historian of sovereign debt and financial crises connecting centuries of empirical crisis patterns to modern inflation and public debt risks."
+    }
+  ],
+  "notes": "Baseline arm using web search only; exact duration for video 3 omitted as null because search did not provide exact seconds."
+}

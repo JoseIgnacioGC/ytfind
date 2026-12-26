@@ -1,0 +1,31 @@
+{
+  "query_id": "I1",
+  "winner_label": "Candidate_C",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.3,
+      "depth_evidence": 7.8,
+      "diversity": 8.6,
+      "anti_clickbait": 9.0,
+      "overall": 8.7
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 9.3,
+      "depth_evidence": 8.4,
+      "diversity": 9.5,
+      "anti_clickbait": 9.3,
+      "overall": 9.1
+    },
+    {
+      "label": "Candidate_C",
+      "relevance": 9.6,
+      "depth_evidence": 8.7,
+      "diversity": 9.3,
+      "anti_clickbait": 9.4,
+      "overall": 9.3
+    }
+  ],
+  "rationale": "Candidate_C assembles three full-length (68-83 minute) interviews spanning frontier research (Terence Tao), theorem-prover architecture (Lean creator Leonardo de Moura), and critical formalization auditing (Kevin Buzzard), backed by specific technical chapter details. Candidate_B is close behind with standout perspective diversity via Hugo Duminil-Copin, whereas Candidate_A relies on broader unverified summaries with heavier topic overlap."
+}

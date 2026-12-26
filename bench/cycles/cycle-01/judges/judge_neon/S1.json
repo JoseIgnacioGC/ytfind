@@ -1,0 +1,23 @@
+{
+  "query_id": "S1",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.4,
+      "depth_evidence": 8.6,
+      "diversity": 9.3,
+      "anti_clickbait": 9.4,
+      "overall": 9.2
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.8,
+      "depth_evidence": 8.5,
+      "diversity": 8.7,
+      "anti_clickbait": 8.4,
+      "overall": 8.6
+    }
+  ],
+  "rationale": "Both candidates include Ben Blum's investigative interview and Open University's BBC Prison Study lecture, but Candidate_A's top pick—science historian Thibault Le Texier (author of the landmark archival critique) with Gina Perry—is far more rigorous and primary-source than Candidate_B's short '*DEBUNKED*' recap video."
+}

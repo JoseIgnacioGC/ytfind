@@ -1,0 +1,175 @@
+{
+  "query_id": "P1",
+  "category": "hands_on",
+  "prompt": "Find a clear, step-by-step tutorial on sharpening chisels or kitchen knives by hand with a whetstone, covering angles, burr formation, and common mistakes.",
+  "candidates": [
+    {
+      "label": "Candidate_A",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "P1",
+        "arm": "Candidate_A",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "TkzG4giI8To",
+            "url": "https://www.youtube.com/watch?v=TkzG4giI8To",
+            "title": "Beginner's Guide to Whetstone Sharpening",
+            "channel": "Ethan Chlebowski",
+            "upload_date": "2019-10-13",
+            "duration_s": 1780,
+            "level": "beginner",
+            "style": "hands_on",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Covers four core fundamentals of whetstone sharpening: abrasive grit selection, holding a consistent 15-to-25-degree angle, burr formation, and consistency.",
+                "timestamp": null
+              },
+              {
+                "claim": "Demonstrates an end-to-end kitchen knife sharpening walkthrough while calling out mistakes such as inconsistent angles, skipping burr checks, and dragging coarse grit onto finer stones.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Most balanced beginner-friendly, step-by-step whetstone tutorial that explains angles, burr formation, and common mistakes clearly in one video."
+          },
+          {
+            "rank": 2,
+            "video_id": "2Vu6Dq00v7I",
+            "url": "https://www.youtube.com/watch?v=2Vu6Dq00v7I",
+            "title": "Sharpening a Knife on a Stone (Knife Skills Series, Ep. 5)",
+            "channel": "Helen Rennie",
+            "upload_date": "2018-10-11",
+            "duration_s": 854,
+            "level": "beginner",
+            "style": "hands_on",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Shows how to build muscle memory for 15-degree Japanese and 20-degree Western angles using Wedgek angle guides before transitioning to freehand sharpening.",
+                "timestamp": null
+              },
+              {
+                "claim": "Explains raising a continuous burr with push-stroke fingertip pressure, shearing it off lightly on higher grit, and avoiding mistakes like heavy deburring pressure, counting strokes, or skipping stone flattening.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Concise, methodical 14-minute guide tailored for home cooks, ideal if you want practical pressure cues, angle-guide tips, and common pitfalls without a long runtime."
+          },
+          {
+            "rank": 3,
+            "video_id": "Yk3IcKUtp8U",
+            "url": "https://www.youtube.com/watch?v=Yk3IcKUtp8U",
+            "title": "Blade Sharpening Fundamentals",
+            "channel": "Carter Cutlery",
+            "upload_date": null,
+            "duration_s": null,
+            "level": "mixed",
+            "style": "deep_dive",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Full-length instructional masterclass by Murray Carter covering freehand sharpening geometry, maintaining consistent angles without rocking, and stone progression.",
+                "timestamp": null
+              },
+              {
+                "claim": "Stresses burr formation and clean burr removal alongside live troubleshooting of common errors such as wrong pressure, shifting angles, and skipping steps.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Comprehensive deep-dive reference for learners who want exhaustive freehand technique, edge geometry fundamentals, and live mistake troubleshooting."
+          }
+        ],
+        "notes": "Baseline web search recommendations; metadata verified via search snippets only and no transcripts inspected."
+      }
+    },
+    {
+      "label": "Candidate_B",
+      "response": {
+        "schema_version": "1.0",
+        "query_id": "P1",
+        "arm": "Candidate_B",
+        "recommendations": [
+          {
+            "rank": 1,
+            "video_id": "xGy4hWO_rTw",
+            "url": "https://www.youtube.com/watch?v=xGy4hWO_rTw",
+            "title": "Super-Simple Whetstone Knife Sharpening Techniques",
+            "channel": "Knifewear",
+            "upload_date": "2023-01-30",
+            "duration_s": 1590,
+            "level": "beginner",
+            "style": "hands_on",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Structured into seven chapters walking from 'The Gear' and 'Preparation' through 'How to Find an Angle' and 'Starting Your Edge on 220 Grit'.",
+                "timestamp": null
+              },
+              {
+                "claim": "Video description highlights teaching 'how to find your angle, how to raise a burr, and how to polish your edge' on whetstones.",
+                "timestamp": null
+              },
+              {
+                "claim": "Final chapters cover 'Flattening Your Stone', 'Polishing Your Edge on 1000 Grit', and 'Removing the Burr & Testing'.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Most complete step-by-step freehand whetstone tutorial returned with 2.37M views, 97.5% approval, and chapters covering angle finding, burr formation and removal, stone flattening, polishing, and testing."
+          },
+          {
+            "rank": 2,
+            "video_id": "tahaaHxhbsA",
+            "url": "https://www.youtube.com/watch?v=tahaaHxhbsA",
+            "title": "Whetstone Sharpening Mistakes that Most Beginners Make",
+            "channel": "Ethan Chlebowski",
+            "upload_date": "2020-05-20",
+            "duration_s": 505,
+            "level": "beginner",
+            "style": "hands_on",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Chapters break down core failure modes including 'Maintaining correct angle' and 'Applying proper pressure'.",
+                "timestamp": null
+              },
+              {
+                "claim": "Dedicated chapters cover 'Selecting the right stone' and 'Avoiding early stone swaps' before switching to finer grits.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Concise 8-minute companion focused specifically on common beginner whetstone mistakes—angle consistency, pressure, stone selection, and moving up grits too early—with 11.4M views and 97.4% approval."
+          },
+          {
+            "rank": 3,
+            "video_id": "30cB6L_6OiY",
+            "url": "https://www.youtube.com/watch?v=30cB6L_6OiY",
+            "title": "8 Common Chisel Sharpening Mistakes To Avoid",
+            "channel": "RobCosman.com",
+            "upload_date": "2023-07-09",
+            "duration_s": 899,
+            "level": "mixed",
+            "style": "hands_on",
+            "verified_via_transcript": false,
+            "evidence": [
+              {
+                "claim": "Chapters cover chisel preparation and mechanics including 'Flattening the back', 'Sharpening narrow chisels', and 'Correct stone approach'.",
+                "timestamp": null
+              },
+              {
+                "claim": "Addresses key errors through chapters on 'Avoiding edge skewing' and 'Maintaining bevel angles'.",
+                "timestamp": null
+              },
+              {
+                "claim": "Concludes with stone maintenance and finishing in 'Flattening your stones' and 'Final polishing and bevels'.",
+                "timestamp": null
+              }
+            ],
+            "why_pick": "Covers the woodworking chisel angle of the request with 99.0% approval (3,266 likes / 34 dislikes), walking through 8 student mistakes including back flattening, edge skewing, bevel angles, and stone flattening."
+          }
+        ],
+        "notes": "Transcript fetches and two extra inspects hit YOUTUBE_RATE_LIMITED (anti-bot check) in ytfind-cli; per skill guidance no retry loop was run. Evidence uses verified ytfind-cli chapters and description metadata only, with verified_via_transcript=false and null timestamps."
+      }
+    }
+  ]
+}

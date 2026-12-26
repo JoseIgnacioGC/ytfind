@@ -1,0 +1,23 @@
+{
+  "query_id": "C1",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.3,
+      "depth_evidence": 8.4,
+      "diversity": 8.6,
+      "anti_clickbait": 9.0,
+      "overall": 8.9
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.7,
+      "depth_evidence": 8.3,
+      "diversity": 8.9,
+      "anti_clickbait": 8.6,
+      "overall": 8.6
+    }
+  ],
+  "rationale": "Candidate_A ensures all three picks are genuinely measurement-driven—combining Klippel-measured studio monitor analysis with independent lab-backed ANC headphone shootouts—and teaches viewers how to read speaker measurements. Candidate_B pairs two strong Klippel speaker reviews with a subjective audiophile ANC headphone review lacking acoustic measurement evidence."
+}

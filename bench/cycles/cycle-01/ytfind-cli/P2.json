@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "P2",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "nEGYSFD1Hm4",
+      "url": "https://www.youtube.com/watch?v=nEGYSFD1Hm4",
+      "title": "How to Dial In Espresso (Perfect Shots on ANY Machine)",
+      "channel": "Daddy Got Coffee",
+      "upload_date": "2026-03-01",
+      "duration_s": 1321,
+      "level": "mixed",
+      "style": "hands_on",
+      "verified_via_transcript": true,
+      "evidence": [
+        {
+          "claim": "Explains extraction order (sour, sweet, bitter) and starts with a baseline of 18g ground coffee targeting 36 to 42 ml out in 25 to 30 seconds (1:2 to 1:2.5 ratio).",
+          "timestamp": "01:01"
+        },
+        {
+          "claim": "Pulls a hands-on three-cup salami shot so viewers can directly taste sour, balanced, and bitter extraction phases before adjusting their own shots.",
+          "timestamp": "05:02"
+        },
+        {
+          "claim": "Notes that while everyone tries to sell puck-prep gadgets, you do not need pricey tools or 30 lb tamp force—just an even, level bed and straight tamp.",
+          "timestamp": "10:07"
+        }
+      ],
+      "why_pick": "Best overall match: recent (2026-03-01), 98.3% approval (quality_score 94.3), universal for any machine, teaches grind size and ratio levers hands-on with a salami shot taste test, and explicitly pushes back against buying expensive puck-prep gadgets."
+    },
+    {
+      "rank": 2,
+      "video_id": "TrQfn4jcWS8",
+      "url": "https://www.youtube.com/watch?v=TrQfn4jcWS8",
+      "title": "HOW TO DIAL IN ESPRESSO: Quick and Easy Guide",
+      "channel": "Lance Hedrick",
+      "upload_date": "2021-12-14",
+      "duration_s": 426,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": true,
+      "evidence": [
+        {
+          "claim": "Sets starting ratios by roast level (about 1:2 dark, 1:2.5 medium-light, 1:3+ light) before pulling an unfamiliar bag of beans.",
+          "timestamp": "01:01"
+        },
+        {
+          "claim": "Diagnoses a choked shot from time and weight, coarsens the grind two steps from 9 to 11 (dropping 48s to 32s for 50g), and purges grounds between changes.",
+          "timestamp": "03:03"
+        },
+        {
+          "claim": "Tastes slight sourness using the sour-sweet-bitter framework and extends yield from 50g to 55g (34s) without changing grind size to save beans.",
+          "timestamp": "04:04"
+        }
+      ],
+      "why_pick": "Fastest practical walkthrough (7m06s, 99.0% approval): dials in a real bag live in three shots using only taste, grind size, time, and yield on an entry-level grinder—ideal if you want a no-fluff, bean-saving workflow without extra gear."
+    },
+    {
+      "rank": 3,
+      "video_id": "4RVnnbJU-zc",
+      "url": "https://www.youtube.com/watch?v=4RVnnbJU-zc",
+      "title": "Stop Chasing Shot Time — You’re Dialing In Espresso Wrong",
+      "channel": "Whole Latte Love",
+      "upload_date": "2026-01-29",
+      "duration_s": 1585,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": true,
+      "evidence": [
+        {
+          "claim": "Frames 1:2 in 20 to 30 seconds as a diagnostic window rather than a rigid recipe, then refines shots by sour/under-extracted vs. bitter/over-extracted taste.",
+          "timestamp": "02:12"
+        },
+        {
+          "claim": "Covers practical grinder habits: adjusting finer while running to prevent clogs, purging a few grams, and ignoring arbitrary dial numbers across grinders.",
+          "timestamp": "05:15"
+        },
+        {
+          "claim": "Demonstrates finding a starting grind size by touch and feel—slightly finer than table salt so pinched grounds lightly clump and hold a fingerprint.",
+          "timestamp": "12:25"
+        }
+      ],
+      "why_pick": "Highest quality score (96.9, 97.8% approval, 2026-01-29) and strongest beginner troubleshooting on grinder mechanics and shot-time myths. Note: it does mention optional branded tools (scale/WDT/tamper), so prefer #1 or #2 for strictly gadget-minimal guidance."
+    }
+  ],
+  "notes": "All 3 finalists verified via SponsorBlock-stripped transcripts (ytfind-cli). Stopped checking extra candidates (JvvfDgDJQEk, lFwJF-_SUr0) after YouTube rate-limited transcript fetches."
+}

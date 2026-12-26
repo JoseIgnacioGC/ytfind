@@ -1,0 +1,23 @@
+{
+  "query_id": "R2",
+  "winner_label": "Candidate_A",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 9.6,
+      "depth_evidence": 9.2,
+      "diversity": 9.4,
+      "anti_clickbait": 9.3,
+      "overall": 9.4
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 8.3,
+      "depth_evidence": 8.1,
+      "diversity": 8.6,
+      "anti_clickbait": 8.2,
+      "overall": 8.3
+    }
+  ],
+  "rationale": "Candidate_A delivers a current mid-to-late-2026 set comparing NMC, LFP, sodium-ion, and solid-state across all four requested dimensions, anchored by primary-source lab and fleet data from Dr. Jeff Dahn and post-crash lithium versus sodium-ion economics. Candidate_B focuses more narrowly on emerging sodium-ion and solid-state timelines, centers one pick on a single startup's claims, and includes a less current early-2024 video."
+}

@@ -1,0 +1,31 @@
+{
+  "query_id": "C1",
+  "winner_label": "Candidate_C",
+  "scores": [
+    {
+      "label": "Candidate_A",
+      "relevance": 8.0,
+      "depth_evidence": 7.6,
+      "diversity": 8.8,
+      "anti_clickbait": 8.0,
+      "overall": 8.0
+    },
+    {
+      "label": "Candidate_B",
+      "relevance": 9.1,
+      "depth_evidence": 7.9,
+      "diversity": 9.0,
+      "anti_clickbait": 9.4,
+      "overall": 8.8
+    },
+    {
+      "label": "Candidate_C",
+      "relevance": 9.0,
+      "depth_evidence": 8.5,
+      "diversity": 9.0,
+      "anti_clickbait": 9.0,
+      "overall": 8.9
+    }
+  ],
+  "rationale": "Candidate_C narrowly edges out Candidate_B by pairing three natively lab-measured channels (ASR, Erin's Audio Corner, RTINGS) with concrete chapter time spans, 0% SponsorBlock checks, and transparent disclosure of RTINGS's affiliate link. Candidate_B is a very close second with superior zero-affiliate purity via crinacle's XM6 review, while Candidate_A trails due to a weaker, less measurement-grounded ANC pick."
+}

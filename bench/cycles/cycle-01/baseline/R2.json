@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "query_id": "R2",
+  "arm": "baseline",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "szp4_Ld_JPk",
+      "url": "https://www.youtube.com/watch?v=szp4_Ld_JPk",
+      "title": "Solid State Batteries Get the Hype. Sodium Ion May Arrive First | Prof. Nikhil Koratkar | The SP Show",
+      "channel": "The SP Show",
+      "upload_date": "2026-11-04",
+      "duration_s": 2492,
+      "level": "advanced",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Compares commercialization timelines for sodium-ion versus solid-state lithium batteries with Prof. Nikhil Koratkar of Rensselaer Polytechnic Institute.",
+          "timestamp": null
+        },
+        {
+          "claim": "Discusses lithium dendrite failure modes, cobalt reduction, and AI-driven materials discovery affecting safety, cost, and performance trade-offs.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Most recent (Nov 2026) expert conversation directly comparing the commercial readiness, safety hurdles, and material trade-offs of sodium-ion and solid-state batteries."
+    },
+    {
+      "rank": 2,
+      "video_id": "C8ljwigh9jA",
+      "url": "https://www.youtube.com/watch?v=C8ljwigh9jA",
+      "title": "Why Everyone's Wrong About This Solid-State Battery",
+      "channel": "Undecided with Matt Ferrell",
+      "upload_date": "2026-03-17",
+      "duration_s": 1247,
+      "level": "mixed",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Evaluates Donut Lab's commercial solid-state battery claims against conventional lithium-ion limits and skepticism over hype cycles.",
+          "timestamp": null
+        },
+        {
+          "claim": "Examines structural approaches like bipolar stacking and alternative materials claimed to improve energy density, lifespan, safety, and critical-mineral cost exposure.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Up-to-date (March 2026) accessible deep dive that separates marketing claims from engineering realities on solid-state energy density, lifespan, safety, and scaling costs."
+    },
+    {
+      "rank": 3,
+      "video_id": "yRAJSH_raW8",
+      "url": "https://www.youtube.com/watch?v=yRAJSH_raW8",
+      "title": "Professor Shirley Meng: Sodium Ion Batteries // Deep Dive",
+      "channel": "The Limiting Factor",
+      "upload_date": "2024-03-26",
+      "duration_s": 2452,
+      "level": "advanced",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Features leading battery researcher Prof. Shirley Meng on material pathways for raising sodium-ion energy density relative to LFP and other chemistries.",
+          "timestamp": null
+        },
+        {
+          "claim": "Breaks down sodium-ion cost and supply-chain trade-offs compared with lithium, nickel, and cobalt dependencies in commercial lithium-ion batteries.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Provides rigorous scientific context on sodium-ion energy density limits, material costs, and supply-chain trade-offs that underpin today's commercial evolution."
+    }
+  ],
+  "notes": "Baseline web-search picks (no YouTube CLI or transcript access). Metadata and summaries come from search_web results; timestamps are omitted."
+}
