@@ -333,10 +333,15 @@ pub fn process_transcripts_parallel(
             };
 
             let sponsors_stripped_count = sponsor_segs.len();
-            let sponsors_stripped_seconds =
+            let raw_stripped_s =
                 (sponsor_segs.iter().map(|s| (s.end - s.start).max(0.0)).sum::<f64>() * 10.0)
                     .round()
                     / 10.0;
+            let sponsors_stripped_seconds = if raw_stripped_s.abs() < 0.05 {
+                0.0
+            } else {
+                raw_stripped_s
+            };
 
             let mut out = String::new();
             let mut last_clean = String::new();

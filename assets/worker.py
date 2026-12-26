@@ -42,7 +42,8 @@ DISK_CACHE_PATH: Path = Path(__file__).resolve().parent / "cache.json"
 _YT_SEM: threading.Semaphore = threading.Semaphore(2)
 _PACE_LOCK: threading.Lock = threading.Lock()
 _LAST_YT_TS: list[float] = [0.0]
-_COOLDOWN_UNTIL: list[float] = [0.0]
+_YTDLP_COOLDOWN_UNTIL: list[float] = [0.0]
+_YTA_COOLDOWN_UNTIL: list[float] = [0.0]
 _CACHE_SAVE_LOCK: threading.Lock = threading.Lock()
 
 
@@ -55,14 +56,26 @@ def _pace_youtube_request() -> None:
         _LAST_YT_TS[0] = time.monotonic()
 
 
-def _is_in_cooldown() -> bool:
+def _is_ytdlp_in_cooldown() -> bool:
     with _PACE_LOCK:
-        return time.monotonic() < _COOLDOWN_UNTIL[0]
+        return time.monotonic() < _YTDLP_COOLDOWN_UNTIL[0]
 
 
-def _trip_cooldown(seconds: float = 90.0) -> None:
+def _trip_ytdlp_cooldown(seconds: float = 90.0) -> None:
     with _PACE_LOCK:
-        _COOLDOWN_UNTIL[0] = max(_COOLDOWN_UNTIL[0], time.monotonic() + seconds)
+        _YTDLP_COOLDOWN_UNTIL[0] = max(
+            _YTDLP_COOLDOWN_UNTIL[0], time.monotonic() + seconds
+        )
+
+
+def _is_yta_in_cooldown() -> bool:
+    with _PACE_LOCK:
+        return time.monotonic() < _YTA_COOLDOWN_UNTIL[0]
+
+
+def _trip_yta_cooldown(seconds: float = 120.0) -> None:
+    with _PACE_LOCK:
+        _YTA_COOLDOWN_UNTIL[0] = max(_YTA_COOLDOWN_UNTIL[0], time.monotonic() + seconds)
 
 
 def _fetch_oembed_fallback(video_id: str) -> tuple[str, str] | None:
@@ -454,7 +467,7 @@ def _extract_single_video(
     cached = VIDEO_CACHE.get(cache_key)
     if cached is not None:
         return cached, None
-    if _is_in_cooldown():
+    if _is_ytdlp_in_cooldown():
         oe = _fetch_oembed_fallback(video_id)
         entry: VideoEntry | None = None
         if oe is not None:
@@ -504,7 +517,7 @@ def _extract_single_video(
     except Exception as exc:
         kind = classify_error(exc)
         if kind == "rate_limited":
-            _trip_cooldown()
+            _trip_ytdlp_cooldown()
         oe = _fetch_oembed_fallback(video_id)
         entry = None
         if oe is not None:
@@ -780,61 +793,65 @@ def _fetch_single_transcript(video_id: str, langs: list[str]) -> TranscriptItem:
     cached = TRANSCRIPT_CACHE.get(cache_key)
     if cached is not None:
         return cached
-    if _is_in_cooldown():
+    exc1_msg = "yta skipped due to active cooldown"
+    kind1 = "rate_limited"
+    if not _is_yta_in_cooldown():
+        try:
+            with _YT_SEM:
+                _pace_youtube_request()
+                res = _fetch_transcript_via_yta(video_id, langs)
+            TRANSCRIPT_CACHE.set(cache_key, res)
+            _save_disk_cache()
+            return res
+        except Exception as exc1:
+            kind1 = classify_error(exc1)
+            exc1_msg = str(exc1)[:140]
+            if kind1 == "rate_limited":
+                _trip_yta_cooldown()
+            if kind1 in ("not_available", "video_unavailable"):
+                return {
+                    "id": video_id,
+                    "ok": False,
+                    "source": "youtube_transcript_api",
+                    "language": None,
+                    "is_generated": None,
+                    "segments": [],
+                    "error_kind": kind1,
+                    "error_message": str(exc1)[:300],
+                }
+    if _is_ytdlp_in_cooldown():
         return {
             "id": video_id,
             "ok": False,
-            "source": "youtube_transcript_api",
+            "source": "yt_dlp_json3",
             "language": None,
             "is_generated": None,
             "segments": [],
             "error_kind": "rate_limited",
-            "error_message": "Skipped due to active YouTube rate-limit cooldown",
+            "error_message": f"yta: {exc1_msg} | yt-dlp: cooldown active",
         }
     try:
         with _YT_SEM:
             _pace_youtube_request()
-            res = _fetch_transcript_via_yta(video_id, langs)
+            res = _fetch_transcript_via_ytdlp(video_id, langs)
         TRANSCRIPT_CACHE.set(cache_key, res)
         _save_disk_cache()
         return res
-    except Exception as exc1:
-        kind1 = classify_error(exc1)
-        if kind1 == "rate_limited":
-            _trip_cooldown()
-        if kind1 in ("not_available", "video_unavailable", "rate_limited"):
-            return {
-                "id": video_id,
-                "ok": False,
-                "source": "youtube_transcript_api",
-                "language": None,
-                "is_generated": None,
-                "segments": [],
-                "error_kind": kind1,
-                "error_message": str(exc1)[:300],
-            }
-        try:
-            with _YT_SEM:
-                _pace_youtube_request()
-                res = _fetch_transcript_via_ytdlp(video_id, langs)
-            TRANSCRIPT_CACHE.set(cache_key, res)
-            _save_disk_cache()
-            return res
-        except Exception as exc2:
-            kind2 = classify_error(exc2)
-            if kind2 == "rate_limited":
-                _trip_cooldown()
-            final_kind = "rate_limited" if ("rate_limited" in (kind1, kind2)) else kind2
-            return {
-                "id": video_id,
-                "ok": False,
-                "source": "yt_dlp_json3",
-                "language": None,
-                "is_generated": None,
-                "segments": [],
-                "error_kind": final_kind,
-                "error_message": f"yta: {str(exc1)[:140]} | yt-dlp: {str(exc2)[:140]}",
-            }
+    except Exception as exc2:
+        kind2 = classify_error(exc2)
+        if kind2 == "rate_limited":
+            _trip_ytdlp_cooldown()
+        final_kind = "rate_limited" if ("rate_limited" in (kind1, kind2)) else kind2
+        return {
+            "id": video_id,
+            "ok": False,
+            "source": "yt_dlp_json3",
+            "language": None,
+            "is_generated": None,
+            "segments": [],
+            "error_kind": final_kind,
+            "error_message": f"yta: {exc1_msg} | yt-dlp: {str(exc2)[:140]}",
+        }
 
 
 def handle_transcript(payload: Mapping[str, object]) -> TranscriptResult:
