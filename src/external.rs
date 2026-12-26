@@ -9,7 +9,15 @@ use tokio::sync::Semaphore;
 #[derive(Deserialize)]
 struct RydRaw {
     likes: Option<u64>,
+    #[serde(rename = "archivedLikes")]
+    archived_likes: Option<u64>,
+    #[serde(rename = "rawLikes")]
+    raw_likes: Option<u64>,
     dislikes: Option<u64>,
+    #[serde(rename = "archivedDislikes")]
+    archived_dislikes: Option<u64>,
+    #[serde(rename = "viewCount")]
+    view_count: Option<u64>,
     rating: Option<f64>,
 }
 
@@ -48,14 +56,29 @@ pub async fn fetch_ryd_batch(
             let url = format!("https://returnyoutubedislikeapi.com/votes?videoId={id_owned}");
             match client_cloned.get(&url).send().await {
                 Ok(resp) if resp.status().is_success() => match resp.json::<RydRaw>().await {
-                    Ok(raw) => Ok((
-                        id_owned,
-                        RydStats {
-                            likes: raw.likes,
-                            dislikes: raw.dislikes,
-                            rating: raw.rating,
-                        },
-                    )),
+                    Ok(raw) => {
+                        let resolved_likes = match raw.likes {
+                            Some(l) if l > 0 => Some(l),
+                            _ => raw
+                                .archived_likes
+                                .filter(|&v| v > 0)
+                                .or_else(|| raw.raw_likes.filter(|&v| v > 0))
+                                .or(raw.likes),
+                        };
+                        let resolved_dislikes = match raw.dislikes {
+                            Some(d) if d > 0 => Some(d),
+                            _ => raw.archived_dislikes.filter(|&v| v > 0).or(raw.dislikes),
+                        };
+                        Ok((
+                            id_owned,
+                            RydStats {
+                                likes: resolved_likes,
+                                dislikes: resolved_dislikes,
+                                view_count: raw.view_count,
+                                rating: raw.rating,
+                            },
+                        ))
+                    }
                     Err(e) => Err(e.to_string()),
                 },
                 Ok(resp) => Err(format!("HTTP {}", resp.status().as_u16())),

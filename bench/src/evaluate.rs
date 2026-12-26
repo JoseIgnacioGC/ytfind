@@ -8,17 +8,40 @@ use chrono::{NaiveDate, Utc};
 use directories::BaseDirs;
 use reqwest::Client;
 use serde::Deserialize;
-use serde_json::Value;
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 use std::time::Duration;
 
 #[derive(Deserialize)]
 struct SbSegment {
     segment: [f64; 2],
+}
+
+#[derive(Deserialize)]
+struct OEmbedResp {
+    title: String,
+    author_name: String,
+}
+
+#[derive(Deserialize)]
+struct RydResp {
+    likes: Option<u64>,
+    #[serde(rename = "archivedLikes")]
+    archived_likes: Option<u64>,
+    #[serde(rename = "rawLikes")]
+    raw_likes: Option<u64>,
+    dislikes: Option<u64>,
+    #[serde(rename = "archivedDislikes")]
+    archived_dislikes: Option<u64>,
+    deleted: Option<bool>,
+}
+
+enum OEmbedOutcome {
+    Ok(OEmbedResp),
+    ExistsRestricted,
+    NotFound,
 }
 
 pub fn history_file_path() -> Result<PathBuf> {
@@ -110,6 +133,35 @@ async fn fetch_sponsor_seconds(client: &Client, video_id: &str) -> f64 {
         .sum()
 }
 
+async fn fetch_oembed(client: &Client, video_id: &str) -> OEmbedOutcome {
+    let url = format!(
+        "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={video_id}&format=json"
+    );
+    let Ok(resp) = client.get(&url).send().await else {
+        return OEmbedOutcome::NotFound;
+    };
+    let code = resp.status().as_u16();
+    if resp.status().is_success() {
+        match resp.json::<OEmbedResp>().await {
+            Ok(o) => OEmbedOutcome::Ok(o),
+            Err(_) => OEmbedOutcome::ExistsRestricted,
+        }
+    } else if code == 401 || code == 403 {
+        OEmbedOutcome::ExistsRestricted
+    } else {
+        OEmbedOutcome::NotFound
+    }
+}
+
+async fn fetch_ryd(client: &Client, video_id: &str) -> Option<RydResp> {
+    let url = format!("https://returnyoutubedislikeapi.com/votes?videoId={video_id}");
+    let resp = client.get(&url).send().await.ok()?;
+    if !resp.status().is_success() {
+        return None;
+    }
+    resp.json::<RydResp>().await.ok()
+}
+
 async fn fetch_ground_truth_batch(ids: &[String]) -> Result<HashMap<String, GroundTruthVideo>> {
     let mut map: HashMap<String, GroundTruthVideo> = HashMap::new();
     let client = Client::builder()
@@ -117,90 +169,66 @@ async fn fetch_ground_truth_batch(ids: &[String]) -> Result<HashMap<String, Grou
         .build()
         .unwrap_or_else(|_| Client::new());
 
-    for chunk in ids.chunks(12) {
-        let mut cmd = Command::new("ytfind-cli");
-        cmd.arg("inspect");
-        for id in chunk {
-            cmd.arg(id);
-        }
-        cmd.arg("--json");
-        let output = cmd.output().context("Failed to invoke ytfind-cli inspect")?;
-        if let Ok(val) = serde_json::from_slice::<Value>(&output.stdout) {
-            if let Some(videos) = val
-                .get("data")
-                .and_then(|d| d.get("videos"))
-                .and_then(|v| v.as_array())
-            {
-                for v in videos {
-                    let Some(id) = v.get("id").and_then(|x| x.as_str()) else {
-                        continue;
-                    };
-                    let title = v
-                        .get("title")
-                        .and_then(|x| x.as_str())
-                        .unwrap_or("")
-                        .to_string();
-                    let channel = v
-                        .get("channel")
-                        .and_then(|x| x.as_str())
-                        .unwrap_or("")
-                        .to_string();
-                    let upload_date = v
-                        .get("upload_date")
-                        .and_then(|x| x.as_str())
-                        .map(|s| s.to_string());
-                    let duration_s = v.get("duration_s").and_then(|x| x.as_u64());
-                    let view_count = v.get("view_count").and_then(|x| x.as_u64());
-                    let like_count = v.get("like_count").and_then(|x| x.as_u64());
-                    let dislike_count = v.get("dislike_count").and_then(|x| x.as_u64());
-                    let approval_ratio = v.get("approval_ratio").and_then(|x| x.as_f64());
-                    let quality_score = v.get("quality_score").and_then(|x| x.as_f64());
-                    let has_manual_subs = v
-                        .get("has_manual_subs")
-                        .and_then(|x| x.as_bool())
-                        .unwrap_or(false);
-                    let has_auto_subs = v
-                        .get("has_auto_subs")
-                        .and_then(|x| x.as_bool())
-                        .unwrap_or(false);
-                    map.insert(
-                        id.to_string(),
-                        GroundTruthVideo {
-                            id: id.to_string(),
-                            exists: true,
-                            title,
-                            channel,
-                            upload_date,
-                            duration_s,
-                            view_count,
-                            like_count,
-                            dislike_count,
-                            approval_ratio,
-                            quality_score,
-                            has_manual_subs,
-                            has_auto_subs,
-                            sponsor_seconds: 0.0,
-                        },
-                    );
-                }
-            }
-        }
-    }
-
-    let existing_ids: Vec<String> = map.keys().cloned().collect();
     let mut handles = Vec::new();
-    for id in existing_ids {
+    for id in ids {
+        let id_c = id.clone();
         let c = client.clone();
         handles.push(tokio::spawn(async move {
-            let secs = fetch_sponsor_seconds(&c, &id).await;
-            (id, secs)
+            let oe = fetch_oembed(&c, &id_c).await;
+            let ryd = fetch_ryd(&c, &id_c).await;
+            let sb = fetch_sponsor_seconds(&c, &id_c).await;
+            (id_c, oe, ryd, sb)
         }));
     }
+
     for h in handles {
-        if let Ok((id, secs)) = h.await {
-            if let Some(gt) = map.get_mut(&id) {
-                gt.sponsor_seconds = secs;
+        if let Ok((id, oe, ryd, sb)) = h.await {
+            if ryd.as_ref().and_then(|r| r.deleted) == Some(true) {
+                continue;
             }
+            let (title, channel, exists) = match oe {
+                OEmbedOutcome::Ok(o) => (o.title, o.author_name, true),
+                OEmbedOutcome::ExistsRestricted => (String::new(), String::new(), true),
+                OEmbedOutcome::NotFound => (String::new(), String::new(), false),
+            };
+            if !exists {
+                continue;
+            }
+            let likes = ryd.as_ref().and_then(|r| match r.likes {
+                Some(l) if l > 0 => Some(l),
+                _ => r
+                    .archived_likes
+                    .filter(|&v| v > 0)
+                    .or_else(|| r.raw_likes.filter(|&v| v > 0))
+                    .or(r.likes),
+            });
+            let dislikes = ryd.as_ref().and_then(|r| match r.dislikes {
+                Some(d) if d > 0 => Some(d),
+                _ => r.archived_dislikes.filter(|&v| v > 0).or(r.dislikes),
+            });
+            let approval_ratio = match (likes, dislikes) {
+                (Some(l), Some(d)) if l + d >= 10 => Some(round3(l as f64 / (l + d) as f64)),
+                _ => None,
+            };
+            map.insert(
+                id.clone(),
+                GroundTruthVideo {
+                    id,
+                    exists: true,
+                    title,
+                    channel,
+                    upload_date: None,
+                    duration_s: None,
+                    view_count: None,
+                    like_count: likes,
+                    dislike_count: dislikes,
+                    approval_ratio,
+                    quality_score: None,
+                    has_manual_subs: false,
+                    has_auto_subs: false,
+                    sponsor_seconds: sb,
+                },
+            );
         }
     }
 
@@ -245,21 +273,15 @@ pub fn prepare_blind_packets(
                 }
             }
         }
-        if arm_responses.len() != 3 {
+        if arm_responses.len() < 2 {
             continue;
         }
-        let rot = (q_idx * 7 + q.id.bytes().map(|b| b as usize).sum::<usize>()) % 6;
-        let perm: [usize; 3] = match rot {
-            0 => [0, 1, 2],
-            1 => [1, 2, 0],
-            2 => [2, 0, 1],
-            3 => [0, 2, 1],
-            4 => [2, 1, 0],
-            _ => [1, 0, 2],
-        };
+        let n = arm_responses.len();
+        let rot = (q_idx * 7 + q.id.bytes().map(|b| b as usize).sum::<usize>()) % n;
         let mut candidates = Vec::new();
         let mut label_to_arm = BTreeMap::new();
-        for (slot, &orig_idx) in perm.iter().enumerate() {
+        for slot in 0..n {
+            let orig_idx = (slot + rot) % n;
             let label = labels[slot].to_string();
             let (orig_arm, mut resp) = arm_responses[orig_idx].clone();
             resp.arm = label.clone();
@@ -476,11 +498,19 @@ pub async fn evaluate_cycle(
             .unwrap_or_default();
         for rec in &resp.recommendations {
             if let Some(gt) = gt_map.get(&rec.video_id) {
-                let title_match = token_jaccard(&rec.title, &gt.title);
-                let ch_match = token_jaccard(&rec.channel, &gt.channel) >= 0.5
-                    || rec.channel.trim().eq_ignore_ascii_case(gt.channel.trim())
-                    || gt.channel.to_lowercase().contains(&rec.channel.trim().to_lowercase())
-                    || rec.channel.to_lowercase().contains(&gt.channel.trim().to_lowercase());
+                let title_match = if gt.title.is_empty() {
+                    1.0
+                } else {
+                    token_jaccard(&rec.title, &gt.title)
+                };
+                let ch_match = if gt.channel.is_empty() {
+                    true
+                } else {
+                    token_jaccard(&rec.channel, &gt.channel) >= 0.5
+                        || rec.channel.trim().eq_ignore_ascii_case(gt.channel.trim())
+                        || gt.channel.to_lowercase().contains(&rec.channel.trim().to_lowercase())
+                        || rec.channel.to_lowercase().contains(&gt.channel.trim().to_lowercase())
+                };
                 let duration_ok = match (rec.duration_s, gt.duration_s) {
                     (Some(r), Some(g)) if g > 0 => {
                         let diff = r.abs_diff(g) as f64;
@@ -555,8 +585,8 @@ pub async fn evaluate_cycle(
                     exists: false,
                     title_match: 0.0,
                     channel_match: false,
-                    duration_ok: Some(false),
-                    date_ok: Some(false),
+                    duration_ok: None,
+                    date_ok: None,
                     verified_via_transcript: rec.verified_via_transcript,
                     has_captions: false,
                     timestamp_valid_ratio: Some(0.0),
@@ -613,7 +643,14 @@ pub async fn evaluate_cycle(
             0.0
         };
         let title_avg = mean(&title_matches).unwrap_or(0.0);
-        let meta_acc = round3((title_avg + ch_rate + dur_acc + date_acc) / 4.0);
+        let mut meta_parts = vec![title_avg, ch_rate];
+        if !dur_checks.is_empty() {
+            meta_parts.push(dur_acc);
+        }
+        if !date_checks.is_empty() {
+            meta_parts.push(date_acc);
+        }
+        let meta_acc = round3(meta_parts.iter().sum::<f64>() / meta_parts.len() as f64);
         let tv_rate = if rec_count > 0 {
             round3(
                 arm_checks

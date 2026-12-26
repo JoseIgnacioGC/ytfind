@@ -8,11 +8,12 @@ import importlib.metadata
 import json
 import os
 from pathlib import Path
+import random
 import subprocess
 import sys
 import threading
 import time
-from typing import Generic, Protocol, TypedDict, TypeGuard, TypeVar
+from typing import Generic, Protocol, TypedDict, TypeGuard, TypeVar, cast
 import urllib.parse
 import urllib.request
 
@@ -37,6 +38,50 @@ from youtube_transcript_api import YouTubeTranscriptApi
 
 
 CACHE_TTL_SECONDS: float = 600.0
+DISK_CACHE_PATH: Path = Path(__file__).resolve().parent / "cache.json"
+_YT_SEM: threading.Semaphore = threading.Semaphore(2)
+_PACE_LOCK: threading.Lock = threading.Lock()
+_LAST_YT_TS: list[float] = [0.0]
+_COOLDOWN_UNTIL: list[float] = [0.0]
+_CACHE_SAVE_LOCK: threading.Lock = threading.Lock()
+
+
+def _pace_youtube_request() -> None:
+    with _PACE_LOCK:
+        now = time.monotonic()
+        wait_s = (_LAST_YT_TS[0] + random.uniform(0.28, 0.52)) - now
+        if wait_s > 0:
+            time.sleep(wait_s)
+        _LAST_YT_TS[0] = time.monotonic()
+
+
+def _is_in_cooldown() -> bool:
+    with _PACE_LOCK:
+        return time.monotonic() < _COOLDOWN_UNTIL[0]
+
+
+def _trip_cooldown(seconds: float = 90.0) -> None:
+    with _PACE_LOCK:
+        _COOLDOWN_UNTIL[0] = max(_COOLDOWN_UNTIL[0], time.monotonic() + seconds)
+
+
+def _fetch_oembed_fallback(video_id: str) -> tuple[str, str] | None:
+    url = (
+        f"https://www.youtube.com/oembed?"
+        f"url=https://www.youtube.com/watch?v={video_id}&format=json"
+    )
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            data: object = json.loads(resp.read().decode("utf-8"))
+        if _is_str_object_dict(data):
+            title = str(data.get("title") or "").strip()
+            author = str(data.get("author_name") or "").strip()
+            if title and author:
+                return title, author
+    except Exception:
+        return None
+    return None
 
 
 class ChapterEntry(TypedDict):
@@ -223,9 +268,82 @@ class TtlCache(Generic[_T]):
             return len(self._store)
 
 
-VIDEO_CACHE: TtlCache[VideoEntry] = TtlCache()
-SEARCH_CACHE: TtlCache[SearchResult] = TtlCache()
-TRANSCRIPT_CACHE: TtlCache[TranscriptItem] = TtlCache()
+VIDEO_CACHE: TtlCache[VideoEntry] = TtlCache(ttl_seconds=86400.0)
+SEARCH_CACHE: TtlCache[SearchResult] = TtlCache(ttl_seconds=3600.0)
+TRANSCRIPT_CACHE: TtlCache[TranscriptItem] = TtlCache(ttl_seconds=604800.0)
+
+
+def _load_disk_cache() -> None:
+    try:
+        if not DISK_CACHE_PATH.exists():
+            return
+        raw: object = json.loads(DISK_CACHE_PATH.read_text(encoding="utf-8"))
+        if not _is_str_object_dict(raw):
+            return
+        now_unix = time.time()
+        videos_raw = raw.get("videos")
+        if _is_str_object_dict(videos_raw):
+            for key, entry in videos_raw.items():
+                if (
+                    _is_str_object_dict(entry)
+                    and now_unix - _to_float(entry.get("ts")) < 86400.0
+                ):
+                    val = entry.get("val")
+                    if _is_str_object_dict(val) and isinstance(val.get("id"), str):
+                        VIDEO_CACHE.set(key, cast(VideoEntry, val))
+        searches_raw = raw.get("searches")
+        if _is_str_object_dict(searches_raw):
+            for key, entry in searches_raw.items():
+                if (
+                    _is_str_object_dict(entry)
+                    and now_unix - _to_float(entry.get("ts")) < 3600.0
+                ):
+                    val = entry.get("val")
+                    if _is_str_object_dict(val) and isinstance(val.get("videos"), list):
+                        SEARCH_CACHE.set(key, cast(SearchResult, val))
+        tx_raw = raw.get("transcripts")
+        if _is_str_object_dict(tx_raw):
+            for key, entry in tx_raw.items():
+                if (
+                    _is_str_object_dict(entry)
+                    and now_unix - _to_float(entry.get("ts")) < 604800.0
+                ):
+                    val = entry.get("val")
+                    if _is_str_object_dict(val) and isinstance(
+                        val.get("segments"), list
+                    ):
+                        TRANSCRIPT_CACHE.set(key, cast(TranscriptItem, val))
+    except Exception:
+        return
+
+
+def _save_disk_cache() -> None:
+    with _CACHE_SAVE_LOCK:
+        try:
+            now_unix = time.time()
+            payload: dict[str, dict[str, dict[str, object]]] = {
+                "videos": {},
+                "searches": {},
+                "transcripts": {},
+            }
+            for bucket_name, cache_obj in (
+                ("videos", VIDEO_CACHE),
+                ("searches", SEARCH_CACHE),
+                ("transcripts", TRANSCRIPT_CACHE),
+            ):
+                with cache_obj._lock:
+                    items = list(cache_obj._store.items())[-120:]
+                for key, (_exp, val) in items:
+                    payload[bucket_name][key] = {"ts": now_unix, "val": val}
+            DISK_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+            tmp = DISK_CACHE_PATH.with_suffix(".tmp")
+            tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            os.replace(tmp, DISK_CACHE_PATH)
+        except Exception:
+            return
+
+
+_load_disk_cache()
 
 
 def get_versions() -> VersionsInfo:
@@ -336,6 +454,19 @@ def _extract_single_video(
     cached = VIDEO_CACHE.get(cache_key)
     if cached is not None:
         return cached, None
+    if _is_in_cooldown():
+        oe = _fetch_oembed_fallback(video_id)
+        entry: VideoEntry | None = None
+        if oe is not None:
+            entry = _normalize_video_entry(
+                {"id": video_id, "title": oe[0], "channel": oe[1]},
+                enriched=False,
+            )
+        return entry, {
+            "id": video_id,
+            "kind": "rate_limited",
+            "message": "Skipped due to active YouTube rate-limit cooldown",
+        }
     opts: dict[str, object] = {
         "quiet": True,
         "no_warnings": True,
@@ -357,8 +488,10 @@ def _extract_single_video(
         else video_id
     )
     try:
-        with yt_dlp.YoutubeDL(opts) as ydl:
-            info = ydl.extract_info(url, download=False)
+        with _YT_SEM:
+            _pace_youtube_request()
+            with yt_dlp.YoutubeDL(opts) as ydl:
+                info = ydl.extract_info(url, download=False)
         if not _is_str_object_dict(info):
             return None, {
                 "id": video_id,
@@ -369,9 +502,19 @@ def _extract_single_video(
         VIDEO_CACHE.set(cache_key, normalized)
         return normalized, None
     except Exception as exc:
-        return None, {
+        kind = classify_error(exc)
+        if kind == "rate_limited":
+            _trip_cooldown()
+        oe = _fetch_oembed_fallback(video_id)
+        entry = None
+        if oe is not None:
+            entry = _normalize_video_entry(
+                {"id": video_id, "title": oe[0], "channel": oe[1]},
+                enriched=False,
+            )
+        return entry, {
             "id": video_id,
-            "kind": classify_error(exc),
+            "kind": kind,
             "message": str(exc)[:300],
         }
 
@@ -379,8 +522,8 @@ def _extract_single_video(
 def handle_search(payload: Mapping[str, object]) -> SearchResult:
     query = str(payload.get("query") or "").strip()
     limit = max(1, min(_to_int(payload.get("limit"), 15), 30))
-    enrich = max(0, min(_to_int(payload.get("enrich"), 8), limit))
-    concurrency = max(1, min(_to_int(payload.get("concurrency"), 5), 5))
+    enrich = max(0, min(_to_int(payload.get("enrich"), 4), limit))
+    concurrency = max(1, min(_to_int(payload.get("concurrency"), 2), 2))
     cache_key = f"search:{query.lower()}:{limit}:{enrich}"
     cached = SEARCH_CACHE.get(cache_key)
     if cached is not None:
@@ -442,7 +585,9 @@ def handle_search(payload: Mapping[str, object]) -> SearchResult:
         "videos": base_videos,
         "item_errors": item_errors,
     }
-    SEARCH_CACHE.set(cache_key, result)
+    if not item_errors:
+        SEARCH_CACHE.set(cache_key, result)
+    _save_disk_cache()
     return result
 
 
@@ -462,6 +607,8 @@ def handle_inspect(payload: Mapping[str, object]) -> InspectResult:
             elif err is not None:
                 item_errors.append(err)
     ordered = [results_map[vid] for vid in ids if vid in results_map]
+    if ordered:
+        _save_disk_cache()
     return {
         "ok": len(ordered) > 0 or len(ids) == 0,
         "videos": ordered,
@@ -633,13 +780,29 @@ def _fetch_single_transcript(video_id: str, langs: list[str]) -> TranscriptItem:
     cached = TRANSCRIPT_CACHE.get(cache_key)
     if cached is not None:
         return cached
+    if _is_in_cooldown():
+        return {
+            "id": video_id,
+            "ok": False,
+            "source": "youtube_transcript_api",
+            "language": None,
+            "is_generated": None,
+            "segments": [],
+            "error_kind": "rate_limited",
+            "error_message": "Skipped due to active YouTube rate-limit cooldown",
+        }
     try:
-        res = _fetch_transcript_via_yta(video_id, langs)
+        with _YT_SEM:
+            _pace_youtube_request()
+            res = _fetch_transcript_via_yta(video_id, langs)
         TRANSCRIPT_CACHE.set(cache_key, res)
+        _save_disk_cache()
         return res
     except Exception as exc1:
         kind1 = classify_error(exc1)
-        if kind1 in ("not_available", "video_unavailable"):
+        if kind1 == "rate_limited":
+            _trip_cooldown()
+        if kind1 in ("not_available", "video_unavailable", "rate_limited"):
             return {
                 "id": video_id,
                 "ok": False,
@@ -651,11 +814,16 @@ def _fetch_single_transcript(video_id: str, langs: list[str]) -> TranscriptItem:
                 "error_message": str(exc1)[:300],
             }
         try:
-            res = _fetch_transcript_via_ytdlp(video_id, langs)
+            with _YT_SEM:
+                _pace_youtube_request()
+                res = _fetch_transcript_via_ytdlp(video_id, langs)
             TRANSCRIPT_CACHE.set(cache_key, res)
+            _save_disk_cache()
             return res
         except Exception as exc2:
             kind2 = classify_error(exc2)
+            if kind2 == "rate_limited":
+                _trip_cooldown()
             final_kind = "rate_limited" if ("rate_limited" in (kind1, kind2)) else kind2
             return {
                 "id": video_id,

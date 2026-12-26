@@ -1,5 +1,6 @@
 use crate::models::{
-    ProcessedTranscript, RawTranscriptItem, RawVideoEntry, RydStats, SponsorSegment, VideoCandidate,
+    ProcessedTranscript, RankingMode, RawTranscriptItem, RawVideoEntry, RydStats, SponsorSegment,
+    VideoCandidate,
 };
 use rayon::prelude::*;
 use std::collections::HashMap;
@@ -35,10 +36,13 @@ fn current_year() -> i32 {
 
 fn compute_quality_score(
     raw: &RawVideoEntry,
+    views: Option<u64>,
     dislikes: Option<u64>,
     approval_ratio: Option<f64>,
     like_view_ratio: Option<f64>,
+    sponsor_ratio: Option<f64>,
     cur_year: i32,
+    mode: RankingMode,
 ) -> f64 {
     let mut score = 50.0_f64;
 
@@ -57,6 +61,16 @@ fn compute_quality_score(
         }
     }
 
+    if let Some(sr) = sponsor_ratio {
+        if sr >= 0.25 {
+            score -= 12.0;
+        } else if sr >= 0.15 {
+            score -= 6.0;
+        } else if sr >= 0.08 {
+            score -= 2.5;
+        }
+    }
+
     if !raw.chapters.is_empty() {
         score += 7.0;
     }
@@ -69,28 +83,65 @@ fn compute_quality_score(
     if let Some(dur) = raw.duration_s {
         if dur < 75 {
             score -= 18.0;
-        } else if (240..=3600).contains(&dur) {
-            score += 5.0;
+        } else {
+            match mode {
+                RankingMode::Longform => {
+                    if (1800..=10800).contains(&dur) {
+                        score += 7.0;
+                    } else if (600..1800).contains(&dur) {
+                        score += 2.0;
+                    }
+                }
+                RankingMode::Evergreen => {
+                    if (240..=7200).contains(&dur) {
+                        score += 5.0;
+                    }
+                }
+                RankingMode::Balanced | RankingMode::Recent => {
+                    if (240..=5400).contains(&dur) {
+                        score += 5.0;
+                    }
+                }
+            }
         }
     }
 
-    if let Some(views) = raw.view_count {
-        if views >= 1_000 {
-            score += (views as f64).log10().min(7.0) * 1.5;
+    if let Some(v) = views {
+        if v >= 1_000 {
+            score += (v as f64).log10().min(7.0) * 1.5;
         }
     }
 
-    if cur_year >= 2000 {
+    if cur_year >= 2000 && mode != RankingMode::Evergreen {
         if let Some(ref date) = raw.upload_date {
             if date.len() >= 4 {
                 if let Ok(year) = date[..4].parse::<i32>() {
                     let age = cur_year - year;
-                    if age <= 1 {
-                        score += 6.0;
-                    } else if age <= 3 {
-                        score += 2.0;
-                    } else if age >= 7 {
-                        score -= 8.0;
+                    match mode {
+                        RankingMode::Recent => {
+                            if age <= 1 {
+                                score += 8.0;
+                            } else if age <= 3 {
+                                score += 3.0;
+                            } else if age >= 5 {
+                                score -= 10.0;
+                            }
+                        }
+                        RankingMode::Balanced => {
+                            if age <= 1 {
+                                score += 3.5;
+                            } else if age <= 3 {
+                                score += 1.5;
+                            } else if age >= 7 {
+                                score -= 2.0;
+                            }
+                        }
+                        RankingMode::Longform => {
+                            if age <= 1 {
+                                score += 2.0;
+                            }
+                        }
+                        RankingMode::Evergreen => {}
                     }
                 }
             }
@@ -103,6 +154,8 @@ fn compute_quality_score(
 pub fn enrich_and_rank_videos(
     videos: Vec<RawVideoEntry>,
     ryd_map: &HashMap<String, RydStats>,
+    sb_map: &HashMap<String, Vec<SponsorSegment>>,
+    mode: RankingMode,
     sort_by_score: bool,
 ) -> Vec<VideoCandidate> {
     let cur_year = current_year();
@@ -113,21 +166,51 @@ pub fn enrich_and_rank_videos(
             let ryd = ryd_map.get(&raw.id);
             let likes = raw.like_count.or_else(|| ryd.and_then(|r| r.likes));
             let dislikes = ryd.and_then(|r| r.dislikes);
+            let views = raw.view_count.or_else(|| ryd.and_then(|r| r.view_count));
 
             let approval_ratio = match (likes, dislikes) {
-                (Some(l), Some(d)) if l + d > 0 => {
+                (Some(l), Some(d)) if l + d >= 10 => {
                     Some(((l as f64 / (l + d) as f64) * 1000.0).round() / 1000.0)
                 }
                 _ => None,
             };
-            let like_view_ratio = match (likes, raw.view_count) {
+            let like_view_ratio = match (likes, views) {
                 (Some(l), Some(v)) if v > 0 => {
                     Some(((l as f64 / v as f64) * 10000.0).round() / 10000.0)
                 }
                 _ => None,
             };
+            let sponsor_seconds = sb_map
+                .get(&raw.id)
+                .map(|segs| {
+                    (segs
+                        .iter()
+                        .filter(|s| s.category == "sponsor" || s.category == "selfpromo")
+                        .map(|s| (s.end - s.start).max(0.0))
+                        .sum::<f64>()
+                        * 10.0)
+                        .round()
+                        / 10.0
+                })
+                .unwrap_or(0.0);
+            let sponsor_ratio = raw.duration_s.and_then(|dur| {
+                if dur > 0 {
+                    Some(((sponsor_seconds / dur as f64).clamp(0.0, 1.0) * 1000.0).round() / 1000.0)
+                } else {
+                    None
+                }
+            });
             let score = if raw.enriched {
-                compute_quality_score(&raw, dislikes, approval_ratio, like_view_ratio, cur_year)
+                compute_quality_score(
+                    &raw,
+                    views,
+                    dislikes,
+                    approval_ratio,
+                    like_view_ratio,
+                    sponsor_ratio,
+                    cur_year,
+                    mode,
+                )
             } else {
                 0.0
             };
@@ -140,11 +223,13 @@ pub fn enrich_and_rank_videos(
                 channel_follower_count: raw.channel_follower_count,
                 upload_date: raw.upload_date,
                 duration_s: raw.duration_s,
-                view_count: raw.view_count,
+                view_count: views,
                 like_count: likes,
                 dislike_count: dislikes,
                 approval_ratio,
                 like_view_ratio,
+                sponsor_seconds,
+                sponsor_ratio,
                 quality_score: score,
                 language: raw.language,
                 has_manual_subs: raw.has_manual_subs,

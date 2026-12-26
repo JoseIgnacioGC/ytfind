@@ -21,7 +21,7 @@ fn cores_available() -> usize {
 }
 
 fn youtube_concurrency(cores: usize) -> usize {
-    cores.clamp(1, 5)
+    cores.clamp(1, 2)
 }
 
 fn external_concurrency(cores: usize) -> usize {
@@ -107,13 +107,21 @@ async fn main() -> ExitCode {
                                 .map(|v| v.id.clone())
                                 .collect();
                             let http = external::build_http_client();
-                            let (ryd_map, ryd_diag) =
-                                external::fetch_ryd_batch(&http, &enriched_ids, ext_conc).await;
+                            let ((ryd_map, ryd_diag), (sb_map, _sb_diag)) = tokio::join!(
+                                external::fetch_ryd_batch(&http, &enriched_ids, ext_conc),
+                                external::fetch_sponsorblock_batch(&http, &enriched_ids, ext_conc)
+                            );
                             if let Some(d) = ryd_diag {
                                 diagnostics.push(d);
                             }
 
-                            let ranked = pipeline::enrich_and_rank_videos(resp.videos, &ryd_map, true);
+                            let ranked = pipeline::enrich_and_rank_videos(
+                                resp.videos,
+                                &ryd_map,
+                                &sb_map,
+                                args.mode,
+                                true,
+                            );
                             let enriched_count = ranked.iter().filter(|v| v.enriched).count();
                             let total_found = ranked.len();
                             let status = if total_found == 0 {
@@ -258,11 +266,13 @@ async fn main() -> ExitCode {
                 "concurrency": yt_conc,
             });
             let http = external::build_http_client();
-            let (worker_res, ryd_res) = tokio::join!(
+            let (worker_res, ryd_res, sb_res) = tokio::join!(
                 daemon::call_worker("inspect", &payload, use_daemon, cli.ttl),
-                external::fetch_ryd_batch(&http, &ids, ext_conc)
+                external::fetch_ryd_batch(&http, &ids, ext_conc),
+                external::fetch_sponsorblock_batch(&http, &ids, ext_conc)
             );
             let (ryd_map, ryd_diag) = ryd_res;
+            let (sb_map, _sb_diag) = sb_res;
 
             match worker_res {
                 Ok(wres) => {
@@ -275,8 +285,13 @@ async fn main() -> ExitCode {
                             for err in &resp.item_errors {
                                 diagnostics.push(map_item_error(err));
                             }
-                            let videos =
-                                pipeline::enrich_and_rank_videos(resp.videos, &ryd_map, false);
+                            let videos = pipeline::enrich_and_rank_videos(
+                                resp.videos,
+                                &ryd_map,
+                                &sb_map,
+                                models::RankingMode::Balanced,
+                                false,
+                            );
                             let status = if videos.is_empty() && !ids.is_empty() {
                                 Status::Error
                             } else if diagnostics.is_empty() {

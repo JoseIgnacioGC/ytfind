@@ -1,4 +1,4 @@
-use clap::{Args, Parser, Subcommand};
+use clap::{Args, Parser, Subcommand, ValueEnum};
 use serde::{Deserialize, Serialize};
 
 #[derive(Parser, Debug)]
@@ -48,6 +48,15 @@ pub enum Commands {
     Doctor,
 }
 
+#[derive(ValueEnum, Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum RankingMode {
+    #[default]
+    Balanced,
+    Recent,
+    Evergreen,
+    Longform,
+}
+
 #[derive(Args, Debug)]
 pub struct SearchArgs {
     #[arg(help = "Search query for YouTube")]
@@ -56,8 +65,11 @@ pub struct SearchArgs {
     #[arg(long, default_value_t = 15, help = "Total search candidates to retrieve (1-30)")]
     pub limit: usize,
 
-    #[arg(long, default_value_t = 8, help = "Top candidates to enrich with full metadata and dislikes")]
+    #[arg(long, default_value_t = 4, help = "Top candidates to enrich with full metadata, dislikes, and sponsor share")]
     pub enrich: usize,
+
+    #[arg(long, value_enum, default_value_t = RankingMode::Balanced, help = "Scoring profile: balanced, recent, evergreen, or longform")]
+    pub mode: RankingMode,
 }
 
 #[derive(Args, Debug)]
@@ -300,6 +312,8 @@ pub struct VideoCandidate {
     pub dislike_count: Option<u64>,
     pub approval_ratio: Option<f64>,
     pub like_view_ratio: Option<f64>,
+    pub sponsor_seconds: f64,
+    pub sponsor_ratio: Option<f64>,
     pub quality_score: f64,
     pub language: Option<String>,
     pub has_manual_subs: bool,
@@ -315,6 +329,7 @@ pub struct VideoCandidate {
 pub struct RydStats {
     pub likes: Option<u64>,
     pub dislikes: Option<u64>,
+    pub view_count: Option<u64>,
     pub rating: Option<f64>,
 }
 

@@ -148,7 +148,7 @@ Always invoke `ytfind-cli` with `--json` directly on the first turn—do not was
 
 1. **Hybrid discovery (Web search first + `ytfind search`):**
    - For broad, technical, or multi-perspective requests (e.g. "important figures", "best podcasts", niche experts), run **1–2 quick web searches first** using your web search capability to surface standout niche episodes and key figures that YouTube's popularity-biased search often buries.
-   - Follow with `ytfind-cli search` (`--limit 15 --enrich 8 --json`) to capture the newest YouTube uploads with real metrics (upload date, duration, views, likes, Return YouTube Dislike ratio, chapters, and composite `quality_score`).
+   - Follow with `ytfind-cli search` (`--limit 15 --enrich 4 --mode <balanced|recent|evergreen|longform> --json`) to capture real metrics (upload date, duration, views, likes, Return YouTube Dislike ratio, SponsorBlock sponsor share, chapters, and composite `quality_score`). Pick `--mode recent` when recency matters, `--mode evergreen` for timeless fundamentals/classics, `--mode longform` for interviews/podcasts, or `--mode balanced` otherwise. Keep `--enrich` conservative (`4` default) to avoid triggering YouTube rate limits.
    - If web discovery surfaced specific YouTube IDs not already in `ytfind-cli search`, validate them in one batch with `ytfind-cli inspect <id1> <id2> ... --json` so you never rely on unverified titles, dates, or durations.
    - Discard clickbait, outdated videos (when recency matters), Shorts (unless requested), and poor approval ratios. Ensure **diversity of guests/perspectives** (avoid repeating the same main guest unless the user asks for one person). Pick the **Top 3 finalists**.
 2. **Real content verification (`ytfind-cli transcript`):**
@@ -164,7 +164,7 @@ Always invoke `ytfind-cli` with `--json` directly on the first turn—do not was
 ## Direct Examples
 
 ```powershell
-ytfind-cli search "rust embassy stm32 tutorial" --limit 15 --enrich 8 --json
+ytfind-cli search "rust embassy stm32 tutorial" --limit 15 --enrich 4 --mode balanced --json
 ytfind-cli inspect dQw4w9WgXcQ abc12345678 --json
 ytfind-cli transcript dQw4w9WgXcQ abc12345678 xyz98765432 --lang es,en --max-chars 12000 --json
 ```
