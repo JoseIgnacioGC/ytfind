@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Callable, Mapping
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import importlib.metadata
@@ -11,19 +12,24 @@ import subprocess
 import sys
 import threading
 import time
-from typing import Any
+from typing import Generic, Protocol, TypedDict, TypeGuard, TypeVar
 import urllib.request
 
 if sys.platform == "win32":
-    _CREATE_NO_WINDOW: int = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
-    _ORIG_POPEN_INIT = subprocess.Popen.__init__
+    _CREATE_NO_WINDOW: int = int(getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000))
+    _ORIG_POPEN_INIT: Callable[..., None] = subprocess.Popen.__init__
 
-    def _silent_popen_init(self: subprocess.Popen[Any], *args: Any, **kwargs: Any) -> None:
-        flags = int(kwargs.get("creationflags", 0))
+    def _silent_popen_init(
+        self: subprocess.Popen[bytes] | subprocess.Popen[str],
+        *args: object,
+        **kwargs: object,
+    ) -> None:
+        raw_flags = kwargs.get("creationflags", 0)
+        flags = raw_flags if isinstance(raw_flags, int) else 0
         kwargs["creationflags"] = flags | _CREATE_NO_WINDOW
         _ORIG_POPEN_INIT(self, *args, **kwargs)
 
-    setattr(subprocess.Popen, "__init__", _silent_popen_init)
+    subprocess.Popen.__init__ = _silent_popen_init
 
 import yt_dlp
 from youtube_transcript_api import YouTubeTranscriptApi
@@ -32,13 +38,164 @@ from youtube_transcript_api import YouTubeTranscriptApi
 CACHE_TTL_SECONDS: float = 600.0
 
 
-class TtlCache:
+class ChapterEntry(TypedDict):
+    title: str
+    start_time: float
+    end_time: float
+
+
+class CommentEntry(TypedDict):
+    author: str
+    text: str
+    like_count: int
+    is_pinned: bool
+
+
+class VideoEntry(TypedDict):
+    id: str
+    url: str
+    title: str
+    channel: str
+    channel_id: str
+    channel_follower_count: int | None
+    upload_date: str | None
+    duration_s: int | None
+    view_count: int | None
+    like_count: int | None
+    comment_count: int | None
+    language: str | None
+    live_status: str | None
+    description_snippet: str
+    chapters: list[ChapterEntry]
+    top_comments: list[CommentEntry]
+    has_manual_subs: bool
+    has_auto_subs: bool
+    enriched: bool
+
+
+class ItemError(TypedDict):
+    id: str
+    kind: str
+    message: str
+
+
+class TranscriptSegment(TypedDict):
+    start: float
+    duration: float
+    text: str
+
+
+class TranscriptItem(TypedDict):
+    id: str
+    ok: bool
+    source: str
+    language: str | None
+    is_generated: bool | None
+    segments: list[TranscriptSegment]
+    error_kind: str | None
+    error_message: str | None
+
+
+class VersionsInfo(TypedDict):
+    yt_dlp: str
+    youtube_transcript_api: str
+    python: str
+
+
+class SearchResult(TypedDict):
+    ok: bool
+    error_kind: str | None
+    error_message: str | None
+    videos: list[VideoEntry]
+    item_errors: list[ItemError]
+
+
+class InspectResult(TypedDict):
+    ok: bool
+    videos: list[VideoEntry]
+    item_errors: list[ItemError]
+
+
+class TranscriptResult(TypedDict):
+    items: list[TranscriptItem]
+
+
+class _FetchedTranscript(Protocol):
+    language_code: str
+    is_generated: bool
+
+    def fetch(self) -> list[object]: ...
+
+
+def _is_str_object_dict(val: object) -> TypeGuard[dict[str, object]]:
+    if not isinstance(val, dict):
+        return False
+    return all(isinstance(k, str) for k in val)
+
+
+def _to_int(val: object, default: int = 0) -> int:
+    if isinstance(val, bool):
+        return int(val)
+    if isinstance(val, int):
+        return val
+    if isinstance(val, float):
+        return int(val)
+    if isinstance(val, str):
+        try:
+            return int(val.strip())
+        except ValueError:
+            return default
+    return default
+
+
+def _to_optional_int(val: object) -> int | None:
+    if val is None or isinstance(val, bool):
+        return None
+    if isinstance(val, int):
+        return val
+    if isinstance(val, float):
+        return int(val)
+    if isinstance(val, str):
+        try:
+            return int(val.strip())
+        except ValueError:
+            return None
+    return None
+
+
+def _to_float(val: object, default: float = 0.0) -> float:
+    if isinstance(val, bool):
+        return default
+    if isinstance(val, (int, float)):
+        return float(val)
+    if isinstance(val, str):
+        try:
+            return float(val.strip())
+        except ValueError:
+            return default
+    return default
+
+
+def _to_optional_str(val: object) -> str | None:
+    return val if isinstance(val, str) else None
+
+
+def _to_str_list(val: object, fallback: list[str] | None = None) -> list[str]:
+    if not isinstance(val, list):
+        return list(fallback) if fallback is not None else []
+    return [str(x).strip() for x in val if str(x).strip()]
+
+
+_T = TypeVar("_T")
+
+
+class TtlCache(Generic[_T]):
     def __init__(self, ttl_seconds: float = CACHE_TTL_SECONDS) -> None:
         self._ttl: float = ttl_seconds
         self._lock: threading.Lock = threading.Lock()
-        self._store: dict[str, tuple[float, Any]] = {}
+        self._store: dict[str, tuple[float, _T]] = {}
 
-    def get(self, key: str) -> Any | None:
+    def get(self, key: str) -> _T | None:
         now = time.monotonic()
         with self._lock:
             entry = self._store.get(key)
@@ -50,7 +207,7 @@ class TtlCache:
                 return None
             return value
 
-    def set(self, key: str, value: Any) -> None:
+    def set(self, key: str, value: _T) -> None:
         expires_at = time.monotonic() + self._ttl
         with self._lock:
             if len(self._store) > 256:
@@ -65,16 +222,20 @@ class TtlCache:
             return len(self._store)
 
 
-CACHE: TtlCache = TtlCache()
+VIDEO_CACHE: TtlCache[VideoEntry] = TtlCache()
+SEARCH_CACHE: TtlCache[SearchResult] = TtlCache()
+TRANSCRIPT_CACHE: TtlCache[TranscriptItem] = TtlCache()
 
 
-def get_versions() -> dict[str, str]:
+def get_versions() -> VersionsInfo:
     yt_dlp_ver = getattr(getattr(yt_dlp, "version", None), "__version__", "unknown")
     try:
         yta_ver = importlib.metadata.version("youtube-transcript-api")
     except Exception:
         yta_ver = "unknown"
-    py_ver = f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
+    py_ver = (
+        f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
+    )
     return {
         "yt_dlp": str(yt_dlp_ver),
         "youtube_transcript_api": str(yta_ver),
@@ -92,8 +253,7 @@ def classify_error(exc: Exception) -> str:
         or "429" in msg
         or "too many requests" in msg
         or "sign in to confirm" in msg
-        or "bot" in msg
-        and "confirm" in msg
+        or ("bot" in msg and "confirm" in msg)
     ):
         return "rate_limited"
     if (
@@ -113,48 +273,52 @@ def classify_error(exc: Exception) -> str:
     return "backend_failed"
 
 
-def _normalize_video_entry(info: dict[str, Any], enriched: bool) -> dict[str, Any]:
+def _normalize_video_entry(info: Mapping[str, object], enriched: bool) -> VideoEntry:
     vid = str(info.get("id") or "")
-    chapters_raw = info.get("chapters") or []
-    chapters: list[dict[str, Any]] = []
-    for ch in chapters_raw:
-        if isinstance(ch, dict):
-            chapters.append(
-                {
-                    "title": str(ch.get("title") or ""),
-                    "start_time": float(ch.get("start_time") or 0.0),
-                    "end_time": float(ch.get("end_time") or 0.0),
-                }
-            )
-    comments_raw = info.get("comments") or []
-    comments: list[dict[str, Any]] = []
-    for cm in comments_raw:
-        if isinstance(cm, dict):
-            comments.append(
-                {
-                    "author": str(cm.get("author") or ""),
-                    "text": str(cm.get("text") or "")[:600],
-                    "like_count": int(cm.get("like_count") or 0),
-                    "is_pinned": bool(cm.get("is_pinned") or False),
-                }
-            )
-    subs = info.get("subtitles") or {}
-    auto_subs = info.get("automatic_captions") or {}
+    chapters_raw = info.get("chapters")
+    chapters: list[ChapterEntry] = []
+    if isinstance(chapters_raw, list):
+        for ch in chapters_raw:
+            if _is_str_object_dict(ch):
+                chapters.append(
+                    {
+                        "title": str(ch.get("title") or ""),
+                        "start_time": _to_float(ch.get("start_time")),
+                        "end_time": _to_float(ch.get("end_time")),
+                    }
+                )
+    comments_raw = info.get("comments")
+    comments: list[CommentEntry] = []
+    if isinstance(comments_raw, list):
+        for cm in comments_raw:
+            if _is_str_object_dict(cm):
+                comments.append(
+                    {
+                        "author": str(cm.get("author") or ""),
+                        "text": str(cm.get("text") or "")[:600],
+                        "like_count": _to_int(cm.get("like_count")),
+                        "is_pinned": bool(cm.get("is_pinned") or False),
+                    }
+                )
+    subs = info.get("subtitles")
+    auto_subs = info.get("automatic_captions")
     desc = str(info.get("description") or "")
     return {
         "id": vid,
-        "url": f"https://www.youtube.com/watch?v={vid}" if vid else str(info.get("url") or ""),
+        "url": f"https://www.youtube.com/watch?v={vid}"
+        if vid
+        else str(info.get("url") or ""),
         "title": str(info.get("title") or ""),
         "channel": str(info.get("channel") or info.get("uploader") or ""),
         "channel_id": str(info.get("channel_id") or ""),
-        "channel_follower_count": info.get("channel_follower_count"),
-        "upload_date": info.get("upload_date"),
-        "duration_s": int(info["duration"]) if info.get("duration") is not None else None,
-        "view_count": int(info["view_count"]) if info.get("view_count") is not None else None,
-        "like_count": int(info["like_count"]) if info.get("like_count") is not None else None,
-        "comment_count": int(info["comment_count"]) if info.get("comment_count") is not None else None,
-        "language": info.get("language"),
-        "live_status": info.get("live_status"),
+        "channel_follower_count": _to_optional_int(info.get("channel_follower_count")),
+        "upload_date": _to_optional_str(info.get("upload_date")),
+        "duration_s": _to_optional_int(info.get("duration")),
+        "view_count": _to_optional_int(info.get("view_count")),
+        "like_count": _to_optional_int(info.get("like_count")),
+        "comment_count": _to_optional_int(info.get("comment_count")),
+        "language": _to_optional_str(info.get("language")),
+        "live_status": _to_optional_str(info.get("live_status")),
         "description_snippet": desc[:700],
         "chapters": chapters,
         "top_comments": comments,
@@ -164,12 +328,14 @@ def _normalize_video_entry(info: dict[str, Any], enriched: bool) -> dict[str, An
     }
 
 
-def _extract_single_video(video_id: str, comments: int = 0) -> tuple[dict[str, Any] | None, dict[str, str] | None]:
+def _extract_single_video(
+    video_id: str, comments: int = 0
+) -> tuple[VideoEntry | None, ItemError | None]:
     cache_key = f"inspect:{video_id}:{comments}"
-    cached = CACHE.get(cache_key)
+    cached = VIDEO_CACHE.get(cache_key)
     if cached is not None:
         return cached, None
-    opts: dict[str, Any] = {
+    opts: dict[str, object] = {
         "quiet": True,
         "no_warnings": True,
         "skip_download": True,
@@ -184,30 +350,42 @@ def _extract_single_video(video_id: str, comments: int = 0) -> tuple[dict[str, A
                 "comment_sort": ["top"],
             }
         }
-    url = f"https://www.youtube.com/watch?v={video_id}" if not video_id.startswith("http") else video_id
+    url = (
+        f"https://www.youtube.com/watch?v={video_id}"
+        if not video_id.startswith("http")
+        else video_id
+    )
     try:
         with yt_dlp.YoutubeDL(opts) as ydl:
             info = ydl.extract_info(url, download=False)
-        if not isinstance(info, dict):
-            return None, {"id": video_id, "kind": "backend_failed", "message": "Empty metadata response"}
+        if not _is_str_object_dict(info):
+            return None, {
+                "id": video_id,
+                "kind": "backend_failed",
+                "message": "Empty metadata response",
+            }
         normalized = _normalize_video_entry(info, enriched=True)
-        CACHE.set(cache_key, normalized)
+        VIDEO_CACHE.set(cache_key, normalized)
         return normalized, None
     except Exception as exc:
-        return None, {"id": video_id, "kind": classify_error(exc), "message": str(exc)[:300]}
+        return None, {
+            "id": video_id,
+            "kind": classify_error(exc),
+            "message": str(exc)[:300],
+        }
 
 
-def handle_search(payload: dict[str, Any]) -> dict[str, Any]:
+def handle_search(payload: Mapping[str, object]) -> SearchResult:
     query = str(payload.get("query") or "").strip()
-    limit = max(1, min(int(payload.get("limit") or 15), 30))
-    enrich = max(0, min(int(payload.get("enrich") or 8), limit))
-    concurrency = max(1, min(int(payload.get("concurrency") or 5), 5))
+    limit = max(1, min(_to_int(payload.get("limit"), 15), 30))
+    enrich = max(0, min(_to_int(payload.get("enrich"), 8), limit))
+    concurrency = max(1, min(_to_int(payload.get("concurrency"), 5), 5))
     cache_key = f"search:{query.lower()}:{limit}:{enrich}"
-    cached = CACHE.get(cache_key)
+    cached = SEARCH_CACHE.get(cache_key)
     if cached is not None:
         return cached
 
-    flat_opts: dict[str, Any] = {
+    flat_opts: dict[str, object] = {
         "quiet": True,
         "no_warnings": True,
         "skip_download": True,
@@ -226,15 +404,25 @@ def handle_search(payload: dict[str, Any]) -> dict[str, Any]:
             "item_errors": [],
         }
 
-    entries = [e for e in (raw.get("entries") or []) if isinstance(e, dict) and e.get("id")]
-    base_videos: list[dict[str, Any]] = [_normalize_video_entry(e, enriched=False) for e in entries]
-    item_errors: list[dict[str, str]] = []
+    entries_raw = raw.get("entries") if _is_str_object_dict(raw) else None
+    entries: list[dict[str, object]] = []
+    if isinstance(entries_raw, list):
+        for e in entries_raw:
+            if _is_str_object_dict(e) and e.get("id"):
+                entries.append(e)
+
+    base_videos: list[VideoEntry] = [
+        _normalize_video_entry(e, enriched=False) for e in entries
+    ]
+    item_errors: list[ItemError] = []
 
     if enrich > 0 and base_videos:
         to_enrich_ids = [v["id"] for v in base_videos[:enrich]]
-        enriched_map: dict[str, dict[str, Any]] = {}
+        enriched_map: dict[str, VideoEntry] = {}
         with ThreadPoolExecutor(max_workers=concurrency) as pool:
-            futs = {pool.submit(_extract_single_video, vid, 0): vid for vid in to_enrich_ids}
+            futs = {
+                pool.submit(_extract_single_video, vid, 0): vid for vid in to_enrich_ids
+            }
             for fut in as_completed(futs):
                 vid = futs[fut]
                 item, err = fut.result()
@@ -246,23 +434,23 @@ def handle_search(payload: dict[str, Any]) -> dict[str, Any]:
             if v["id"] in enriched_map:
                 base_videos[idx] = enriched_map[v["id"]]
 
-    result = {
+    result: SearchResult = {
         "ok": True,
         "error_kind": None,
         "error_message": None,
         "videos": base_videos,
         "item_errors": item_errors,
     }
-    CACHE.set(cache_key, result)
+    SEARCH_CACHE.set(cache_key, result)
     return result
 
 
-def handle_inspect(payload: dict[str, Any]) -> dict[str, Any]:
-    ids = [str(x).strip() for x in (payload.get("ids") or []) if str(x).strip()]
-    comments = max(0, min(int(payload.get("comments") or 0), 20))
-    concurrency = max(1, min(int(payload.get("concurrency") or 5), 5))
-    results_map: dict[str, dict[str, Any]] = {}
-    item_errors: list[dict[str, str]] = []
+def handle_inspect(payload: Mapping[str, object]) -> InspectResult:
+    ids = _to_str_list(payload.get("ids"))
+    comments = max(0, min(_to_int(payload.get("comments"), 0), 20))
+    concurrency = max(1, min(_to_int(payload.get("concurrency"), 5), 5))
+    results_map: dict[str, VideoEntry] = {}
+    item_errors: list[ItemError] = []
     with ThreadPoolExecutor(max_workers=concurrency) as pool:
         futs = {pool.submit(_extract_single_video, vid, comments): vid for vid in ids}
         for fut in as_completed(futs):
@@ -280,14 +468,14 @@ def handle_inspect(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _fetch_transcript_via_yta(video_id: str, langs: list[str]) -> dict[str, Any]:
+def _fetch_transcript_via_yta(video_id: str, langs: list[str]) -> TranscriptItem:
     api = YouTubeTranscriptApi()
     if hasattr(api, "list"):
         transcript_list = api.list(video_id)
     else:
         transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
 
-    chosen = None
+    chosen: _FetchedTranscript | None = None
     try:
         chosen = transcript_list.find_manually_created_transcript(langs)
     except Exception:
@@ -305,16 +493,16 @@ def _fetch_transcript_via_yta(video_id: str, langs: list[str]) -> dict[str, Any]
         chosen = manual[0] if manual else available[0]
 
     fetched = chosen.fetch()
-    segments: list[dict[str, Any]] = []
+    segments: list[TranscriptSegment] = []
     for seg in fetched:
-        if isinstance(seg, dict):
+        if _is_str_object_dict(seg):
             text = str(seg.get("text") or "")
-            start = float(seg.get("start") or 0.0)
-            duration = float(seg.get("duration") or 0.0)
+            start = _to_float(seg.get("start"))
+            duration = _to_float(seg.get("duration"))
         else:
             text = str(getattr(seg, "text", ""))
-            start = float(getattr(seg, "start", 0.0))
-            duration = float(getattr(seg, "duration", 0.0))
+            start = _to_float(getattr(seg, "start", 0.0))
+            duration = _to_float(getattr(seg, "duration", 0.0))
         if text.strip():
             segments.append({"start": start, "duration": duration, "text": text})
     return {
@@ -329,8 +517,31 @@ def _fetch_transcript_via_yta(video_id: str, langs: list[str]) -> dict[str, Any]
     }
 
 
-def _fetch_transcript_via_ytdlp(video_id: str, langs: list[str]) -> dict[str, Any]:
-    opts: dict[str, Any] = {
+def _pick_track(
+    pool: Mapping[str, object],
+    preferred: list[str],
+) -> tuple[str, list[dict[str, object]]] | None:
+    def as_track_list(raw: object) -> list[dict[str, object]] | None:
+        if not isinstance(raw, list) or not raw:
+            return None
+        parsed = [t for t in raw if _is_str_object_dict(t)]
+        return parsed if parsed else None
+
+    for lang in preferred:
+        for k, tracks in pool.items():
+            if k == lang or k.startswith(f"{lang}-"):
+                parsed = as_track_list(tracks)
+                if parsed is not None:
+                    return k, parsed
+    for k, tracks in pool.items():
+        parsed = as_track_list(tracks)
+        if parsed is not None:
+            return k, parsed
+    return None
+
+
+def _fetch_transcript_via_ytdlp(video_id: str, langs: list[str]) -> TranscriptItem:
+    opts: dict[str, object] = {
         "quiet": True,
         "no_warnings": True,
         "skip_download": True,
@@ -339,58 +550,62 @@ def _fetch_transcript_via_ytdlp(video_id: str, langs: list[str]) -> dict[str, An
         "socket_timeout": 15,
     }
     with yt_dlp.YoutubeDL(opts) as ydl:
-        info = ydl.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=False)
-    if not isinstance(info, dict):
+        info = ydl.extract_info(
+            f"https://www.youtube.com/watch?v={video_id}", download=False
+        )
+    if not _is_str_object_dict(info):
         raise RuntimeError("Empty video info from yt-dlp")
 
-    manual_subs: dict[str, Any] = info.get("subtitles") or {}
-    auto_subs: dict[str, Any] = info.get("automatic_captions") or {}
-
-    def pick_track(pool: dict[str, Any], preferred: list[str]) -> tuple[str, list[dict[str, Any]]] | None:
-        for lang in preferred:
-            for k, tracks in pool.items():
-                if k == lang or k.startswith(f"{lang}-"):
-                    if isinstance(tracks, list) and tracks:
-                        return k, tracks
-        for k, tracks in pool.items():
-            if isinstance(tracks, list) and tracks:
-                return k, tracks
-        return None
+    manual_raw = info.get("subtitles")
+    auto_raw = info.get("automatic_captions")
+    manual_subs: dict[str, object] = (
+        manual_raw if _is_str_object_dict(manual_raw) else {}
+    )
+    auto_subs: dict[str, object] = auto_raw if _is_str_object_dict(auto_raw) else {}
 
     is_generated = False
-    picked = pick_track(manual_subs, langs)
+    picked = _pick_track(manual_subs, langs)
     if picked is None:
         is_generated = True
-        picked = pick_track(auto_subs, langs)
+        picked = _pick_track(auto_subs, langs)
     if picked is None:
         raise RuntimeError("No transcripts were found for this video")
 
     lang_code, tracks = picked
-    json3_url = None
+    json3_url: str | None = None
     for tr in tracks:
-        if isinstance(tr, dict) and tr.get("ext") == "json3" and tr.get("url"):
-            json3_url = str(tr["url"])
+        url_val = tr.get("url")
+        if tr.get("ext") == "json3" and isinstance(url_val, str) and url_val:
+            json3_url = url_val
             break
     if json3_url is None:
         raise RuntimeError("No json3 subtitle track available")
 
     req = urllib.request.Request(json3_url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=15) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+        data_raw: object = json.loads(resp.read().decode("utf-8"))
 
-    segments: list[dict[str, Any]] = []
-    for ev in data.get("events") or []:
-        if not isinstance(ev, dict):
-            continue
-        segs = ev.get("segs")
-        if not isinstance(segs, list):
-            continue
-        text = "".join(str(s.get("utf8") or "") for s in segs if isinstance(s, dict)).replace("\n", " ").strip()
-        if not text:
-            continue
-        start = float(ev.get("tStartMs") or 0) / 1000.0
-        duration = float(ev.get("dDurationMs") or 0) / 1000.0
-        segments.append({"start": start, "duration": duration, "text": text})
+    events = data_raw.get("events") if _is_str_object_dict(data_raw) else None
+    segments: list[TranscriptSegment] = []
+    if isinstance(events, list):
+        for ev in events:
+            if not _is_str_object_dict(ev):
+                continue
+            segs = ev.get("segs")
+            if not isinstance(segs, list):
+                continue
+            text = (
+                "".join(
+                    str(s.get("utf8") or "") for s in segs if _is_str_object_dict(s)
+                )
+                .replace("\n", " ")
+                .strip()
+            )
+            if not text:
+                continue
+            start = _to_float(ev.get("tStartMs")) / 1000.0
+            duration = _to_float(ev.get("dDurationMs")) / 1000.0
+            segments.append({"start": start, "duration": duration, "text": text})
 
     return {
         "id": video_id,
@@ -404,14 +619,14 @@ def _fetch_transcript_via_ytdlp(video_id: str, langs: list[str]) -> dict[str, An
     }
 
 
-def _fetch_single_transcript(video_id: str, langs: list[str]) -> dict[str, Any]:
+def _fetch_single_transcript(video_id: str, langs: list[str]) -> TranscriptItem:
     cache_key = f"transcript:{video_id}:{','.join(langs)}"
-    cached = CACHE.get(cache_key)
+    cached = TRANSCRIPT_CACHE.get(cache_key)
     if cached is not None:
         return cached
     try:
         res = _fetch_transcript_via_yta(video_id, langs)
-        CACHE.set(cache_key, res)
+        TRANSCRIPT_CACHE.set(cache_key, res)
         return res
     except Exception as exc1:
         kind1 = classify_error(exc1)
@@ -428,7 +643,7 @@ def _fetch_single_transcript(video_id: str, langs: list[str]) -> dict[str, Any]:
             }
         try:
             res = _fetch_transcript_via_ytdlp(video_id, langs)
-            CACHE.set(cache_key, res)
+            TRANSCRIPT_CACHE.set(cache_key, res)
             return res
         except Exception as exc2:
             kind2 = classify_error(exc2)
@@ -445,11 +660,11 @@ def _fetch_single_transcript(video_id: str, langs: list[str]) -> dict[str, Any]:
             }
 
 
-def handle_transcript(payload: dict[str, Any]) -> dict[str, Any]:
-    ids = [str(x).strip() for x in (payload.get("ids") or []) if str(x).strip()]
-    langs = [str(x).strip() for x in (payload.get("langs") or ["es", "en"]) if str(x).strip()]
-    concurrency = max(1, min(int(payload.get("concurrency") or 4), 5))
-    out_map: dict[str, dict[str, Any]] = {}
+def handle_transcript(payload: Mapping[str, object]) -> TranscriptResult:
+    ids = _to_str_list(payload.get("ids"))
+    langs = _to_str_list(payload.get("langs"), fallback=["es", "en"])
+    concurrency = max(1, min(_to_int(payload.get("concurrency"), 4), 5))
+    out_map: dict[str, TranscriptItem] = {}
     with ThreadPoolExecutor(max_workers=concurrency) as pool:
         futs = {pool.submit(_fetch_single_transcript, vid, langs): vid for vid in ids}
         for fut in as_completed(futs):
@@ -458,7 +673,7 @@ def handle_transcript(payload: dict[str, Any]) -> dict[str, Any]:
     return {"items": [out_map[vid] for vid in ids if vid in out_map]}
 
 
-def dispatch(action: str, payload: dict[str, Any]) -> dict[str, Any]:
+def dispatch(action: str, payload: Mapping[str, object]) -> Mapping[str, object]:
     if action == "search":
         return handle_search(payload)
     if action == "inspect":
@@ -468,6 +683,10 @@ def dispatch(action: str, payload: dict[str, Any]) -> dict[str, Any]:
     if action == "versions":
         return get_versions()
     raise ValueError(f"Unknown action: {action}")
+
+
+def _total_cache_entries() -> int:
+    return VIDEO_CACHE.size() + SEARCH_CACHE.size() + TRANSCRIPT_CACHE.size()
 
 
 def run_daemon(state_path: Path, token: str, ttl_s: float) -> None:
@@ -484,10 +703,10 @@ def run_daemon(state_path: Path, token: str, ttl_s: float) -> None:
     class WorkerHandler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
-        def log_message(self, format: str, *args: Any) -> None:
+        def log_message(self, format: str, *args: object) -> None:
             return
 
-        def _send_json(self, code: int, obj: dict[str, Any]) -> None:
+        def _send_json(self, code: int, obj: Mapping[str, object]) -> None:
             body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
             self.send_response(code)
             self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -519,7 +738,7 @@ def run_daemon(state_path: Path, token: str, ttl_s: float) -> None:
                         "uptime_s": round(now - started_at, 2),
                         "idle_s": round(idle, 2),
                         "ttl_s": ttl_s,
-                        "cache_entries": CACHE.size(),
+                        "cache_entries": _total_cache_entries(),
                         "versions": versions,
                     },
                 )
@@ -530,12 +749,19 @@ def run_daemon(state_path: Path, token: str, ttl_s: float) -> None:
             if not self._check_auth():
                 return
             touch()
-            length = int(self.headers.get("Content-Length") or 0)
+            length = _to_int(self.headers.get("Content-Length"))
             raw_body = self.rfile.read(length) if length > 0 else b"{}"
             try:
-                payload = json.loads(raw_body.decode("utf-8")) if raw_body else {}
+                decoded: object = (
+                    json.loads(raw_body.decode("utf-8")) if raw_body else {}
+                )
             except Exception as exc:
                 self._send_json(400, {"ok": False, "error": str(exc)})
+                return
+            if not _is_str_object_dict(decoded):
+                self._send_json(
+                    400, {"ok": False, "error": "JSON payload must be an object"}
+                )
                 return
 
             if self.path == "/shutdown":
@@ -546,11 +772,18 @@ def run_daemon(state_path: Path, token: str, ttl_s: float) -> None:
 
             action = self.path.lstrip("/")
             try:
-                res = dispatch(action, payload)
+                res = dispatch(action, decoded)
                 touch()
                 self._send_json(200, res)
             except Exception as exc:
-                self._send_json(500, {"ok": False, "error_kind": classify_error(exc), "error_message": str(exc)[:400]})
+                self._send_json(
+                    500,
+                    {
+                        "ok": False,
+                        "error_kind": classify_error(exc),
+                        "error_message": str(exc)[:400],
+                    },
+                )
 
     server = ThreadingHTTPServer(("127.0.0.1", 0), WorkerHandler)
     server.daemon_threads = True
@@ -558,7 +791,7 @@ def run_daemon(state_path: Path, token: str, ttl_s: float) -> None:
 
     state_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = state_path.with_suffix(".tmp")
-    state_obj = {
+    state_obj: dict[str, object] = {
         "pid": os.getpid(),
         "port": port,
         "token": token,
@@ -585,17 +818,20 @@ def run_daemon(state_path: Path, token: str, ttl_s: float) -> None:
         server.server_close()
         try:
             if state_path.exists():
-                cur = json.loads(state_path.read_text(encoding="utf-8"))
-                if cur.get("pid") == os.getpid():
+                cur: object = json.loads(state_path.read_text(encoding="utf-8"))
+                if _is_str_object_dict(cur) and cur.get("pid") == os.getpid():
                     state_path.unlink(missing_ok=True)
         except Exception:
             pass
 
 
 def run_oneshot() -> None:
-    req = json.loads(sys.stdin.read())
+    req: object = json.loads(sys.stdin.read())
+    if not _is_str_object_dict(req):
+        raise ValueError("Request must be a JSON object")
     action = str(req.get("action") or "")
-    payload = req.get("payload") or {}
+    payload_raw = req.get("payload")
+    payload: dict[str, object] = payload_raw if _is_str_object_dict(payload_raw) else {}
     res = dispatch(action, payload)
     sys.stdout.write(json.dumps(res, ensure_ascii=False))
     sys.stdout.flush()
