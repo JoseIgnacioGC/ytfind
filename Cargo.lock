@@ -1910,7 +1910,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "ytfind"
+name = "ytfind-cli"
 version = "0.1.0"
 dependencies = [
  "anyhow",
@@ -1921,7 +1921,6 @@ dependencies = [
  "reqwest",
  "serde",
  "serde_json",
- "thiserror",
  "tokio",
  "windows-sys 0.101.0",
 ]
