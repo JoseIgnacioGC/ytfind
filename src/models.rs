@@ -143,10 +143,10 @@ impl Diagnostic {
             code: "YOUTUBE_EXTRACTION_FAILED".to_string(),
             severity: Severity::Error,
             summary: format!(
-                "La extracción desde YouTube falló o llegó incompleta, posiblemente por un cambio reciente en la interfaz interna de YouTube ({detail})."
+                "YouTube extraction failed or returned incomplete data, possibly due to a recent change in YouTube's internal interface ({detail})."
             ),
-            agent_guidance: "Ejecuta 'ytfind update-deps' y reintenta una sola vez. Si el fallo persiste, realiza la búsqueda manualmente usando tus herramientas web o navegador como respaldo y comunica explícitamente al usuario que el CLI local 'ytfind' falló al consultar YouTube.".to_string(),
-            user_notice: "La herramienta local ytfind no pudo obtener datos completos desde YouTube (posible cambio reciente en YouTube); se recomienda actualizar dependencias con 'ytfind update-deps'.".to_string(),
+            agent_guidance: "Run 'ytfind-cli update-deps' and retry once. If the failure persists, fall back to web search or browser tools and explicitly tell the user that the local 'ytfind-cli' CLI failed while querying YouTube.".to_string(),
+            user_notice: "The local ytfind-cli tool could not retrieve complete data from YouTube (possible recent YouTube change); consider running 'ytfind-cli update-deps'.".to_string(),
         }
     }
 
@@ -156,10 +156,10 @@ impl Diagnostic {
             code: "YOUTUBE_RATE_LIMITED".to_string(),
             severity: Severity::Error,
             summary: format!(
-                "YouTube limitó temporalmente las solicitudes o solicitó verificación anti-bot desde esta IP ({detail})."
+                "YouTube temporarily rate-limited requests or triggered an anti-bot check from this IP ({detail})."
             ),
-            agent_guidance: "No reintentes en bucle contra ytfind. Aprovecha los resultados parciales disponibles o complementa con tu herramienta de búsqueda web, e informa claramente al usuario que YouTube aplicó un límite temporal de peticiones al CLI local.".to_string(),
-            user_notice: "YouTube limitó temporalmente las consultas automáticas desde esta IP; los resultados pueden estar incompletos.".to_string(),
+            agent_guidance: "Do not retry ytfind-cli in a loop. Use any partial results available or complement with web search, and clearly inform the user that YouTube temporarily rate-limited the local CLI.".to_string(),
+            user_notice: "YouTube temporarily rate-limited automated queries from this IP; results may be incomplete.".to_string(),
         }
     }
 
@@ -168,9 +168,9 @@ impl Diagnostic {
             component: "transcript".to_string(),
             code: "TRANSCRIPT_NOT_AVAILABLE".to_string(),
             severity: Severity::Warning,
-            summary: format!("El video '{video_id}' no expone subtítulos manuales ni automáticos."),
-            agent_guidance: "Esto es normal en algunos videos y no implica un fallo de ytfind. Evalúa el video por sus capítulos y descripción o pasa al siguiente candidato.".to_string(),
-            user_notice: format!("El video {video_id} no cuenta con subtítulos disponibles para verificación textual."),
+            summary: format!("Video '{video_id}' exposes neither manual nor auto-generated captions."),
+            agent_guidance: "This is normal for some videos and does not indicate a ytfind-cli failure. Evaluate the video using its chapters and description or move to the next candidate.".to_string(),
+            user_notice: format!("Video {video_id} has no captions available for transcript verification."),
         }
     }
 
@@ -180,10 +180,10 @@ impl Diagnostic {
             code: "TRANSCRIPT_BACKEND_FAILED".to_string(),
             severity: Severity::Warning,
             summary: format!(
-                "Tanto youtube-transcript-api como el respaldo json3 de yt-dlp fallaron al obtener la transcripción de '{video_id}' ({detail})."
+                "Both youtube-transcript-api and yt-dlp json3 fallback failed to fetch the transcript for '{video_id}' ({detail})."
             ),
-            agent_guidance: "Usa los capítulos, la descripción y 'ytfind inspect --comments 5' para evaluar este video, o verifica el guion manualmente si es imprescindible; avisa al usuario que la extracción automática de transcripción en ytfind falló para este video.".to_string(),
-            user_notice: format!("No se pudo extraer la transcripción automática de {video_id} mediante ytfind."),
+            agent_guidance: "Use chapters, description, and 'ytfind-cli inspect --comments 5' to evaluate this video, or check it manually if essential; inform the user that automatic transcript extraction failed for this video.".to_string(),
+            user_notice: format!("Could not automatically extract the transcript for {video_id} via ytfind-cli."),
         }
     }
 
@@ -192,9 +192,9 @@ impl Diagnostic {
             component: "yt_dlp".to_string(),
             code: "VIDEO_UNAVAILABLE".to_string(),
             severity: Severity::Warning,
-            summary: format!("El video '{video_id}' es privado, fue eliminado o no está disponible."),
-            agent_guidance: "Descarta este ID y continúa con el resto de candidatos válidos.".to_string(),
-            user_notice: format!("El video {video_id} no está disponible en YouTube."),
+            summary: format!("Video '{video_id}' is private, deleted, or otherwise unavailable."),
+            agent_guidance: "Discard this ID and continue with the remaining valid candidates.".to_string(),
+            user_notice: format!("Video {video_id} is unavailable on YouTube."),
         }
     }
 
@@ -203,9 +203,9 @@ impl Diagnostic {
             component: "ryd".to_string(),
             code: "RYD_UNAVAILABLE".to_string(),
             severity: Severity::Warning,
-            summary: format!("Return YouTube Dislike no respondió a tiempo ({detail})."),
-            agent_guidance: "Continúa normalmente sin abortar la búsqueda; pondera los videos usando fecha, capítulos, relación likes/vistas y transcripción.".to_string(),
-            user_notice: "No se pudieron consultar los dislikes estimados (Return YouTube Dislike no respondió temporalmente).".to_string(),
+            summary: format!("Return YouTube Dislike did not respond in time ({detail})."),
+            agent_guidance: "Continue normally without aborting the search; evaluate videos using upload date, chapters, like/view ratio, and transcript.".to_string(),
+            user_notice: "Estimated dislike counts could not be fetched (Return YouTube Dislike is temporarily unavailable).".to_string(),
         }
     }
 
@@ -214,9 +214,9 @@ impl Diagnostic {
             component: "sponsorblock".to_string(),
             code: "SPONSORBLOCK_UNAVAILABLE".to_string(),
             severity: Severity::Warning,
-            summary: format!("SponsorBlock no estuvo disponible para filtrar segmentos patrocinados ({detail})."),
-            agent_guidance: "Usa las transcripciones devueltas ignorando manualmente cualquier mención patrocinada evidente; no hace falta reintentar.".to_string(),
-            user_notice: "Las transcripciones se entregaron sin recorte automático de SponsorBlock por indisponibilidad temporal del servicio.".to_string(),
+            summary: format!("SponsorBlock was unavailable to filter sponsored segments ({detail})."),
+            agent_guidance: "Use the returned transcripts while manually ignoring obvious sponsor reads; no retry needed.".to_string(),
+            user_notice: "Transcripts were returned without automatic SponsorBlock trimming due to temporary service unavailability.".to_string(),
         }
     }
 
@@ -225,9 +225,9 @@ impl Diagnostic {
             component: "daemon".to_string(),
             code: "DAEMON_FALLBACK".to_string(),
             severity: Severity::Warning,
-            summary: format!("No se pudo usar el worker persistente ({detail}); se ejecutó en modo directo."),
-            agent_guidance: "No requiere acción correctiva; los datos se obtuvieron por la vía directa.".to_string(),
-            user_notice: "El proceso caliente en segundo plano no respondió, pero la consulta se completó en modo directo.".to_string(),
+            summary: format!("Could not use the persistent worker daemon ({detail}); fell back to one-shot mode."),
+            agent_guidance: "No corrective action required; data was retrieved via one-shot execution.".to_string(),
+            user_notice: "The warm background worker did not respond, so the query completed in direct mode.".to_string(),
         }
     }
 }

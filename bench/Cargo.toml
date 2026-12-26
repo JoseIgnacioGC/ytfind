@@ -1,0 +1,15 @@
+[package]
+name = "ytbench"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+chrono = "0.4.46"
+clap = { version = "4.6.10", features = ["derive"] }
+directories = "6.0.0"
+regex = "1.13.2"
+reqwest = { version = "0.13.5", features = ["json"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.55.0", features = ["full"] }

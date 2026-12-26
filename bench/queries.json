@@ -1,0 +1,182 @@
+[
+  {
+    "id": "R1",
+    "category": "recent",
+    "pilot": true,
+    "prompt": "Find a recent, well-sourced video explaining the current state of fusion energy research and what major engineering bottlenecks remain."
+  },
+  {
+    "id": "R2",
+    "category": "recent",
+    "pilot": true,
+    "prompt": "Recommend an up-to-date breakdown of how commercial battery technology is evolving (energy density, cost, lifespan, and safety trade-offs)."
+  },
+  {
+    "id": "R3",
+    "category": "recent",
+    "pilot": false,
+    "prompt": "Find a recent technical video comparing the best modern tooling choices for managing dependencies and environments in Python."
+  },
+  {
+    "id": "R4",
+    "category": "recent",
+    "pilot": false,
+    "prompt": "Look for a recent deep-dive on what is actually changing in commercial aviation or orbital launch reusability, separating real progress from hype."
+  },
+  {
+    "id": "R5",
+    "category": "recent",
+    "pilot": false,
+    "prompt": "Recommend a current, evidence-based overview of what recent research says about sleep quality, circadian rhythms, and cognitive performance."
+  },
+  {
+    "id": "P1",
+    "category": "hands_on",
+    "pilot": true,
+    "prompt": "Find a clear, step-by-step tutorial on sharpening chisels or kitchen knives by hand with a whetstone, covering angles, burr formation, and common mistakes."
+  },
+  {
+    "id": "P2",
+    "category": "hands_on",
+    "pilot": true,
+    "prompt": "Recommend a practical, hands-on video teaching how to dial in a home espresso shot using taste, grind size, and extraction time rather than expensive gadgets."
+  },
+  {
+    "id": "P3",
+    "category": "hands_on",
+    "pilot": false,
+    "prompt": "Look for a well-structured beginner-to-intermediate tutorial on basic soldering technique for through-hole and surface-mount electronics without burning components."
+  },
+  {
+    "id": "P4",
+    "category": "hands_on",
+    "pilot": false,
+    "prompt": "Find a concise, code-along tutorial on building a clean command-line tool in a systems programming language, focusing on argument parsing and error handling."
+  },
+  {
+    "id": "P5",
+    "category": "hands_on",
+    "pilot": false,
+    "prompt": "Recommend a practical guide to fixing uneven room acoustics for vocal recording or home audio, showing real before-and-after measurements."
+  },
+  {
+    "id": "I1",
+    "category": "interviews",
+    "pilot": true,
+    "prompt": "Recommend compelling long-form interviews or podcasts featuring respected mathematicians or scientists discussing how automation and computers are changing mathematical discovery."
+  },
+  {
+    "id": "I2",
+    "category": "interviews",
+    "pilot": true,
+    "prompt": "Find an in-depth conversation with a major economist or central-banking historian examining inflation, productivity, or financial crises with real historical data."
+  },
+  {
+    "id": "I3",
+    "category": "interviews",
+    "pilot": false,
+    "prompt": "Look for a substantive interview with a prominent neuroscientist discussing memory consolidation, plasticity, or consciousness without pop-science exaggeration."
+  },
+  {
+    "id": "I4",
+    "category": "interviews",
+    "pilot": false,
+    "prompt": "Recommend a thoughtful talk or podcast featuring a renowned architect, urban planner, or civil engineer discussing why some cities age well and others fail."
+  },
+  {
+    "id": "I5",
+    "category": "interviews",
+    "pilot": false,
+    "prompt": "Find a long-form interview with an influential programming language or operating system designer discussing real trade-offs they made and what they would do differently."
+  },
+  {
+    "id": "S1",
+    "category": "timeless",
+    "pilot": true,
+    "prompt": "Find a rigorous, modern explanation of the Stanford prison experiment that examines its methodological flaws rather than repeating the classic textbook narrative uncritically."
+  },
+  {
+    "id": "S2",
+    "category": "timeless",
+    "pilot": true,
+    "prompt": "Recommend a visually intuitive yet mathematically honest video explaining how the Fourier transform works and why it appears everywhere in science and audio."
+  },
+  {
+    "id": "S3",
+    "category": "timeless",
+    "pilot": false,
+    "prompt": "Look for a well-researched documentary-style video explaining the causes and logistics behind the Bronze Age Collapse, citing current archaeological debate rather than a single oversimplified theory."
+  },
+  {
+    "id": "S4",
+    "category": "timeless",
+    "pilot": false,
+    "prompt": "Find a clear explanation of Godel's incompleteness theorems or the P vs NP problem that avoids misleading pop-math analogies."
+  },
+  {
+    "id": "S5",
+    "category": "timeless",
+    "pilot": false,
+    "prompt": "Recommend an engaging, accurate breakdown of how mRNA, vaccines, or the adaptive immune system actually respond to a viral infection at the cellular level."
+  },
+  {
+    "id": "M1",
+    "category": "multilingual",
+    "pilot": true,
+    "prompt": "Find a high-quality video in Spanish explaining how Linux virtual memory, paging, or operating system scheduling works under the hood."
+  },
+  {
+    "id": "M2",
+    "category": "multilingual",
+    "pilot": true,
+    "prompt": "Recommend a rigorous Spanish-language science video on thermodynamics, entropy, or quantum mechanics from a credible educator (no mystical clickbait)."
+  },
+  {
+    "id": "M3",
+    "category": "multilingual",
+    "pilot": false,
+    "prompt": "Look for a detailed cooking technique video in Japanese, Italian, or French (with reliable English or native subtitles) teaching authentic stock, sauce, or bread fermentation fundamentals."
+  },
+  {
+    "id": "M4",
+    "category": "multilingual",
+    "pilot": false,
+    "prompt": "Find a well-produced woodworking, watchmaking, or metalworking restoration video in a non-English language where the craft and explanation are easy to follow with captions."
+  },
+  {
+    "id": "M5",
+    "category": "multilingual",
+    "pilot": false,
+    "prompt": "Recommend a Spanish-language tutorial on home electrical safety or basic household plumbing repair that actually explains standards and hazards clearly."
+  },
+  {
+    "id": "C1",
+    "category": "consumer",
+    "pilot": true,
+    "prompt": "Find an honest, measurement-driven review of active noise-canceling headphones or studio monitors that cuts through affiliate hype and sponsored talking points."
+  },
+  {
+    "id": "C2",
+    "category": "consumer",
+    "pilot": true,
+    "prompt": "Recommend a realistic video on buying a used car without getting burned, focusing on mechanical inspection, service history, and common dealership traps."
+  },
+  {
+    "id": "C3",
+    "category": "consumer",
+    "pilot": false,
+    "prompt": "Look for a rigorous, non-sponsored comparison of portable power banks or fast chargers using actual load, thermal, and efficiency testing."
+  },
+  {
+    "id": "C4",
+    "category": "consumer",
+    "pilot": false,
+    "prompt": "Find an evidence-based nutrition video debunking popular supplement or diet claims using peer-reviewed studies rather than anecdotal fitness influencer advice."
+  },
+  {
+    "id": "C5",
+    "category": "consumer",
+    "pilot": false,
+    "prompt": "Recommend a candid, practical video on whether paying more for a high-end display, mattress, or ergonomic office chair is actually worth it for daily use, free of blatant affiliate fluff."
+  }
+]
