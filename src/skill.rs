@@ -64,16 +64,21 @@ pub fn resolve_skill_file(target: Option<SkillTarget>, custom_dir: Option<&str>)
     }
 }
 
-pub fn find_existing_skill_file() -> Option<PathBuf> {
+pub fn find_all_existing_skill_files() -> Vec<PathBuf> {
+    let mut found = Vec::new();
     for t in ALL_TARGETS {
         if let Ok(dir) = target_skill_dir(t) {
             let file = dir.join("SKILL.md");
             if file.exists() {
-                return Some(file);
+                found.push(file);
             }
         }
     }
-    None
+    found
+}
+
+pub fn find_existing_skill_file() -> Option<PathBuf> {
+    find_all_existing_skill_files().into_iter().next()
 }
 
 pub fn format_install_help() -> String {
@@ -133,7 +138,7 @@ fn render_cli_reference() -> String {
         let name = sub.get_name();
         if matches!(
             name,
-            "help" | "install-skill" | "skill" | "update-deps" | "daemon" | "doctor"
+            "help" | "install-skill" | "skill" | "update" | "daemon" | "doctor"
         ) {
             continue;
         }
@@ -231,7 +236,7 @@ Always pass `--json` (compact single-line by default; add `--pretty` only for hu
 ## Errors
 
 - `status: "partial"`: proceed using returned data; ignore missing subtitles or unavailable RYD/SponsorBlock.
-- `YOUTUBE_EXTRACTION_FAILED`: run `ytfind update-deps` once, then fall back to web search and tell the user `ytfind` failed.
+- `YOUTUBE_EXTRACTION_FAILED`: run `ytfind update` once, then fall back to web search and tell the user `ytfind` failed.
 - `YOUTUBE_RATE_LIMITED`: do not retry in a loop; report the rate limit and use returned partial metadata/web search.
 
 ## Reference

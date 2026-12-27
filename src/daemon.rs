@@ -119,14 +119,15 @@ pub fn ensure_worker_venv() -> Result<PathBuf> {
     if let Some(parent) = vdir.parent() {
         fs::create_dir_all(parent)?;
     }
-    let st1 = Command::new("uv")
+    let uv_bin = crate::updater::ensure_uv_binary()?;
+    let st1 = Command::new(&uv_bin)
         .args(["venv", &vdir.to_string_lossy()])
         .status()
         .context("Failed to execute 'uv venv'")?;
     if !st1.success() {
         return Err(anyhow!("'uv venv' exited with status {st1}"));
     }
-    let st2 = Command::new("uv")
+    let st2 = Command::new(&uv_bin)
         .args([
             "pip",
             "install",
@@ -465,15 +466,12 @@ pub async fn probe_versions() -> Value {
     .unwrap_or(Value::Null)
 }
 
-pub async fn update_deps(ttl_s: u64) -> Result<(Value, bool)> {
-    let was_running = daemon_status().await.running;
-    if was_running {
-        daemon_stop().await;
-    }
-    let py = ensure_worker_venv()?;
+pub async fn upgrade_worker_deps() -> Result<Value> {
+    let uv_bin = tokio::task::spawn_blocking(crate::updater::ensure_uv_binary).await??;
+    let py = tokio::task::spawn_blocking(ensure_worker_venv).await??;
     let py_str = py.to_string_lossy().to_string();
     let status = tokio::task::spawn_blocking(move || {
-        Command::new("uv")
+        Command::new(&uv_bin)
             .args([
                 "pip",
                 "install",
@@ -491,11 +489,5 @@ pub async fn update_deps(ttl_s: u64) -> Result<(Value, bool)> {
         return Err(anyhow!("'uv pip install --upgrade' failed with status {status}"));
     }
 
-    let restarted = if was_running {
-        ensure_daemon(ttl_s).await.is_ok()
-    } else {
-        false
-    };
-    let versions = probe_versions().await;
-    Ok((versions, restarted))
+    Ok(probe_versions().await)
 }

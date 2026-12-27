@@ -34,7 +34,7 @@ Always pass `--json` (compact single-line by default; add `--pretty` only for hu
 ## Errors
 
 - `status: "partial"`: proceed using returned data; ignore missing subtitles or unavailable RYD/SponsorBlock.
-- `YOUTUBE_EXTRACTION_FAILED`: run `ytfind update-deps` once, then fall back to web search and tell the user `ytfind` failed.
+- `YOUTUBE_EXTRACTION_FAILED`: run `ytfind update` once, then fall back to web search and tell the user `ytfind` failed.
 - `YOUTUBE_RATE_LIMITED`: do not retry in a loop; report the rate limit and use returned partial metadata/web search.
 
 ## Reference

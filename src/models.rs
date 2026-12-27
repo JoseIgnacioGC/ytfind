@@ -50,8 +50,8 @@ pub enum Commands {
     #[command(about = "Print the deterministic SKILL.md to stdout without writing to disk")]
     Skill,
 
-    #[command(about = "Upgrade yt-dlp and youtube-transcript-api inside the managed uv venv")]
-    UpdateDeps,
+    #[command(about = "Update ytfind binary, yt-dlp, youtube-transcript-api, and installed skills")]
+    Update(UpdateArgs),
 
     #[command(about = "Verify binary, uv worker venv, dependency versions, and Skill sync")]
     Doctor(DoctorArgs),
@@ -178,6 +178,12 @@ pub struct InstallSkillArgs {
 }
 
 #[derive(Args, Debug)]
+pub struct UpdateArgs {
+    #[arg(long, default_value_t = false, help = "Only upgrade yt-dlp and youtube-transcript-api without updating the binary")]
+    pub deps_only: bool,
+}
+
+#[derive(Args, Debug)]
 pub struct DoctorArgs {
     #[arg(long, value_enum, help = "Check SKILL.md sync for a specific harness")]
     pub target: Option<SkillTarget>,
@@ -220,8 +226,8 @@ impl Diagnostic {
             summary: format!(
                 "YouTube extraction failed or returned incomplete data, possibly due to a recent change in YouTube's internal interface ({detail})."
             ),
-            agent_guidance: "Run 'ytfind update-deps' and retry once. If the failure persists, fall back to web search or browser tools and explicitly tell the user that the local 'ytfind' CLI failed while querying YouTube.".to_string(),
-            user_notice: "The local ytfind tool could not retrieve complete data from YouTube (possible recent YouTube change); consider running 'ytfind update-deps'.".to_string(),
+            agent_guidance: "Run 'ytfind update' and retry once. If the failure persists, fall back to web search or browser tools and explicitly tell the user that the local 'ytfind' CLI failed while querying YouTube.".to_string(),
+            user_notice: "The local ytfind tool could not retrieve complete data from YouTube (possible recent YouTube change); consider running 'ytfind update'.".to_string(),
         }
     }
 
@@ -583,10 +589,15 @@ pub struct SkillInstallOutput {
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
-pub struct UpdateDepsOutput {
-    pub updated: bool,
+pub struct UpdateOutput {
+    pub binary_updated: bool,
+    pub previous_version: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub latest_version: Option<String>,
+    pub deps_updated: bool,
     pub versions: serde_json::Value,
-    pub daemon_restarted: bool,
+    pub skills_synced: Vec<String>,
+    pub daemon_stopped: bool,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]

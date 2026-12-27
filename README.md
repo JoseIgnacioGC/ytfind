@@ -81,7 +81,7 @@ ytfind research "rust cli tutorial" "clap rust" --mode evergreen --top 3 --json
 ytfind inspect <id1> <id2> --comments 5 --json
 ytfind transcript <id1> <id2> --lang es,en --sample-chars 3600 --json
 ytfind daemon status --json
-ytfind update-deps --json
+ytfind update --json
 ```
 
 ## License

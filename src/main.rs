@@ -3,11 +3,12 @@ mod external;
 mod models;
 mod pipeline;
 mod skill;
+mod updater;
 
 use crate::models::{
     Cli, Commands, CompactSearchOutput, DaemonAction, Diagnostic, DoctorOutput, Envelope,
     InspectOutput, Meta, ResearchFinalist, ResearchOutput, SearchOutput, SkillInstallOutput,
-    Status, TranscriptOutput, UpdateDepsOutput, WorkerInspectResponse, WorkerItemError,
+    Status, TranscriptOutput, UpdateOutput, WorkerInspectResponse, WorkerItemError,
     WorkerSearchResponse, WorkerTranscriptResponse,
 };
 use clap::Parser;
@@ -90,6 +91,7 @@ fn exit_for_status(status: Status) -> ExitCode {
 
 #[tokio::main]
 async fn main() -> ExitCode {
+    updater::cleanup_stale_old_binary();
     let cli = Cli::parse();
     let started = Instant::now();
     let cores = cores_available();
@@ -906,24 +908,24 @@ async fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
 
-        Commands::UpdateDeps => match daemon::update_deps(cli.ttl).await {
-            Ok((versions, restarted)) => {
+        Commands::Update(args) => match updater::run_update(args.deps_only).await {
+            Ok(out) => {
                 let env = Envelope {
                     status: Status::Ok,
-                    data: UpdateDepsOutput {
-                        updated: true,
-                        versions,
-                        daemon_restarted: restarted,
-                    },
+                    data: out,
                     diagnostics: Vec::new(),
-                    meta: make_meta(restarted, started, cores),
+                    meta: make_meta(false, started, cores),
                 };
                 if cli.json {
                     emit_json(&env, pretty);
                 } else {
                     println!(
-                        "Dependencies updated: {} (daemon_restarted={})",
-                        env.data.versions, env.data.daemon_restarted
+                        "ytfind: {} -> {} (binary_updated={}) | deps: {} | skills_synced: {}",
+                        env.data.previous_version,
+                        env.data.latest_version.as_deref().unwrap_or("unchanged"),
+                        env.data.binary_updated,
+                        env.data.versions,
+                        env.data.skills_synced.len()
                     );
                 }
                 ExitCode::SUCCESS
@@ -931,10 +933,14 @@ async fn main() -> ExitCode {
             Err(e) => {
                 let env = Envelope {
                     status: Status::Error,
-                    data: UpdateDepsOutput {
-                        updated: false,
+                    data: UpdateOutput {
+                        binary_updated: false,
+                        previous_version: env!("CARGO_PKG_VERSION").to_string(),
+                        latest_version: None,
+                        deps_updated: false,
                         versions: serde_json::Value::Null,
-                        daemon_restarted: false,
+                        skills_synced: Vec::new(),
+                        daemon_stopped: false,
                     },
                     diagnostics: vec![Diagnostic::youtube_extraction_failed(&e.to_string())],
                     meta: make_meta(false, started, cores),
@@ -942,7 +948,7 @@ async fn main() -> ExitCode {
                 if cli.json {
                     emit_json(&env, pretty);
                 } else {
-                    eprintln!("Update deps failed: {e}");
+                    eprintln!("Update failed: {e}");
                 }
                 ExitCode::from(2)
             }
