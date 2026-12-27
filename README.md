@@ -2,6 +2,8 @@
 
 A Rust CLI + skill that helps find better YouTube videos using fewer tokens.
 
+![ytfind demo](assets/demo.gif)
+
 ## About
 
 `ytfind` is a terminal tool and a [skill](skills/ytfind/SKILL.md) built on top of [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) and [`youtube-transcript-api`](https://github.com/jdepoix/youtube-transcript-api). It parses their output into a clean, agent-friendly format so videos can be searched, compared, and verified reliably. Both libraries were chosen because they are very actively maintained.

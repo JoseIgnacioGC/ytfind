@@ -5,9 +5,9 @@ description: >-
   Return YouTube Dislike, SponsorBlock, and smart-sampled transcripts. Activate
   whenever the user asks to find, compare, recommend, or analyze YouTube videos.
 ---
-<!-- ytfind-skill-version: 0.1.0 -->
+<!-- ytfind-skill-version: 0.2.0 -->
 
-# `ytfind` v0.1.0
+# `ytfind` v0.2.0
 
 Always pass `--json` (compact single-line by default; add `--pretty` only for humans).
 

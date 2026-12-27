@@ -195,7 +195,8 @@ pub fn enrich_and_rank_videos(
                 .unwrap_or(0.0);
             let sponsor_ratio = raw.duration_s.and_then(|dur| {
                 if dur > 0 {
-                    Some(((sponsor_seconds / dur as f64).clamp(0.0, 1.0) * 1000.0).round() / 1000.0)
+                    let r = ((sponsor_seconds / dur as f64).clamp(0.0, 1.0) * 1000.0).round() / 1000.0;
+                    Some(if r == 0.0 { 0.0 } else { r })
                 } else {
                     None
                 }
