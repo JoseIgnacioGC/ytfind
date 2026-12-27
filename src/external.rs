@@ -1,10 +1,58 @@
 use crate::models::{Diagnostic, RydStats, SponsorSegment};
 use reqwest::Client;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
+use std::fs;
+use std::path::PathBuf;
 use std::sync::Arc;
-use std::time::Duration;
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use tokio::sync::Semaphore;
+
+const EXT_CACHE_TTL_SECS: u64 = 86_400;
+
+#[derive(Serialize, Deserialize, Default)]
+struct ExtDiskCache {
+    ryd: HashMap<String, (u64, RydStats)>,
+    sb: HashMap<String, (u64, Vec<SponsorSegment>)>,
+}
+
+fn now_unix_s() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
+}
+
+fn ext_cache_path() -> Option<PathBuf> {
+    crate::daemon::app_data_dir()
+        .ok()
+        .map(|d| d.join("ext_cache.json"))
+}
+
+fn load_ext_cache() -> ExtDiskCache {
+    let Some(path) = ext_cache_path() else {
+        return ExtDiskCache::default();
+    };
+    let Ok(raw) = fs::read_to_string(path) else {
+        return ExtDiskCache::default();
+    };
+    serde_json::from_str::<ExtDiskCache>(&raw).unwrap_or_default()
+}
+
+fn save_ext_cache(cache: &ExtDiskCache) {
+    let Some(path) = ext_cache_path() else {
+        return;
+    };
+    if let Some(parent) = path.parent() {
+        let _ = fs::create_dir_all(parent);
+    }
+    let tmp = path.with_extension("tmp");
+    if let Ok(json) = serde_json::to_string(cache) {
+        if fs::write(&tmp, json).is_ok() {
+            let _ = fs::rename(&tmp, &path);
+        }
+    }
+}
 
 #[derive(Deserialize)]
 struct RydRaw {
@@ -44,10 +92,26 @@ pub async fn fetch_ryd_batch(
     if ids.is_empty() {
         return (HashMap::new(), None);
     }
-    let sem = Arc::new(Semaphore::new(max_concurrency.max(1)));
-    let mut handles = Vec::with_capacity(ids.len());
-
+    let now = now_unix_s();
+    let mut cache = load_ext_cache();
+    let mut out = HashMap::new();
+    let mut missing = Vec::new();
     for id in ids {
+        if let Some((ts, stats)) = cache.ryd.get(id) {
+            if now.saturating_sub(*ts) < EXT_CACHE_TTL_SECS {
+                out.insert(id.clone(), stats.clone());
+                continue;
+            }
+        }
+        missing.push(id.clone());
+    }
+    if missing.is_empty() {
+        return (out, None);
+    }
+    let sem = Arc::new(Semaphore::new(max_concurrency.max(1)));
+    let mut handles = Vec::with_capacity(missing.len());
+
+    for id in &missing {
         let id_owned = id.clone();
         let client_cloned = client.clone();
         let sem_cloned = Arc::clone(&sem);
@@ -87,13 +151,15 @@ pub async fn fetch_ryd_batch(
         }));
     }
 
-    let mut out = HashMap::new();
     let mut first_err: Option<String> = None;
+    let mut updated = false;
     for h in handles {
         if let Ok(res) = h.await {
             match res {
                 Ok((id, stats)) => {
+                    cache.ryd.insert(id.clone(), (now, stats.clone()));
                     out.insert(id, stats);
+                    updated = true;
                 }
                 Err(e) => {
                     if first_err.is_none() {
@@ -102,6 +168,12 @@ pub async fn fetch_ryd_batch(
                 }
             }
         }
+    }
+    if updated {
+        cache
+            .ryd
+            .retain(|_, (ts, _)| now.saturating_sub(*ts) < EXT_CACHE_TTL_SECS);
+        save_ext_cache(&cache);
     }
 
     let diag = if out.is_empty() {
@@ -120,10 +192,26 @@ pub async fn fetch_sponsorblock_batch(
     if ids.is_empty() {
         return (HashMap::new(), None);
     }
-    let sem = Arc::new(Semaphore::new(max_concurrency.max(1)));
-    let mut handles = Vec::with_capacity(ids.len());
-
+    let now = now_unix_s();
+    let mut cache = load_ext_cache();
+    let mut out = HashMap::new();
+    let mut missing = Vec::new();
     for id in ids {
+        if let Some((ts, segs)) = cache.sb.get(id) {
+            if now.saturating_sub(*ts) < EXT_CACHE_TTL_SECS {
+                out.insert(id.clone(), segs.clone());
+                continue;
+            }
+        }
+        missing.push(id.clone());
+    }
+    if missing.is_empty() {
+        return (out, None);
+    }
+    let sem = Arc::new(Semaphore::new(max_concurrency.max(1)));
+    let mut handles = Vec::with_capacity(missing.len());
+
+    for id in &missing {
         let id_owned = id.clone();
         let client_cloned = client.clone();
         let sem_cloned = Arc::clone(&sem);
@@ -160,14 +248,16 @@ pub async fn fetch_sponsorblock_batch(
         }));
     }
 
-    let mut out = HashMap::new();
     let mut err_count = 0usize;
     let mut first_err: Option<String> = None;
+    let mut updated = false;
     for h in handles {
         if let Ok(res) = h.await {
             match res {
                 Ok((id, segs)) => {
+                    cache.sb.insert(id.clone(), (now, segs.clone()));
                     out.insert(id, segs);
+                    updated = true;
                 }
                 Err(e) => {
                     err_count += 1;
@@ -178,8 +268,14 @@ pub async fn fetch_sponsorblock_batch(
             }
         }
     }
+    if updated {
+        cache
+            .sb
+            .retain(|_, (ts, _)| now.saturating_sub(*ts) < EXT_CACHE_TTL_SECS);
+        save_ext_cache(&cache);
+    }
 
-    let diag = if err_count == ids.len() {
+    let diag = if err_count == missing.len() {
         first_err.map(|e| Diagnostic::sponsorblock_unavailable(&e))
     } else {
         None

@@ -12,6 +12,12 @@ pub struct Cli {
     pub json: bool,
 
     #[arg(long, global = true, default_value_t = false)]
+    pub pretty: bool,
+
+    #[arg(long, global = true, default_value_t = false)]
+    pub compact: bool,
+
+    #[arg(long, global = true, default_value_t = false)]
     pub no_daemon: bool,
 
     #[arg(long, global = true, default_value_t = 300)]
@@ -23,13 +29,16 @@ pub struct Cli {
 
 #[derive(Subcommand, Debug)]
 pub enum Commands {
-    #[command(about = "Search YouTube videos and enrich top candidates with real metrics")]
+    #[command(about = "Search YouTube with one or more queries, dedupe, and enrich top candidates")]
     Search(SearchArgs),
+
+    #[command(about = "One-shot search, dedupe, enrich, and smart-sampled transcript verification")]
+    Research(ResearchArgs),
 
     #[command(about = "Inspect full metadata, chapters, dislikes, and optional top comments")]
     Inspect(InspectArgs),
 
-    #[command(about = "Fetch, sponsor-strip, deduplicate, and paginate transcripts in parallel")]
+    #[command(about = "Fetch, sponsor-strip, deduplicate, and sample or paginate transcripts")]
     Transcript(TranscriptArgs),
 
     #[command(about = "Manage the warm background Python worker daemon")]
@@ -59,17 +68,44 @@ pub enum RankingMode {
 
 #[derive(Args, Debug)]
 pub struct SearchArgs {
-    #[arg(help = "Search query for YouTube")]
-    pub query: String,
+    #[arg(required = true, help = "One or more YouTube search queries")]
+    pub queries: Vec<String>,
 
-    #[arg(long, default_value_t = 15, help = "Total search candidates to retrieve (1-30)")]
+    #[arg(long, default_value_t = 12, help = "Candidates to retrieve per query (1-30)")]
     pub limit: usize,
 
-    #[arg(long, default_value_t = 4, help = "Top candidates to enrich with full metadata, dislikes, and sponsor share")]
+    #[arg(long, default_value_t = 4, help = "Top deduplicated candidates to enrich")]
     pub enrich: usize,
 
     #[arg(long, value_enum, default_value_t = RankingMode::Balanced, help = "Scoring profile: balanced, recent, evergreen, or longform")]
     pub mode: RankingMode,
+}
+
+#[derive(Args, Debug)]
+pub struct ResearchArgs {
+    #[arg(required = true, help = "One or more YouTube search queries")]
+    pub queries: Vec<String>,
+
+    #[arg(long, default_value_t = 10, help = "Candidates to retrieve per query (1-25)")]
+    pub limit: usize,
+
+    #[arg(long, default_value_t = 4, help = "Top deduplicated candidates to enrich")]
+    pub enrich: usize,
+
+    #[arg(long, default_value_t = 3, help = "Finalists to verify with transcripts")]
+    pub top: usize,
+
+    #[arg(long, value_enum, default_value_t = RankingMode::Balanced, help = "Scoring profile: balanced, recent, evergreen, or longform")]
+    pub mode: RankingMode,
+
+    #[arg(long, default_value = "es,en", help = "Comma-separated preferred language codes")]
+    pub lang: String,
+
+    #[arg(long, default_value_t = 3600, help = "Smart-sampled transcript chars per finalist")]
+    pub sample_chars: usize,
+
+    #[arg(long, help = "Optional comma-separated keywords to prioritize mid-video excerpts")]
+    pub keywords: Option<String>,
 }
 
 #[derive(Args, Debug)]
@@ -97,6 +133,12 @@ pub struct TranscriptArgs {
 
     #[arg(long, default_value_t = 12000, help = "Maximum characters to return per video")]
     pub max_chars: usize,
+
+    #[arg(long, help = "Smart head/middle/tail sampling budget (overrides offset/max-chars)")]
+    pub sample_chars: Option<usize>,
+
+    #[arg(long, help = "Optional comma-separated keywords to prioritize mid-video excerpts")]
+    pub keywords: Option<String>,
 }
 
 #[derive(Args, Debug)]
@@ -301,28 +343,86 @@ pub struct RawVideoEntry {
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct VideoCandidate {
     pub id: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
     pub url: String,
     pub title: String,
     pub channel: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub channel_follower_count: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub upload_date: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub duration_s: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub view_count: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub like_count: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub dislike_count: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub approval_ratio: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub like_view_ratio: Option<f64>,
     pub sponsor_seconds: f64,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub sponsor_ratio: Option<f64>,
     pub quality_score: f64,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
     pub has_manual_subs: bool,
     pub has_auto_subs: bool,
     pub chapters_count: usize,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub chapters: Vec<Chapter>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub top_comments: Vec<TopComment>,
+    #[serde(skip_serializing_if = "String::is_empty")]
     pub description_snippet: String,
     pub enriched: bool,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct CompactVideo {
+    pub id: String,
+    pub title: String,
+    pub channel: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub upload_date: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub duration_s: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view_count: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub approval_ratio: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sponsor_ratio: Option<f64>,
+    pub quality_score: f64,
+    pub enriched: bool,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct ResearchFinalist {
+    pub id: String,
+    pub title: String,
+    pub channel: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub upload_date: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub duration_s: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view_count: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub approval_ratio: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sponsor_ratio: Option<f64>,
+    pub quality_score: f64,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub chapters: Vec<String>,
+    pub transcript_ok: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub language: Option<String>,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub transcript_text: String,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -411,6 +511,24 @@ pub struct SearchOutput {
     pub total_found: usize,
     pub enriched_count: usize,
     pub videos: Vec<VideoCandidate>,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct CompactSearchOutput {
+    pub query: String,
+    pub total_found: usize,
+    pub enriched_count: usize,
+    pub videos: Vec<CompactVideo>,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct ResearchOutput {
+    pub queries: Vec<String>,
+    pub total_unique: usize,
+    pub enriched_count: usize,
+    pub finalists: Vec<ResearchFinalist>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub alternates: Vec<CompactVideo>,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]

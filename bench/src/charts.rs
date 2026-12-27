@@ -394,28 +394,88 @@ pub fn generate_history_chart(history: &[CycleSummary], out_path: &Path) -> Resu
 }
 
 pub fn generate_token_chart(tokens: &[ArmTokenMetrics], out_path: &Path) -> Result<()> {
+    let has_multi = tokens.iter().any(|t| t.multi_total_tokens.is_some());
     let width = 920_u32;
-    let height = 390_u32;
+    let panel_h = if has_multi { 188.0_f64 } else { 152.0_f64 };
+    let height = if has_multi { 462_u32 } else { 390_u32 };
     let mut svg = open_svg(width, height);
 
-    let panels: Vec<(&str, String, Box<dyn Fn(&ArmTokenMetrics) -> f64>, &str)> = vec![
-        ("Total Tokens", "↓".to_string(), Box::new(|t| t.total_tokens / 1000.0), "k"),
-        ("Output Tokens", "↓".to_string(), Box::new(|t| t.output_tokens / 1000.0), "k"),
-        ("Input (Uncached)", "↓".to_string(), Box::new(|t| t.input_tokens / 1000.0), "k"),
-        ("Cache Read", "↓".to_string(), Box::new(|t| t.cache_read_tokens / 1000.0), "k"),
-        ("Latency", "↓".to_string(), Box::new(|t| t.latency_s), "s"),
-        ("Planner Turns", "↓".to_string(), Box::new(|t| t.planner_turns), ""),
+    let panels: Vec<(
+        &str,
+        Box<dyn Fn(&ArmTokenMetrics) -> f64>,
+        Box<dyn Fn(&ArmTokenMetrics) -> Option<f64>>,
+        &str,
+    )> = vec![
+        (
+            "Total Tokens",
+            Box::new(|t| t.total_tokens / 1000.0),
+            Box::new(|t| t.multi_total_tokens.map(|v| v / 1000.0)),
+            "k",
+        ),
+        (
+            "Output Tokens",
+            Box::new(|t| t.output_tokens / 1000.0),
+            Box::new(|t| t.multi_output_tokens.map(|v| v / 1000.0)),
+            "k",
+        ),
+        (
+            "Input (Uncached)",
+            Box::new(|t| t.input_tokens / 1000.0),
+            Box::new(|t| t.multi_input_tokens.map(|v| v / 1000.0)),
+            "k",
+        ),
+        (
+            "Cache Read",
+            Box::new(|t| t.cache_read_tokens / 1000.0),
+            Box::new(|t| t.multi_cache_read_tokens.map(|v| v / 1000.0)),
+            "k",
+        ),
+        (
+            "Latency",
+            Box::new(|t| t.latency_s),
+            Box::new(|t| t.multi_latency_s),
+            "s",
+        ),
+        (
+            "Planner Turns",
+            Box::new(|t| t.planner_turns),
+            Box::new(|t| t.multi_planner_turns),
+            "",
+        ),
     ];
+
+    let fmt_val = |v: f64, unit: &str| -> String {
+        if unit == "k" {
+            if v >= 100.0 {
+                format!("{v:.0}k")
+            } else {
+                format!("{v:.1}k")
+            }
+        } else if unit == "s" {
+            format!("{v:.0}s")
+        } else {
+            format!("{v:.1}")
+        }
+    };
 
     let cols = 3_usize;
     let panel_w = 272.0_f64;
-    let panel_h = 152.0_f64;
     let gap_x = 20.0_f64;
     let gap_y = 22.0_f64;
     let origin_x = 32.0_f64;
     let origin_y = 32.0_f64;
 
-    for (pi, (title, dir, getter, unit)) in panels.iter().enumerate() {
+    if has_multi {
+        svg.push_str(&format!(
+            r##"<rect x="32" y="12" width="12" height="6" rx="1" fill="#8a8d98"/>
+<text x="49" y="18.5" class="ax">1× search</text>
+<rect x="122" y="12" width="12" height="6" rx="1" fill="#8a8d98" fill-opacity="0.45"/>
+<text x="139" y="18.5" class="ax">3× same chat</text>
+"##
+        ));
+    }
+
+    for (pi, (title, get_single, get_multi, unit)) in panels.iter().enumerate() {
         let col = pi % cols;
         let row = pi / cols;
         let px = origin_x + col as f64 * (panel_w + gap_x);
@@ -424,7 +484,7 @@ pub fn generate_token_chart(tokens: &[ArmTokenMetrics], out_path: &Path) -> Resu
         svg.push_str(&format!(
             r##"<rect x="{px:.1}" y="{py:.1}" width="{panel_w:.1}" height="{panel_h:.1}" rx="2" fill="{SURFACE}" stroke="{BORDER}" stroke-width="1"/>
 <text x="{:.1}" y="{:.1}" class="p">{}</text>
-<text x="{:.1}" y="{:.1}" class="ax" text-anchor="end">{dir}</text>
+<text x="{:.1}" y="{:.1}" class="ax" text-anchor="end">↓</text>
 "##,
             px + 14.0,
             py + 24.0,
@@ -435,44 +495,63 @@ pub fn generate_token_chart(tokens: &[ArmTokenMetrics], out_path: &Path) -> Resu
 
         let max_v = tokens
             .iter()
-            .map(|t| getter(t))
+            .flat_map(|t| [Some(get_single(t)), get_multi(t)])
+            .flatten()
             .fold(0.0_f64, f64::max)
             .max(1e-6);
-        let bar_x = px + 106.0;
+
+        let bar_x = px + 102.0;
         let bar_max_w = 104.0_f64;
-        let mut ry = py + 48.0;
+        let mut ry = py + 46.0;
 
         for t in tokens {
-            let v = getter(t);
-            let bw = (v / max_v) * bar_max_w;
+            let v1 = get_single(t);
+            let bw1 = (v1 / max_v) * bar_max_w;
             let color = arm_color(&t.arm);
-            let formatted = if *unit == "k" {
-                if v >= 100.0 {
-                    format!("{v:.0}k")
-                } else {
-                    format!("{v:.1}k")
-                }
-            } else if *unit == "s" {
-                format!("{v:.0}s")
-            } else {
-                format!("{v:.1}")
-            };
+            let s1 = fmt_val(v1, unit);
 
-            svg.push_str(&format!(
-                r##"<text x="{:.1}" y="{:.1}" class="l">{}</text>
-<rect x="{bar_x:.1}" y="{:.1}" width="{bar_max_w:.1}" height="14" rx="1" fill="{GRID}"/>
-<rect x="{bar_x:.1}" y="{:.1}" width="{bw:.1}" height="14" rx="1" fill="{color}"/>
-<text x="{:.1}" y="{:.1}" class="n" font-size="10.5" text-anchor="end">{formatted}</text>
+            if let Some(v3) = get_multi(t) {
+                let bw3 = (v3 / max_v) * bar_max_w;
+                let s3 = fmt_val(v3, unit);
+                svg.push_str(&format!(
+                    r##"<text x="{:.1}" y="{:.1}" class="l">{}</text>
+<rect x="{bar_x:.1}" y="{:.1}" width="{bar_max_w:.1}" height="9" rx="1" fill="{GRID}"/>
+<rect x="{bar_x:.1}" y="{:.1}" width="{bw1:.1}" height="9" rx="1" fill="{color}"/>
+<text x="{:.1}" y="{:.1}" class="n" font-size="9.5" text-anchor="end">{s1}</text>
+<rect x="{bar_x:.1}" y="{:.1}" width="{bar_max_w:.1}" height="9" rx="1" fill="{GRID}"/>
+<rect x="{bar_x:.1}" y="{:.1}" width="{bw3:.1}" height="9" rx="1" fill="{color}" fill-opacity="0.48"/>
+<text x="{:.1}" y="{:.1}" class="ax" font-size="9.5" text-anchor="end">{s3}</text>
 "##,
-                px + 14.0,
-                ry + 11.0,
-                esc(arm_label(&t.arm)),
-                ry,
-                ry,
-                px + panel_w - 14.0,
-                ry + 11.0
-            ));
-            ry += 32.0;
+                    px + 14.0,
+                    ry + 13.0,
+                    esc(arm_label(&t.arm)),
+                    ry,
+                    ry,
+                    px + panel_w - 14.0,
+                    ry + 8.0,
+                    ry + 13.0,
+                    ry + 13.0,
+                    px + panel_w - 14.0,
+                    ry + 21.0
+                ));
+                ry += 44.0;
+            } else {
+                svg.push_str(&format!(
+                    r##"<text x="{:.1}" y="{:.1}" class="l">{}</text>
+<rect x="{bar_x:.1}" y="{:.1}" width="{bar_max_w:.1}" height="14" rx="1" fill="{GRID}"/>
+<rect x="{bar_x:.1}" y="{:.1}" width="{bw1:.1}" height="14" rx="1" fill="{color}"/>
+<text x="{:.1}" y="{:.1}" class="n" font-size="10.5" text-anchor="end">{s1}</text>
+"##,
+                    px + 14.0,
+                    ry + 11.0,
+                    esc(arm_label(&t.arm)),
+                    ry,
+                    ry,
+                    px + panel_w - 14.0,
+                    ry + 11.0
+                ));
+                ry += 32.0;
+            }
         }
     }
 

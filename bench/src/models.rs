@@ -190,4 +190,16 @@ pub struct ArmTokenMetrics {
     pub latency_s: f64,
     pub planner_turns: f64,
     pub tool_calls: f64,
+    #[serde(default)]
+    pub multi_input_tokens: Option<f64>,
+    #[serde(default)]
+    pub multi_cache_read_tokens: Option<f64>,
+    #[serde(default)]
+    pub multi_output_tokens: Option<f64>,
+    #[serde(default)]
+    pub multi_total_tokens: Option<f64>,
+    #[serde(default)]
+    pub multi_latency_s: Option<f64>,
+    #[serde(default)]
+    pub multi_planner_turns: Option<f64>,
 }

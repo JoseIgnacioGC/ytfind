@@ -533,11 +533,16 @@ def _extract_single_video(
 
 
 def handle_search(payload: Mapping[str, object]) -> SearchResult:
-    query = str(payload.get("query") or "").strip()
-    limit = max(1, min(_to_int(payload.get("limit"), 15), 30))
-    enrich = max(0, min(_to_int(payload.get("enrich"), 4), limit))
+    raw_queries = payload.get("queries")
+    queries = _to_str_list(raw_queries)
+    if not queries:
+        single = str(payload.get("query") or "").strip()
+        if single:
+            queries = [single]
+    limit = max(1, min(_to_int(payload.get("limit"), 12), 30))
+    enrich = max(0, min(_to_int(payload.get("enrich"), 4), 20))
     concurrency = max(1, min(_to_int(payload.get("concurrency"), 2), 2))
-    cache_key = f"search:{query.lower()}:{limit}:{enrich}"
+    cache_key = f"search:{'|'.join(q.lower() for q in queries)}:{limit}:{enrich}"
     cached = SEARCH_CACHE.get(cache_key)
     if cached is not None:
         return cached
@@ -549,32 +554,60 @@ def handle_search(payload: Mapping[str, object]) -> SearchResult:
         "extract_flat": "in_playlist",
         "socket_timeout": 15,
     }
-    try:
-        with yt_dlp.YoutubeDL(flat_opts) as ydl:
-            raw = ydl.extract_info(f"ytsearch{limit}:{query}", download=False)
-    except Exception as exc:
+    seen_ids: set[str] = set()
+    entries: list[dict[str, object]] = []
+    first_err_kind: str | None = None
+    first_err_msg: str | None = None
+
+    for query in queries:
+        try:
+            with _YT_SEM:
+                _pace_youtube_request()
+                with yt_dlp.YoutubeDL(flat_opts) as ydl:
+                    raw = ydl.extract_info(f"ytsearch{limit}:{query}", download=False)
+        except Exception as exc:
+            if first_err_kind is None:
+                first_err_kind = classify_error(exc)
+                first_err_msg = str(exc)[:400]
+            continue
+
+        entries_raw = raw.get("entries") if _is_str_object_dict(raw) else None
+        if isinstance(entries_raw, list):
+            for e in entries_raw:
+                if _is_str_object_dict(e):
+                    vid = str(e.get("id") or "")
+                    if vid and vid not in seen_ids:
+                        seen_ids.add(vid)
+                        entries.append(e)
+
+    if not entries and first_err_kind is not None:
         return {
             "ok": False,
-            "error_kind": classify_error(exc),
-            "error_message": str(exc)[:400],
+            "error_kind": first_err_kind,
+            "error_message": first_err_msg,
             "videos": [],
             "item_errors": [],
         }
 
-    entries_raw = raw.get("entries") if _is_str_object_dict(raw) else None
-    entries: list[dict[str, object]] = []
-    if isinstance(entries_raw, list):
-        for e in entries_raw:
-            if _is_str_object_dict(e) and e.get("id"):
-                entries.append(e)
+    base_videos: list[VideoEntry] = []
+    for e in entries:
+        v = _normalize_video_entry(e, enriched=False)
+        v["description_snippet"] = v["description_snippet"][:180]
+        base_videos.append(v)
 
-    base_videos: list[VideoEntry] = [
-        _normalize_video_entry(e, enriched=False) for e in entries
-    ]
     item_errors: list[ItemError] = []
 
     if enrich > 0 and base_videos:
-        to_enrich_ids = [v["id"] for v in base_videos[:enrich]]
+        scored_indices = sorted(
+            range(len(base_videos)),
+            key=lambda i: (
+                0 if (base_videos[i]["duration_s"] or 0) < 75 else 1,
+                1 if (base_videos[i]["view_count"] or 0) >= 1000 else 0,
+                -i,
+            ),
+            reverse=True,
+        )
+        to_enrich_ids = [base_videos[i]["id"] for i in scored_indices[:enrich]]
         enriched_map: dict[str, VideoEntry] = {}
         with ThreadPoolExecutor(max_workers=concurrency) as pool:
             futs = {
@@ -584,6 +617,7 @@ def handle_search(payload: Mapping[str, object]) -> SearchResult:
                 vid = futs[fut]
                 item, err = fut.result()
                 if item is not None:
+                    item["description_snippet"] = item["description_snippet"][:220]
                     enriched_map[vid] = item
                 elif err is not None:
                     item_errors.append(err)

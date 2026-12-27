@@ -5,9 +5,10 @@ mod pipeline;
 mod skill;
 
 use crate::models::{
-    Cli, Commands, DaemonAction, Diagnostic, DoctorOutput, Envelope, InspectOutput, Meta,
-    SearchOutput, SkillInstallOutput, Status, TranscriptOutput, UpdateDepsOutput,
-    WorkerInspectResponse, WorkerItemError, WorkerSearchResponse, WorkerTranscriptResponse,
+    Cli, Commands, CompactSearchOutput, DaemonAction, Diagnostic, DoctorOutput, Envelope,
+    InspectOutput, Meta, ResearchFinalist, ResearchOutput, SearchOutput, SkillInstallOutput,
+    Status, TranscriptOutput, UpdateDepsOutput, WorkerInspectResponse, WorkerItemError,
+    WorkerSearchResponse, WorkerTranscriptResponse,
 };
 use clap::Parser;
 use serde::Serialize;
@@ -37,10 +38,25 @@ fn make_meta(daemon_warm: bool, started: Instant, cores: usize) -> Meta {
     }
 }
 
-fn emit_json<T: Serialize>(env: &Envelope<T>) {
-    if let Ok(s) = serde_json::to_string_pretty(env) {
+fn emit_json<T: Serialize>(env: &Envelope<T>, pretty: bool) {
+    let serialized = if pretty {
+        serde_json::to_string_pretty(env)
+    } else {
+        serde_json::to_string(env)
+    };
+    if let Ok(s) = serialized {
         println!("{s}");
     }
+}
+
+fn parse_csv(opt: Option<&str>) -> Vec<String> {
+    opt.map(|raw| {
+        raw.split(',')
+            .map(|s| s.trim().to_lowercase())
+            .filter(|s| !s.is_empty())
+            .collect()
+    })
+    .unwrap_or_default()
 }
 
 fn map_item_error(err: &WorkerItemError) -> Diagnostic {
@@ -78,13 +94,16 @@ async fn main() -> ExitCode {
     let started = Instant::now();
     let cores = cores_available();
     let use_daemon = !cli.no_daemon;
+    let pretty = cli.pretty;
+    let compact = cli.compact;
 
     match cli.command {
         Commands::Search(args) => {
             let yt_conc = youtube_concurrency(cores);
             let ext_conc = external_concurrency(cores);
+            let query_label = args.queries.join(" | ");
             let payload = serde_json::json!({
-                "query": args.query,
+                "queries": args.queries,
                 "limit": args.limit,
                 "enrich": args.enrich,
                 "concurrency": yt_conc,
@@ -132,21 +151,52 @@ async fn main() -> ExitCode {
                                 Status::Partial
                             };
 
-                            let out = SearchOutput {
-                                query: args.query,
-                                total_found,
-                                enriched_count,
-                                videos: ranked,
-                            };
-                            let env = Envelope {
-                                status,
-                                data: out,
-                                diagnostics,
-                                meta: make_meta(wres.daemon_warm, started, cores),
-                            };
                             if cli.json {
-                                emit_json(&env);
+                                if compact {
+                                    let c_out = CompactSearchOutput {
+                                        query: query_label,
+                                        total_found,
+                                        enriched_count,
+                                        videos: ranked
+                                            .iter()
+                                            .map(pipeline::to_compact_video)
+                                            .collect(),
+                                    };
+                                    let c_env = Envelope {
+                                        status,
+                                        data: c_out,
+                                        diagnostics,
+                                        meta: make_meta(wres.daemon_warm, started, cores),
+                                    };
+                                    emit_json(&c_env, pretty);
+                                } else {
+                                    let out = SearchOutput {
+                                        query: query_label,
+                                        total_found,
+                                        enriched_count,
+                                        videos: ranked,
+                                    };
+                                    let env = Envelope {
+                                        status,
+                                        data: out,
+                                        diagnostics,
+                                        meta: make_meta(wres.daemon_warm, started, cores),
+                                    };
+                                    emit_json(&env, pretty);
+                                }
                             } else {
+                                let out = SearchOutput {
+                                    query: query_label,
+                                    total_found,
+                                    enriched_count,
+                                    videos: ranked,
+                                };
+                                let env = Envelope {
+                                    status,
+                                    data: out,
+                                    diagnostics,
+                                    meta: make_meta(wres.daemon_warm, started, cores),
+                                };
                                 println!(
                                     "Query: {} ({} found, {} enriched, {}ms, warm={})",
                                     env.data.query,
@@ -191,7 +241,7 @@ async fn main() -> ExitCode {
                             let env = Envelope {
                                 status: Status::Error,
                                 data: SearchOutput {
-                                    query: args.query,
+                                    query: query_label,
                                     total_found: 0,
                                     enriched_count: 0,
                                     videos: Vec::new(),
@@ -200,7 +250,7 @@ async fn main() -> ExitCode {
                                 meta: make_meta(wres.daemon_warm, started, cores),
                             };
                             if cli.json {
-                                emit_json(&env);
+                                emit_json(&env, pretty);
                             } else {
                                 for d in &env.diagnostics {
                                     eprintln!("[{}] {}", d.code, d.summary);
@@ -213,7 +263,7 @@ async fn main() -> ExitCode {
                             let env = Envelope {
                                 status: Status::Error,
                                 data: SearchOutput {
-                                    query: args.query,
+                                    query: query_label,
                                     total_found: 0,
                                     enriched_count: 0,
                                     videos: Vec::new(),
@@ -222,7 +272,7 @@ async fn main() -> ExitCode {
                                 meta: make_meta(wres.daemon_warm, started, cores),
                             };
                             if cli.json {
-                                emit_json(&env);
+                                emit_json(&env, pretty);
                             } else {
                                 eprintln!("Decode error: {e}");
                             }
@@ -234,7 +284,7 @@ async fn main() -> ExitCode {
                     let env = Envelope {
                         status: Status::Error,
                         data: SearchOutput {
-                            query: args.query,
+                            query: query_label,
                             total_found: 0,
                             enriched_count: 0,
                             videos: Vec::new(),
@@ -243,9 +293,215 @@ async fn main() -> ExitCode {
                         meta: make_meta(false, started, cores),
                     };
                     if cli.json {
-                        emit_json(&env);
+                        emit_json(&env, pretty);
                     } else {
                         eprintln!("Search failed: {e}");
+                    }
+                    ExitCode::from(2)
+                }
+            }
+        }
+
+        Commands::Research(args) => {
+            let yt_conc = youtube_concurrency(cores);
+            let ext_conc = external_concurrency(cores);
+            let langs: Vec<String> = args
+                .lang
+                .split(',')
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+                .collect();
+            let kw = parse_csv(args.keywords.as_deref());
+            let search_payload = serde_json::json!({
+                "queries": args.queries,
+                "limit": args.limit,
+                "enrich": args.enrich,
+                "concurrency": yt_conc,
+            });
+            match daemon::call_worker("search", &search_payload, use_daemon, cli.ttl).await {
+                Ok(wres) => {
+                    let mut diagnostics = wres.diagnostics;
+                    let Ok(resp) = serde_json::from_value::<WorkerSearchResponse>(wres.value)
+                    else {
+                        diagnostics.push(Diagnostic::youtube_extraction_failed("Invalid search response"));
+                        let env = Envelope {
+                            status: Status::Error,
+                            data: ResearchOutput {
+                                queries: args.queries,
+                                total_unique: 0,
+                                enriched_count: 0,
+                                finalists: Vec::new(),
+                                alternates: Vec::new(),
+                            },
+                            diagnostics,
+                            meta: make_meta(wres.daemon_warm, started, cores),
+                        };
+                        if cli.json {
+                            emit_json(&env, pretty);
+                        }
+                        return ExitCode::from(2);
+                    };
+                    for err in &resp.item_errors {
+                        diagnostics.push(map_item_error(err));
+                    }
+                    let enriched_ids: Vec<String> = resp
+                        .videos
+                        .iter()
+                        .filter(|v| v.enriched)
+                        .map(|v| v.id.clone())
+                        .collect();
+                    let http = external::build_http_client();
+                    let ((ryd_map, ryd_diag), (sb_map, _sb_diag)) = tokio::join!(
+                        external::fetch_ryd_batch(&http, &enriched_ids, ext_conc),
+                        external::fetch_sponsorblock_batch(&http, &enriched_ids, ext_conc)
+                    );
+                    if let Some(d) = ryd_diag {
+                        diagnostics.push(d);
+                    }
+                    let ranked = pipeline::enrich_and_rank_videos(
+                        resp.videos,
+                        &ryd_map,
+                        &sb_map,
+                        args.mode,
+                        true,
+                    );
+                    let total_unique = ranked.len();
+                    let enriched_count = ranked.iter().filter(|v| v.enriched).count();
+                    let top_n = args.top.clamp(1, 5).min(ranked.len());
+                    let top_ids: Vec<String> =
+                        ranked.iter().take(top_n).map(|v| v.id.clone()).collect();
+                    let tx_payload = serde_json::json!({
+                        "ids": top_ids,
+                        "langs": langs,
+                        "concurrency": yt_conc,
+                    });
+                    let mut tx_by_id = std::collections::HashMap::new();
+                    if !top_ids.is_empty() {
+                        if let Ok(tw) =
+                            daemon::call_worker("transcript", &tx_payload, use_daemon, cli.ttl)
+                                .await
+                        {
+                            diagnostics.extend(tw.diagnostics);
+                            if let Ok(tresp) =
+                                serde_json::from_value::<WorkerTranscriptResponse>(tw.value)
+                            {
+                                for item in &tresp.items {
+                                    if !item.ok {
+                                        let msg = item
+                                            .error_message
+                                            .as_deref()
+                                            .unwrap_or("unknown error");
+                                        let diag = match item.error_kind.as_deref() {
+                                            Some("not_available") => {
+                                                Diagnostic::transcript_not_available(&item.id)
+                                            }
+                                            Some("video_unavailable") => {
+                                                Diagnostic::video_unavailable(&item.id)
+                                            }
+                                            Some("rate_limited") => {
+                                                Diagnostic::youtube_rate_limited(msg)
+                                            }
+                                            _ => Diagnostic::transcript_backend_failed(
+                                                &item.id, msg,
+                                            ),
+                                        };
+                                        diagnostics.push(diag);
+                                    }
+                                }
+                                let processed = pipeline::process_transcripts_parallel(
+                                    tresp.items,
+                                    &sb_map,
+                                    true,
+                                    0,
+                                    args.sample_chars,
+                                    Some(args.sample_chars),
+                                    &kw,
+                                );
+                                for pt in processed {
+                                    tx_by_id.insert(pt.id.clone(), pt);
+                                }
+                            }
+                        }
+                    }
+                    let mut finalists = Vec::new();
+                    let mut alternates = Vec::new();
+                    for (i, v) in ranked.iter().enumerate() {
+                        if i < top_n {
+                            let tx = tx_by_id.get(&v.id);
+                            finalists.push(ResearchFinalist {
+                                id: v.id.clone(),
+                                title: v.title.clone(),
+                                channel: v.channel.clone(),
+                                upload_date: v.upload_date.clone(),
+                                duration_s: v.duration_s,
+                                view_count: v.view_count,
+                                approval_ratio: v.approval_ratio,
+                                sponsor_ratio: v.sponsor_ratio,
+                                quality_score: v.quality_score,
+                                chapters: v.chapters.iter().take(8).map(|c| c.title.clone()).collect(),
+                                transcript_ok: tx.map(|t| t.ok).unwrap_or(false),
+                                language: tx.and_then(|t| t.language.clone()),
+                                transcript_text: tx
+                                    .filter(|t| t.ok)
+                                    .map(|t| t.text.clone())
+                                    .unwrap_or_default(),
+                            });
+                        } else if alternates.len() < 4 {
+                            alternates.push(pipeline::to_compact_video(v));
+                        }
+                    }
+                    let status = if finalists.is_empty() {
+                        Status::Error
+                    } else if diagnostics.is_empty() {
+                        Status::Ok
+                    } else {
+                        Status::Partial
+                    };
+                    let env = Envelope {
+                        status,
+                        data: ResearchOutput {
+                            queries: args.queries,
+                            total_unique,
+                            enriched_count,
+                            finalists,
+                            alternates,
+                        },
+                        diagnostics,
+                        meta: make_meta(wres.daemon_warm, started, cores),
+                    };
+                    if cli.json {
+                        emit_json(&env, pretty);
+                    } else {
+                        for (i, f) in env.data.finalists.iter().enumerate() {
+                            println!(
+                                "{}. [{}] {} | {} | {} | tx={} | {}",
+                                i + 1,
+                                f.quality_score,
+                                f.id,
+                                format_duration(f.duration_s),
+                                f.upload_date.as_deref().unwrap_or("-"),
+                                f.transcript_ok,
+                                f.title
+                            );
+                        }
+                    }
+                    exit_for_status(status)
+                }
+                Err(e) => {
+                    let env = Envelope {
+                        status: Status::Error,
+                        data: ResearchOutput {
+                            queries: args.queries,
+                            total_unique: 0,
+                            enriched_count: 0,
+                            finalists: Vec::new(),
+                            alternates: Vec::new(),
+                        },
+                        diagnostics: vec![Diagnostic::youtube_extraction_failed(&e.to_string())],
+                        meta: make_meta(false, started, cores),
+                    };
+                    if cli.json {
+                        emit_json(&env, pretty);
                     }
                     ExitCode::from(2)
                 }
@@ -306,7 +562,7 @@ async fn main() -> ExitCode {
                                 meta: make_meta(wres.daemon_warm, started, cores),
                             };
                             if cli.json {
-                                emit_json(&env);
+                                emit_json(&env, pretty);
                             } else {
                                 for v in &env.data.videos {
                                     println!(
@@ -334,7 +590,7 @@ async fn main() -> ExitCode {
                                 meta: make_meta(wres.daemon_warm, started, cores),
                             };
                             if cli.json {
-                                emit_json(&env);
+                                emit_json(&env, pretty);
                             } else {
                                 eprintln!("Decode error: {e}");
                             }
@@ -350,7 +606,7 @@ async fn main() -> ExitCode {
                         meta: make_meta(false, started, cores),
                     };
                     if cli.json {
-                        emit_json(&env);
+                        emit_json(&env, pretty);
                     } else {
                         eprintln!("Inspect failed: {e}");
                     }
@@ -421,12 +677,15 @@ async fn main() -> ExitCode {
                                     diagnostics.push(diag);
                                 }
                             }
+                            let kw = parse_csv(args.keywords.as_deref());
                             let processed = pipeline::process_transcripts_parallel(
                                 resp.items,
                                 &sb_map,
                                 strip_sponsors,
                                 args.offset,
                                 args.max_chars,
+                                args.sample_chars,
+                                &kw,
                             );
                             let any_ok = processed.iter().any(|t| t.ok);
                             let status = if !any_ok && !ids.is_empty() {
@@ -445,7 +704,7 @@ async fn main() -> ExitCode {
                                 meta: make_meta(wres.daemon_warm, started, cores),
                             };
                             if cli.json {
-                                emit_json(&env);
+                                emit_json(&env, pretty);
                             } else {
                                 for t in &env.data.transcripts {
                                     println!(
@@ -478,7 +737,7 @@ async fn main() -> ExitCode {
                                 meta: make_meta(wres.daemon_warm, started, cores),
                             };
                             if cli.json {
-                                emit_json(&env);
+                                emit_json(&env, pretty);
                             } else {
                                 eprintln!("Decode error: {e}");
                             }
@@ -499,7 +758,7 @@ async fn main() -> ExitCode {
                         meta: make_meta(false, started, cores),
                     };
                     if cli.json {
-                        emit_json(&env);
+                        emit_json(&env, pretty);
                     } else {
                         eprintln!("Transcript failed: {e}");
                     }
@@ -519,7 +778,7 @@ async fn main() -> ExitCode {
                     meta: make_meta(warm, started, cores),
                 };
                 if cli.json {
-                    emit_json(&env);
+                    emit_json(&env, pretty);
                 } else if env.data.running {
                     println!(
                         "Daemon running (pid={}, port={}, uptime={}s, idle={}s/{}s, cache={})",
@@ -545,7 +804,7 @@ async fn main() -> ExitCode {
                     meta: make_meta(false, started, cores),
                 };
                 if cli.json {
-                    emit_json(&env);
+                    emit_json(&env, pretty);
                 } else if stopped {
                     println!("Daemon stopped cleanly");
                 } else {
@@ -563,7 +822,7 @@ async fn main() -> ExitCode {
                         meta: make_meta(warm, started, cores),
                     };
                     if cli.json {
-                        emit_json(&env);
+                        emit_json(&env, pretty);
                     } else {
                         println!(
                             "Daemon ready (warm={}, pid={}, port={})",
@@ -582,7 +841,7 @@ async fn main() -> ExitCode {
                         meta: make_meta(false, started, cores),
                     };
                     if cli.json {
-                        emit_json(&env);
+                        emit_json(&env, pretty);
                     } else {
                         eprintln!("Failed to warm daemon: {e}");
                     }
@@ -600,7 +859,7 @@ async fn main() -> ExitCode {
                     meta: make_meta(false, started, cores),
                 };
                 if cli.json {
-                    emit_json(&env);
+                    emit_json(&env, pretty);
                 } else {
                     println!(
                         "Installed SKILL.md v{} ({} bytes) -> {}",
@@ -628,7 +887,7 @@ async fn main() -> ExitCode {
                     meta: make_meta(false, started, cores),
                 };
                 if cli.json {
-                    emit_json(&env);
+                    emit_json(&env, pretty);
                 } else {
                     eprintln!("Install skill failed: {e}");
                 }
@@ -654,7 +913,7 @@ async fn main() -> ExitCode {
                     meta: make_meta(restarted, started, cores),
                 };
                 if cli.json {
-                    emit_json(&env);
+                    emit_json(&env, pretty);
                 } else {
                     println!(
                         "Dependencies updated: {} (daemon_restarted={})",
@@ -675,7 +934,7 @@ async fn main() -> ExitCode {
                     meta: make_meta(false, started, cores),
                 };
                 if cli.json {
-                    emit_json(&env);
+                    emit_json(&env, pretty);
                 } else {
                     eprintln!("Update deps failed: {e}");
                 }
@@ -747,7 +1006,7 @@ async fn main() -> ExitCode {
                 meta: make_meta(st.running, started, cores),
             };
             if cli.json {
-                emit_json(&env);
+                emit_json(&env, pretty);
             } else {
                 println!("ytfind v{}", env.data.binary_version);
                 println!("  worker_venv_ready : {}", env.data.worker_venv_ready);

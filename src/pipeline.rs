@@ -1,6 +1,6 @@
 use crate::models::{
-    ProcessedTranscript, RankingMode, RawTranscriptItem, RawVideoEntry, RydStats, SponsorSegment,
-    VideoCandidate,
+    CompactVideo, ProcessedTranscript, RankingMode, RawTranscriptItem, RawVideoEntry, RydStats,
+    SponsorSegment, VideoCandidate,
 };
 use rayon::prelude::*;
 use std::collections::HashMap;
@@ -296,12 +296,142 @@ fn deduplicate_append(prev: &str, curr: &str) -> Option<String> {
     Some(curr.to_string())
 }
 
+pub fn to_compact_video(v: &VideoCandidate) -> CompactVideo {
+    CompactVideo {
+        id: v.id.clone(),
+        title: v.title.clone(),
+        channel: v.channel.clone(),
+        upload_date: v.upload_date.clone(),
+        duration_s: v.duration_s,
+        view_count: v.view_count,
+        approval_ratio: v.approval_ratio,
+        sponsor_ratio: v.sponsor_ratio,
+        quality_score: v.quality_score,
+        enriched: v.enriched,
+    }
+}
+
+fn smart_sample_lines(lines: &[(f64, String)], max_chars: usize, keywords: &[String]) -> String {
+    let joined_len: usize = lines.iter().map(|(_, s)| s.len() + 10).sum();
+    if joined_len <= max_chars || lines.len() <= 6 {
+        let mut out = String::new();
+        let mut next_anchor = 0.0_f64;
+        for (st, txt) in lines {
+            if *st >= next_anchor {
+                if !out.is_empty() {
+                    out.push('\n');
+                }
+                out.push('[');
+                out.push_str(&format_mm_ss(*st));
+                out.push_str("] ");
+                next_anchor = *st + 60.0;
+            } else if !out.is_empty() {
+                out.push(' ');
+            }
+            out.push_str(txt);
+        }
+        return out;
+    }
+
+    let head_budget = (max_chars * 35) / 100;
+    let mid_budget = (max_chars * 45) / 100;
+    let tail_budget = max_chars.saturating_sub(head_budget + mid_budget);
+
+    let mut chosen: Vec<usize> = Vec::new();
+    let mut head_used = 0usize;
+    for (i, (_, txt)) in lines.iter().enumerate() {
+        if head_used + txt.len() + 1 > head_budget && !chosen.is_empty() {
+            break;
+        }
+        chosen.push(i);
+        head_used += txt.len() + 1;
+    }
+    let head_end = chosen.last().copied().unwrap_or(0) + 1;
+
+    let mut tail_start = lines.len();
+    let mut tail_used = 0usize;
+    for i in (head_end..lines.len()).rev() {
+        let add = lines[i].1.len() + 1;
+        if tail_used + add > tail_budget && tail_start < lines.len() {
+            break;
+        }
+        tail_start = i;
+        tail_used += add;
+    }
+
+    if tail_start > head_end && mid_budget > 80 {
+        let mid_span = tail_start - head_end;
+        let slices = 3usize.min(mid_span);
+        let per_slice = mid_budget / slices.max(1);
+        for s_idx in 0..slices {
+            let lo = head_end + (s_idx * mid_span) / slices;
+            let hi = head_end + ((s_idx + 1) * mid_span) / slices;
+            let mut best_start = lo;
+            if !keywords.is_empty() {
+                let mut best_hits = 0usize;
+                for i in lo..hi {
+                    let lower = lines[i].1.to_lowercase();
+                    let hits = keywords.iter().filter(|k| lower.contains(k.as_str())).count();
+                    if hits > best_hits {
+                        best_hits = hits;
+                        best_start = i;
+                    }
+                }
+            }
+            let mut used = 0usize;
+            for i in best_start..hi {
+                let add = lines[i].1.len() + 1;
+                if used + add > per_slice && used > 0 {
+                    break;
+                }
+                chosen.push(i);
+                used += add;
+            }
+        }
+    }
+
+    for i in tail_start..lines.len() {
+        chosen.push(i);
+    }
+    chosen.sort_unstable();
+    chosen.dedup();
+
+    let mut out = String::new();
+    let mut prev_idx: Option<usize> = None;
+    let mut next_anchor = 0.0_f64;
+    for idx in chosen {
+        let (st, txt) = &lines[idx];
+        let jumped = prev_idx.map(|p| idx > p + 1).unwrap_or(false);
+        if jumped {
+            out.push_str("\n[");
+            out.push_str(&format_mm_ss(*st));
+            out.push_str("] ");
+            next_anchor = *st + 60.0;
+        } else if *st >= next_anchor || out.is_empty() {
+            if !out.is_empty() {
+                out.push('\n');
+            }
+            out.push('[');
+            out.push_str(&format_mm_ss(*st));
+            out.push_str("] ");
+            next_anchor = *st + 60.0;
+        } else {
+            out.push(' ');
+        }
+        out.push_str(txt);
+        prev_idx = Some(idx);
+    }
+    out
+}
+
 pub fn process_transcripts_parallel(
     raw_items: Vec<RawTranscriptItem>,
     sb_map: &HashMap<String, Vec<SponsorSegment>>,
     strip_sponsors: bool,
     offset: usize,
     max_chars: usize,
+    sample_chars: Option<usize>,
+    keywords: &[String],
 ) -> Vec<ProcessedTranscript> {
     raw_items
         .into_par_iter()
@@ -343,9 +473,8 @@ pub fn process_transcripts_parallel(
                 raw_stripped_s
             };
 
-            let mut out = String::new();
+            let mut lines: Vec<(f64, String)> = Vec::new();
             let mut last_clean = String::new();
-            let mut next_anchor_s = 0.0_f64;
 
             for seg in &item.segments {
                 if !sponsor_segs.is_empty()
@@ -358,30 +487,44 @@ pub fn process_transcripts_parallel(
                     continue;
                 }
                 if let Some(piece) = deduplicate_append(&last_clean, &cleaned) {
-                    if seg.start >= next_anchor_s {
-                        if !out.is_empty() {
-                            out.push('\n');
-                        }
-                        out.push('[');
-                        out.push_str(&format_mm_ss(seg.start));
-                        out.push_str("] ");
-                        next_anchor_s = seg.start + 60.0;
-                    } else if !out.is_empty() {
-                        out.push(' ');
-                    }
-                    out.push_str(&piece);
+                    lines.push((seg.start, piece));
                     last_clean = cleaned;
                 }
             }
 
-            let chars: Vec<char> = out.chars().collect();
-            let total_chars = chars.len();
-            let start_idx = offset.min(total_chars);
-            let end_idx = (start_idx + max_chars).min(total_chars);
-            let sliced: String = chars[start_idx..end_idx].iter().collect();
-            let returned_chars = end_idx - start_idx;
-            let truncated = end_idx < total_chars;
-            let next_offset = if truncated { Some(end_idx) } else { None };
+            let full_chars: usize = lines.iter().map(|(_, s)| s.len() + 1).sum();
+            let (sliced, total_chars, start_idx, returned_chars, truncated, next_offset) =
+                if let Some(budget) = sample_chars {
+                    let s = smart_sample_lines(&lines, budget, keywords);
+                    let rlen = s.chars().count();
+                    (s, full_chars, 0, rlen, rlen < full_chars, None)
+                } else {
+                    let mut out = String::new();
+                    let mut next_anchor_s = 0.0_f64;
+                    for (st, piece) in &lines {
+                        if *st >= next_anchor_s {
+                            if !out.is_empty() {
+                                out.push('\n');
+                            }
+                            out.push('[');
+                            out.push_str(&format_mm_ss(*st));
+                            out.push_str("] ");
+                            next_anchor_s = *st + 60.0;
+                        } else if !out.is_empty() {
+                            out.push(' ');
+                        }
+                        out.push_str(piece);
+                    }
+                    let chars: Vec<char> = out.chars().collect();
+                    let tc = chars.len();
+                    let si = offset.min(tc);
+                    let ei = (si + max_chars).min(tc);
+                    let sl: String = chars[si..ei].iter().collect();
+                    let rc = ei - si;
+                    let tr = ei < tc;
+                    let no = if tr { Some(ei) } else { None };
+                    (sl, tc, si, rc, tr, no)
+                };
 
             ProcessedTranscript {
                 id: item.id,

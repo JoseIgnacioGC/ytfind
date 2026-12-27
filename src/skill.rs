@@ -133,51 +133,43 @@ pub fn render_skill_markdown() -> String {
         r#"---
 name: ytfind-cli
 description: >-
-  Search, filter, and verify YouTube videos using the local Rust CLI `ytfind-cli`
-  with real metrics, Return YouTube Dislike, chapters, SponsorBlock-stripped
-  transcripts, and structured diagnostics. Activate whenever the user asks to
-  find, compare, recommend, or analyze YouTube videos.
+  Search, filter, and verify YouTube videos using `ytfind-cli` with real metrics,
+  Return YouTube Dislike, SponsorBlock, and smart-sampled transcripts. Activate
+  whenever the user asks to find, compare, recommend, or analyze YouTube videos.
 ---
 {SKILL_VERSION_PREFIX}{version} -->
 
-# YouTube Research Workflow (`ytfind-cli` v{version})
+# `ytfind-cli` v{version}
 
-Always invoke `ytfind-cli` with `--json` directly on the first turn—do not waste a turn running `--help` unless you need an uncommon flag.
+Always pass `--json` (compact single-line by default; add `--pretty` only for humans).
 
-## 3-Step Hybrid Curation Protocol
+## Fast Workflow (1–2 calls total)
 
-1. **Hybrid discovery (Web search first + `ytfind search`):**
-   - For broad, technical, or multi-perspective requests (e.g. "important figures", "best podcasts", niche experts), run **1–2 quick web searches first** using your web search capability to surface standout niche episodes and key figures that YouTube's popularity-biased search often buries.
-   - Follow with `ytfind-cli search` (`--limit 15 --enrich 4 --mode <balanced|recent|evergreen|longform> --json`) to capture real metrics (upload date, duration, views, likes, Return YouTube Dislike ratio, SponsorBlock sponsor share, chapters, and composite `quality_score`). Pick `--mode recent` when recency matters, `--mode evergreen` for timeless fundamentals/classics, `--mode longform` for interviews/podcasts, or `--mode balanced` otherwise. Keep `--enrich` conservative (`4` default) to avoid triggering YouTube rate limits.
-   - If web discovery surfaced specific YouTube IDs not already in `ytfind-cli search`, validate them in one batch with `ytfind-cli inspect <id1> <id2> ... --json` so you never rely on unverified titles, dates, or durations.
-   - Discard clickbait, outdated videos (when recency matters), Shorts (unless requested), and poor approval ratios. Ensure **diversity of guests/perspectives** (avoid repeating the same main guest unless the user asks for one person). Pick the **Top 3 finalists**.
-2. **Real content verification (`ytfind-cli transcript`):**
-   - Fetch transcripts for **only the Top 3 finalists** in a single parallel call (SponsorBlock segments are stripped automatically).
-   - If a long talk is truncated (`truncated: true`), only fetch `next_offset` if needed to confirm depth; otherwise combine chapters + opening/core sections.
-   - Optionally call `ytfind-cli inspect <id> --comments 5 --json` on technical tutorials when you want to confirm whether viewers flagged breaking changes.
-3. **Evidence-based comparative response:**
-   - **Primary recommendation:** exact title, channel, guests, duration, upload date, direct URL, and key metrics.
-   - **Why it is worth watching:** 2–3 concrete points taken directly from the transcript/chapters (with timestamps when helpful).
-   - **Depth & style:** e.g., code-along tutorial, architecture deep dive, panel debate, conference talk.
-   - **Alternatives (2 & 3):** one concise line each explaining when to prefer them over #1 (e.g., different angle/guest, shorter overview, deeper theory).
+1. **Default one-shot:**
+   ```sh
+   ytfind-cli research "query 1" "query 2" --mode <balanced|recent|evergreen|longform> --top 3 --sample-chars 3200 --json
+   ```
+   Use `--mode recent` for current topics, `evergreen` for fundamentals/classics, `longform` for podcasts/interviews, or `balanced` otherwise. Pass optional `--keywords "k1,k2"` to pull matching mid-video windows.
+2. **Only if needed:**
+   - Extra candidates / deduped search: `ytfind-cli search "q1" "q2" --compact --json`
+   - Specific IDs / comments: `ytfind-cli inspect <id1> <id2> --comments 5 --json`
+   - Extra transcript sampling: `ytfind-cli transcript <id1> <id2> --lang es,en --sample-chars 3600 --json`
+3. **Answer format:** Pick 1 primary video + 2 concise alternatives with exact title, channel, duration, date, `https://www.youtube.com/watch?v=<id>`, and 2–3 concrete timestamped points from verified transcripts. Never invent timestamps if `transcript_ok: false`.
 
-## Direct Examples
+## JSON Shape
 
-```powershell
-ytfind-cli search "rust embassy stm32 tutorial" --limit 15 --enrich 4 --mode balanced --json
-ytfind-cli inspect dQw4w9WgXcQ abc12345678 --json
-ytfind-cli transcript dQw4w9WgXcQ abc12345678 xyz98765432 --lang es,en --max-chars 12000 --json
-```
+- `research`: `status, data.finalists[].{{id,title,channel,upload_date,duration_s,approval_ratio,sponsor_ratio,quality_score,chapters,transcript_ok,language,transcript_text}}, data.alternates[]`
+- `search`: `status, data.videos[].{{id,title,channel,upload_date,duration_s,view_count,approval_ratio,sponsor_ratio,quality_score,enriched}}`
+- `transcript`: `status, data.transcripts[].{{id,ok,language,sponsors_stripped_seconds,returned_chars,total_chars,text}}`
+- `diagnostics[]`: `{{code,summary,agent_guidance,user_notice}}`
 
-## Handling `status: "partial"` and `status: "error"`
+## Errors
 
-Every `--json` response includes `status` (`ok` | `partial` | `error`) and `diagnostics[]` with `agent_guidance` and `user_notice`:
+- `status: "partial"`: proceed using returned data; ignore missing subtitles or unavailable RYD/SponsorBlock.
+- `YOUTUBE_EXTRACTION_FAILED`: run `ytfind-cli update-deps` once, then fall back to web search and tell the user `ytfind-cli` failed.
+- `YOUTUBE_RATE_LIMITED`: do not retry in a loop; report the rate limit and use returned partial metadata/web search.
 
-- **`status: "partial"`:** Follow `agent_guidance` and proceed without aborting (for example, if Return YouTube Dislike or SponsorBlock timed out, or if one video has no subtitles). Mention `user_notice` briefly only when relevant.
-- **`status: "error"` (e.g. `YOUTUBE_EXTRACTION_FAILED`):** Follow `agent_guidance`—run `ytfind-cli update-deps` once if suggested; if extraction still fails, fall back to your web search or browser tools and **explicitly tell the user that the local `ytfind-cli` CLI failed** using `user_notice`.
-- **`YOUTUBE_RATE_LIMITED`:** Do not retry in a loop; use partial data or web search and notify the user.
-
-## Compiled CLI Reference (auto-generated from `ytfind-cli` v{version})
+## Reference
 
 {reference}"#
     )
