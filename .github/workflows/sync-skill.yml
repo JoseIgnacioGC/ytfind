@@ -1,0 +1,34 @@
+name: sync-skill
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Generate skills/ytfind/SKILL.md
+        run: |
+          mkdir -p skills/ytfind
+          cargo run --locked -- skill > skills/ytfind/SKILL.md
+      - name: Commit updated SKILL.md
+        run: |
+          if [ -n "$(git status --porcelain skills/ytfind/SKILL.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add skills/ytfind/SKILL.md
+            git commit -m "chore: sync skills/ytfind/SKILL.md [skip ci]"
+            git push
+          fi

@@ -4,14 +4,36 @@ A Rust CLI + skill that helps find better YouTube videos using fewer tokens.
 
 ## About
 
-`ytfind` is a terminal tool and a skill built on top of [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) and [`youtube-transcript-api`](https://github.com/jdepoix/youtube-transcript-api). It parses their output into a clean, agent-friendly format so videos can be searched, compared, and verified reliably. Both libraries were chosen because they are very actively maintained.
+`ytfind` is a terminal tool and a [skill](skills/ytfind/SKILL.md) built on top of [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) and [`youtube-transcript-api`](https://github.com/jdepoix/youtube-transcript-api). It parses their output into a clean, agent-friendly format so videos can be searched, compared, and verified reliably. Both libraries were chosen because they are very actively maintained.
 
 ## Install
 
-Requires [Rust (`cargo`)](https://rustup.rs/) and [`uv`](https://docs.astral.sh/uv/).
+Requires [`uv`](https://docs.astral.sh/uv/) (used to manage `yt-dlp` and `youtube-transcript-api` in an isolated folder without touching your system Python).
+
+**macOS (Apple Silicon):**
 
 ```sh
-cargo install --git https://github.com/JoseIgnacioGC/ytfind --force
+curl -fsSL https://github.com/JoseIgnacioGC/ytfind/releases/latest/download/ytfind-macos-arm64.tar.gz | tar -xz -C ~/.local/bin
+```
+
+**Linux (x86_64):**
+
+```sh
+mkdir -p ~/.local/bin && curl -fsSL https://github.com/JoseIgnacioGC/ytfind/releases/latest/download/ytfind-linux-x86_64.tar.gz | tar -xz -C ~/.local/bin
+```
+
+**Windows (PowerShell):**
+
+```powershell
+irm https://github.com/JoseIgnacioGC/ytfind/releases/latest/download/ytfind-windows-x86_64.zip -OutFile ytfind.zip
+Expand-Archive ytfind.zip -DestinationPath "$env:USERPROFILE\.local\bin" -Force
+```
+
+*(Also available: `ytfind-macos-x86_64.tar.gz` and `ytfind-linux-aarch64.tar.gz` on the [Releases](https://github.com/JoseIgnacioGC/ytfind/releases) page, or build from source with `cargo install --git https://github.com/JoseIgnacioGC/ytfind --force`.)*
+
+Install the skill:
+
+```sh
 ytfind install-skill <agents|antigravity|claude|codex|opencode>
 ytfind doctor --json
 ```
@@ -23,8 +45,6 @@ ytfind research "fusion energy bottlenecks" --mode recent --json
 ytfind search "fourier transform intuition" --mode evergreen --json
 ytfind transcript <id1> <id2> --lang es,en --sample-chars 3600 --json
 ```
-
-Works on Windows, Linux, and macOS.
 
 ## Benchmark
 
