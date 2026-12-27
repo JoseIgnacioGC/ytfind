@@ -882,7 +882,7 @@ async fn main() -> ExitCode {
                         severity: models::Severity::Error,
                         summary: format!("Failed to write SKILL.md: {e}"),
                         agent_guidance: "Check skills directory permissions and retry with --path.".to_string(),
-                        user_notice: format!("Failed to install the ytfind-cli Skill: {e}"),
+                        user_notice: format!("Failed to install the ytfind Skill: {e}"),
                     }],
                     meta: make_meta(false, started, cores),
                 };
@@ -967,11 +967,11 @@ async fn main() -> ExitCode {
                     code: "SKILL_OUT_OF_SYNC".to_string(),
                     severity: models::Severity::Warning,
                     summary: format!(
-                        "Installed SKILL.md ({}) does not match ytfind-cli v{bin_ver}.",
+                        "Installed SKILL.md ({}) does not match ytfind v{bin_ver}.",
                         skill_ver.as_deref().unwrap_or("missing")
                     ),
-                    agent_guidance: "Run 'ytfind-cli install-skill' to synchronize the Skill with the current binary.".to_string(),
-                    user_notice: "The YouTube Skill is out of sync with the installed ytfind-cli version.".to_string(),
+                    agent_guidance: "Run 'ytfind install-skill' to synchronize the Skill with the current binary.".to_string(),
+                    user_notice: "The YouTube Skill is out of sync with the installed ytfind version.".to_string(),
                 });
             }
             if !ryd_ok {

@@ -5,7 +5,7 @@ use directories::UserDirs;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-pub const SKILL_VERSION_PREFIX: &str = "<!-- ytfind-cli-skill-version: ";
+pub const SKILL_VERSION_PREFIX: &str = "<!-- ytfind-skill-version: ";
 
 pub fn default_skill_dir() -> Result<PathBuf> {
     let user = UserDirs::new().ok_or_else(|| anyhow!("Cannot resolve user home directory"))?;
@@ -14,7 +14,7 @@ pub fn default_skill_dir() -> Result<PathBuf> {
         .join(".gemini")
         .join("config")
         .join("skills")
-        .join("ytfind-cli"))
+        .join("ytfind"))
 }
 
 pub fn resolve_skill_file(custom_dir: Option<&str>) -> Result<PathBuf> {
@@ -119,7 +119,7 @@ fn render_cli_reference() -> String {
             arg_parts.join(" ")
         };
         let safe_about = about.replace('|', "\\|");
-        out.push_str(&format!("| `ytfind-cli {name}` | {args_cell} | {safe_about} |\n"));
+        out.push_str(&format!("| `ytfind {name}` | {args_cell} | {safe_about} |\n"));
     }
 
     out
@@ -131,15 +131,15 @@ pub fn render_skill_markdown() -> String {
 
     format!(
         r#"---
-name: ytfind-cli
+name: ytfind
 description: >-
-  Search, filter, and verify YouTube videos using `ytfind-cli` with real metrics,
+  Search, filter, and verify YouTube videos using `ytfind` with real metrics,
   Return YouTube Dislike, SponsorBlock, and smart-sampled transcripts. Activate
   whenever the user asks to find, compare, recommend, or analyze YouTube videos.
 ---
 {SKILL_VERSION_PREFIX}{version} -->
 
-# `ytfind-cli` v{version}
+# `ytfind` v{version}
 
 Always pass `--json` (compact single-line by default; add `--pretty` only for humans).
 
@@ -147,13 +147,13 @@ Always pass `--json` (compact single-line by default; add `--pretty` only for hu
 
 1. **Default one-shot:**
    ```sh
-   ytfind-cli research "query 1" "query 2" --mode <balanced|recent|evergreen|longform> --top 3 --sample-chars 3200 --json
+   ytfind research "query 1" "query 2" --mode <balanced|recent|evergreen|longform> --top 3 --sample-chars 3200 --json
    ```
    Use `--mode recent` for current topics, `evergreen` for fundamentals/classics, `longform` for podcasts/interviews, or `balanced` otherwise. Pass optional `--keywords "k1,k2"` to pull matching mid-video windows.
 2. **Only if needed:**
-   - Extra candidates / deduped search: `ytfind-cli search "q1" "q2" --compact --json`
-   - Specific IDs / comments: `ytfind-cli inspect <id1> <id2> --comments 5 --json`
-   - Extra transcript sampling: `ytfind-cli transcript <id1> <id2> --lang es,en --sample-chars 3600 --json`
+   - Extra candidates / deduped search: `ytfind search "q1" "q2" --compact --json`
+   - Specific IDs / comments: `ytfind inspect <id1> <id2> --comments 5 --json`
+   - Extra transcript sampling: `ytfind transcript <id1> <id2> --lang es,en --sample-chars 3600 --json`
 3. **Answer format:** Pick 1 primary video + 2 concise alternatives with exact title, channel, duration, date, `https://www.youtube.com/watch?v=<id>`, and 2–3 concrete timestamped points from verified transcripts. Never invent timestamps if `transcript_ok: false`.
 
 ## JSON Shape
@@ -166,7 +166,7 @@ Always pass `--json` (compact single-line by default; add `--pretty` only for hu
 ## Errors
 
 - `status: "partial"`: proceed using returned data; ignore missing subtitles or unavailable RYD/SponsorBlock.
-- `YOUTUBE_EXTRACTION_FAILED`: run `ytfind-cli update-deps` once, then fall back to web search and tell the user `ytfind-cli` failed.
+- `YOUTUBE_EXTRACTION_FAILED`: run `ytfind update-deps` once, then fall back to web search and tell the user `ytfind` failed.
 - `YOUTUBE_RATE_LIMITED`: do not retry in a loop; report the rate limit and use returned partial metadata/web search.
 
 ## Reference

@@ -9,10 +9,10 @@
   .ax { font-family: 'JetBrains Mono','Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace; fill: #8a8d98; font-size: 10px; font-variant-numeric: tabular-nums; }
 </style>
 <rect width="920" height="378" fill="#0a0a0c" stroke="#23252e" stroke-width="1"/>
-<rect x="706.8" y="23.5" width="10" height="10" rx="1.5" fill="#5b5f6e"/>
-<text x="722.8" y="32.0" class="leg">websearch</text>
-<rect x="804.0" y="23.5" width="10" height="10" rx="1.5" fill="#3dd68c"/>
-<text x="820.0" y="32.0" class="leg">ytfind-cli</text>
+<rect x="734.0" y="23.5" width="10" height="10" rx="1.5" fill="#5b5f6e"/>
+<text x="750.0" y="32.0" class="leg">websearch</text>
+<rect x="831.2" y="23.5" width="10" height="10" rx="1.5" fill="#3dd68c"/>
+<text x="847.2" y="32.0" class="leg">ytfind</text>
 
 <line x1="64.0" y1="322.0" x2="888.0" y2="322.0" stroke="#23252e" stroke-width="1"/>
 <text x="54.0" y="325.5" class="ax" text-anchor="end">0</text>

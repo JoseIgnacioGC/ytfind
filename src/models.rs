@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Parser, Debug)]
 #[command(
-    name = "ytfind-cli",
+    name = "ytfind",
     version,
     about = "Fast YouTube research and transcript CLI harness for AI agents and humans"
 )]
@@ -199,8 +199,8 @@ impl Diagnostic {
             summary: format!(
                 "YouTube extraction failed or returned incomplete data, possibly due to a recent change in YouTube's internal interface ({detail})."
             ),
-            agent_guidance: "Run 'ytfind-cli update-deps' and retry once. If the failure persists, fall back to web search or browser tools and explicitly tell the user that the local 'ytfind-cli' CLI failed while querying YouTube.".to_string(),
-            user_notice: "The local ytfind-cli tool could not retrieve complete data from YouTube (possible recent YouTube change); consider running 'ytfind-cli update-deps'.".to_string(),
+            agent_guidance: "Run 'ytfind update-deps' and retry once. If the failure persists, fall back to web search or browser tools and explicitly tell the user that the local 'ytfind' CLI failed while querying YouTube.".to_string(),
+            user_notice: "The local ytfind tool could not retrieve complete data from YouTube (possible recent YouTube change); consider running 'ytfind update-deps'.".to_string(),
         }
     }
 
@@ -212,7 +212,7 @@ impl Diagnostic {
             summary: format!(
                 "YouTube temporarily rate-limited requests or triggered an anti-bot check from this IP ({detail})."
             ),
-            agent_guidance: "Do not retry ytfind-cli in a loop. Use any partial results available or complement with web search, and clearly inform the user that YouTube temporarily rate-limited the local CLI.".to_string(),
+            agent_guidance: "Do not retry ytfind in a loop. Use any partial results available or complement with web search, and clearly inform the user that YouTube temporarily rate-limited the local CLI.".to_string(),
             user_notice: "YouTube temporarily rate-limited automated queries from this IP; results may be incomplete.".to_string(),
         }
     }
@@ -223,7 +223,7 @@ impl Diagnostic {
             code: "TRANSCRIPT_NOT_AVAILABLE".to_string(),
             severity: Severity::Warning,
             summary: format!("Video '{video_id}' exposes neither manual nor auto-generated captions."),
-            agent_guidance: "This is normal for some videos and does not indicate a ytfind-cli failure. Evaluate the video using its chapters and description or move to the next candidate.".to_string(),
+            agent_guidance: "This is normal for some videos and does not indicate a ytfind failure. Evaluate the video using its chapters and description or move to the next candidate.".to_string(),
             user_notice: format!("Video {video_id} has no captions available for transcript verification."),
         }
     }
@@ -236,8 +236,8 @@ impl Diagnostic {
             summary: format!(
                 "Both youtube-transcript-api and yt-dlp json3 fallback failed to fetch the transcript for '{video_id}' ({detail})."
             ),
-            agent_guidance: "Use chapters, description, and 'ytfind-cli inspect --comments 5' to evaluate this video, or check it manually if essential; inform the user that automatic transcript extraction failed for this video.".to_string(),
-            user_notice: format!("Could not automatically extract the transcript for {video_id} via ytfind-cli."),
+            agent_guidance: "Use chapters, description, and 'ytfind inspect --comments 5' to evaluate this video, or check it manually if essential; inform the user that automatic transcript extraction failed for this video.".to_string(),
+            user_notice: format!("Could not automatically extract the transcript for {video_id} via ytfind."),
         }
     }
 

@@ -18,7 +18,7 @@ fn arm_color(arm: &str) -> &'static str {
     match arm {
         "baseline" | "websearch" => "#5b5f6e",
         "skill-duo" | "yt-dlp + YTA" => "#b09663",
-        "ytfind-cli" => "#3dd68c",
+        "ytfind-cli" | "ytfind" => "#3dd68c",
         _ => "#6ea8fe",
     }
 }
@@ -27,7 +27,7 @@ fn arm_label(arm: &str) -> &'static str {
     match arm {
         "baseline" | "websearch" => "websearch",
         "skill-duo" | "yt-dlp + YTA" => "yt-dlp + YTA",
-        "ytfind-cli" => "ytfind-cli",
+        "ytfind-cli" | "ytfind" => "ytfind",
         _ => "other",
     }
 }

@@ -12,91 +12,91 @@
 <rect x="32.0" y="32.0" width="272.0" height="152.0" rx="2" fill="#111216" stroke="#23252e" stroke-width="1"/>
 <text x="46.0" y="56.0" class="p">Total Tokens</text>
 <text x="290.0" y="55.0" class="ax" text-anchor="end">↓</text>
-<text x="46.0" y="91.0" class="l">websearch</text>
-<rect x="138.0" y="80.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="138.0" y="80.0" width="104.0" height="14" rx="1" fill="#5b5f6e"/>
-<text x="290.0" y="91.0" class="n" font-size="10.5" text-anchor="end">771k</text>
-<text x="46.0" y="123.0" class="l">yt-dlp + YTA</text>
-<rect x="138.0" y="112.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="138.0" y="112.0" width="82.6" height="14" rx="1" fill="#b09663"/>
-<text x="290.0" y="123.0" class="n" font-size="10.5" text-anchor="end">612k</text>
-<text x="46.0" y="155.0" class="l">ytfind-cli</text>
-<rect x="138.0" y="144.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="138.0" y="144.0" width="75.9" height="14" rx="1" fill="#3dd68c"/>
-<text x="290.0" y="155.0" class="n" font-size="10.5" text-anchor="end">562k</text>
+<text x="46.0" y="89.0" class="l">websearch</text>
+<rect x="134.0" y="78.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="134.0" y="78.0" width="104.0" height="14" rx="1" fill="#5b5f6e"/>
+<text x="290.0" y="89.0" class="n" font-size="10.5" text-anchor="end">771k</text>
+<text x="46.0" y="121.0" class="l">yt-dlp + YTA</text>
+<rect x="134.0" y="110.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="134.0" y="110.0" width="82.6" height="14" rx="1" fill="#b09663"/>
+<text x="290.0" y="121.0" class="n" font-size="10.5" text-anchor="end">612k</text>
+<text x="46.0" y="153.0" class="l">ytfind</text>
+<rect x="134.0" y="142.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="134.0" y="142.0" width="75.9" height="14" rx="1" fill="#3dd68c"/>
+<text x="290.0" y="153.0" class="n" font-size="10.5" text-anchor="end">562k</text>
 <rect x="324.0" y="32.0" width="272.0" height="152.0" rx="2" fill="#111216" stroke="#23252e" stroke-width="1"/>
 <text x="338.0" y="56.0" class="p">Output Tokens</text>
 <text x="582.0" y="55.0" class="ax" text-anchor="end">↓</text>
-<text x="338.0" y="91.0" class="l">websearch</text>
-<rect x="430.0" y="80.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="430.0" y="80.0" width="76.7" height="14" rx="1" fill="#5b5f6e"/>
-<text x="582.0" y="91.0" class="n" font-size="10.5" text-anchor="end">8.9k</text>
-<text x="338.0" y="123.0" class="l">yt-dlp + YTA</text>
-<rect x="430.0" y="112.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="430.0" y="112.0" width="104.0" height="14" rx="1" fill="#b09663"/>
-<text x="582.0" y="123.0" class="n" font-size="10.5" text-anchor="end">12.1k</text>
-<text x="338.0" y="155.0" class="l">ytfind-cli</text>
-<rect x="430.0" y="144.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="430.0" y="144.0" width="73.2" height="14" rx="1" fill="#3dd68c"/>
-<text x="582.0" y="155.0" class="n" font-size="10.5" text-anchor="end">8.5k</text>
+<text x="338.0" y="89.0" class="l">websearch</text>
+<rect x="426.0" y="78.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="426.0" y="78.0" width="76.7" height="14" rx="1" fill="#5b5f6e"/>
+<text x="582.0" y="89.0" class="n" font-size="10.5" text-anchor="end">8.9k</text>
+<text x="338.0" y="121.0" class="l">yt-dlp + YTA</text>
+<rect x="426.0" y="110.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="426.0" y="110.0" width="104.0" height="14" rx="1" fill="#b09663"/>
+<text x="582.0" y="121.0" class="n" font-size="10.5" text-anchor="end">12.1k</text>
+<text x="338.0" y="153.0" class="l">ytfind</text>
+<rect x="426.0" y="142.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="426.0" y="142.0" width="73.2" height="14" rx="1" fill="#3dd68c"/>
+<text x="582.0" y="153.0" class="n" font-size="10.5" text-anchor="end">8.5k</text>
 <rect x="616.0" y="32.0" width="272.0" height="152.0" rx="2" fill="#111216" stroke="#23252e" stroke-width="1"/>
 <text x="630.0" y="56.0" class="p">Input (Uncached)</text>
 <text x="874.0" y="55.0" class="ax" text-anchor="end">↓</text>
-<text x="630.0" y="91.0" class="l">websearch</text>
-<rect x="722.0" y="80.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="722.0" y="80.0" width="98.3" height="14" rx="1" fill="#5b5f6e"/>
-<text x="874.0" y="91.0" class="n" font-size="10.5" text-anchor="end">67.6k</text>
-<text x="630.0" y="123.0" class="l">yt-dlp + YTA</text>
-<rect x="722.0" y="112.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="722.0" y="112.0" width="104.0" height="14" rx="1" fill="#b09663"/>
-<text x="874.0" y="123.0" class="n" font-size="10.5" text-anchor="end">71.5k</text>
-<text x="630.0" y="155.0" class="l">ytfind-cli</text>
-<rect x="722.0" y="144.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="722.0" y="144.0" width="101.7" height="14" rx="1" fill="#3dd68c"/>
-<text x="874.0" y="155.0" class="n" font-size="10.5" text-anchor="end">69.9k</text>
+<text x="630.0" y="89.0" class="l">websearch</text>
+<rect x="718.0" y="78.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="718.0" y="78.0" width="98.3" height="14" rx="1" fill="#5b5f6e"/>
+<text x="874.0" y="89.0" class="n" font-size="10.5" text-anchor="end">67.6k</text>
+<text x="630.0" y="121.0" class="l">yt-dlp + YTA</text>
+<rect x="718.0" y="110.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="718.0" y="110.0" width="104.0" height="14" rx="1" fill="#b09663"/>
+<text x="874.0" y="121.0" class="n" font-size="10.5" text-anchor="end">71.5k</text>
+<text x="630.0" y="153.0" class="l">ytfind</text>
+<rect x="718.0" y="142.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="718.0" y="142.0" width="101.7" height="14" rx="1" fill="#3dd68c"/>
+<text x="874.0" y="153.0" class="n" font-size="10.5" text-anchor="end">69.9k</text>
 <rect x="32.0" y="206.0" width="272.0" height="152.0" rx="2" fill="#111216" stroke="#23252e" stroke-width="1"/>
 <text x="46.0" y="230.0" class="p">Cache Read</text>
 <text x="290.0" y="229.0" class="ax" text-anchor="end">↓</text>
-<text x="46.0" y="265.0" class="l">websearch</text>
-<rect x="138.0" y="254.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="138.0" y="254.0" width="104.0" height="14" rx="1" fill="#5b5f6e"/>
-<text x="290.0" y="265.0" class="n" font-size="10.5" text-anchor="end">694k</text>
-<text x="46.0" y="297.0" class="l">yt-dlp + YTA</text>
-<rect x="138.0" y="286.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="138.0" y="286.0" width="79.2" height="14" rx="1" fill="#b09663"/>
-<text x="290.0" y="297.0" class="n" font-size="10.5" text-anchor="end">528k</text>
-<text x="46.0" y="329.0" class="l">ytfind-cli</text>
-<rect x="138.0" y="318.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="138.0" y="318.0" width="72.5" height="14" rx="1" fill="#3dd68c"/>
-<text x="290.0" y="329.0" class="n" font-size="10.5" text-anchor="end">484k</text>
+<text x="46.0" y="263.0" class="l">websearch</text>
+<rect x="134.0" y="252.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="134.0" y="252.0" width="104.0" height="14" rx="1" fill="#5b5f6e"/>
+<text x="290.0" y="263.0" class="n" font-size="10.5" text-anchor="end">694k</text>
+<text x="46.0" y="295.0" class="l">yt-dlp + YTA</text>
+<rect x="134.0" y="284.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="134.0" y="284.0" width="79.2" height="14" rx="1" fill="#b09663"/>
+<text x="290.0" y="295.0" class="n" font-size="10.5" text-anchor="end">528k</text>
+<text x="46.0" y="327.0" class="l">ytfind</text>
+<rect x="134.0" y="316.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="134.0" y="316.0" width="72.5" height="14" rx="1" fill="#3dd68c"/>
+<text x="290.0" y="327.0" class="n" font-size="10.5" text-anchor="end">484k</text>
 <rect x="324.0" y="206.0" width="272.0" height="152.0" rx="2" fill="#111216" stroke="#23252e" stroke-width="1"/>
 <text x="338.0" y="230.0" class="p">Latency</text>
 <text x="582.0" y="229.0" class="ax" text-anchor="end">↓</text>
-<text x="338.0" y="265.0" class="l">websearch</text>
-<rect x="430.0" y="254.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="430.0" y="254.0" width="104.0" height="14" rx="1" fill="#5b5f6e"/>
-<text x="582.0" y="265.0" class="n" font-size="10.5" text-anchor="end">312s</text>
-<text x="338.0" y="297.0" class="l">yt-dlp + YTA</text>
-<rect x="430.0" y="286.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="430.0" y="286.0" width="55.1" height="14" rx="1" fill="#b09663"/>
-<text x="582.0" y="297.0" class="n" font-size="10.5" text-anchor="end">165s</text>
-<text x="338.0" y="329.0" class="l">ytfind-cli</text>
-<rect x="430.0" y="318.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="430.0" y="318.0" width="50.9" height="14" rx="1" fill="#3dd68c"/>
-<text x="582.0" y="329.0" class="n" font-size="10.5" text-anchor="end">153s</text>
+<text x="338.0" y="263.0" class="l">websearch</text>
+<rect x="426.0" y="252.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="426.0" y="252.0" width="104.0" height="14" rx="1" fill="#5b5f6e"/>
+<text x="582.0" y="263.0" class="n" font-size="10.5" text-anchor="end">312s</text>
+<text x="338.0" y="295.0" class="l">yt-dlp + YTA</text>
+<rect x="426.0" y="284.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="426.0" y="284.0" width="55.1" height="14" rx="1" fill="#b09663"/>
+<text x="582.0" y="295.0" class="n" font-size="10.5" text-anchor="end">165s</text>
+<text x="338.0" y="327.0" class="l">ytfind</text>
+<rect x="426.0" y="316.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="426.0" y="316.0" width="50.9" height="14" rx="1" fill="#3dd68c"/>
+<text x="582.0" y="327.0" class="n" font-size="10.5" text-anchor="end">153s</text>
 <rect x="616.0" y="206.0" width="272.0" height="152.0" rx="2" fill="#111216" stroke="#23252e" stroke-width="1"/>
 <text x="630.0" y="230.0" class="p">Planner Turns</text>
 <text x="874.0" y="229.0" class="ax" text-anchor="end">↓</text>
-<text x="630.0" y="265.0" class="l">websearch</text>
-<rect x="722.0" y="254.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="722.0" y="254.0" width="99.8" height="14" rx="1" fill="#5b5f6e"/>
-<text x="874.0" y="265.0" class="n" font-size="10.5" text-anchor="end">16.8</text>
-<text x="630.0" y="297.0" class="l">yt-dlp + YTA</text>
-<rect x="722.0" y="286.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="722.0" y="286.0" width="104.0" height="14" rx="1" fill="#b09663"/>
-<text x="874.0" y="297.0" class="n" font-size="10.5" text-anchor="end">17.5</text>
-<text x="630.0" y="329.0" class="l">ytfind-cli</text>
-<rect x="722.0" y="318.0" width="104.0" height="14" rx="1" fill="#191b22"/>
-<rect x="722.0" y="318.0" width="73.1" height="14" rx="1" fill="#3dd68c"/>
-<text x="874.0" y="329.0" class="n" font-size="10.5" text-anchor="end">12.3</text>
+<text x="630.0" y="263.0" class="l">websearch</text>
+<rect x="718.0" y="252.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="718.0" y="252.0" width="99.8" height="14" rx="1" fill="#5b5f6e"/>
+<text x="874.0" y="263.0" class="n" font-size="10.5" text-anchor="end">16.8</text>
+<text x="630.0" y="295.0" class="l">yt-dlp + YTA</text>
+<rect x="718.0" y="284.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="718.0" y="284.0" width="104.0" height="14" rx="1" fill="#b09663"/>
+<text x="874.0" y="295.0" class="n" font-size="10.5" text-anchor="end">17.5</text>
+<text x="630.0" y="327.0" class="l">ytfind</text>
+<rect x="718.0" y="316.0" width="104.0" height="14" rx="1" fill="#191b22"/>
+<rect x="718.0" y="316.0" width="73.1" height="14" rx="1" fill="#3dd68c"/>
+<text x="874.0" y="327.0" class="n" font-size="10.5" text-anchor="end">12.3</text>
 </svg>

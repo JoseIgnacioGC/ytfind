@@ -10,7 +10,7 @@
 </style>
 <rect width="920" height="332" fill="#0a0a0c" stroke="#23252e" stroke-width="1"/>
 <text x="361.5" y="34" class="p" text-anchor="middle">websearch</text>
-<text x="712.5" y="34" class="p" text-anchor="middle">ytfind-cli</text>
+<text x="712.5" y="34" class="p" text-anchor="middle">ytfind</text>
 <text x="32" y="70.0" class="lbl">Consumer</text>
 <rect x="191.0" y="48.0" width="341.0" height="34" rx="2" fill="#262218" stroke="#3b3424" stroke-width="1"/>
 <text x="361.5" y="69.0" class="n" font-weight="500" fill="#f4f4f5" text-anchor="middle">82.1</text>

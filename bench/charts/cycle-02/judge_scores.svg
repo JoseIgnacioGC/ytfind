@@ -30,7 +30,7 @@
 <text x="842" y="148.0" class="n">33.3%</text>
 <line x1="32" y1="186.0" x2="888" y2="186.0" stroke="#191b22" stroke-width="1"/>
 <rect x="32" y="211.0" width="10" height="10" rx="1.5" fill="#3dd68c"/>
-<text x="50" y="220.0" class="p">ytfind-cli</text>
+<text x="50" y="220.0" class="p">ytfind</text>
 <rect x="172" y="206.0" width="420.0" height="20" rx="1.5" fill="#111216" stroke="#191b22" stroke-width="1"/>
 <rect x="172" y="206.0" width="379.8" height="20" rx="1.5" fill="#3dd68c"/>
 <text x="604" y="220.0" class="n">9.04</text>

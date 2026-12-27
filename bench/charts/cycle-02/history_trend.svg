@@ -9,12 +9,12 @@
   .ax { font-family: 'JetBrains Mono','Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace; fill: #8a8d98; font-size: 10px; font-variant-numeric: tabular-nums; }
 </style>
 <rect width="920" height="326" fill="#0a0a0c" stroke="#23252e" stroke-width="1"/>
-<rect x="589.2" y="23.5" width="10" height="10" rx="1.5" fill="#5b5f6e"/>
-<text x="605.2" y="32.0" class="leg">websearch</text>
-<rect x="686.4" y="23.5" width="10" height="10" rx="1.5" fill="#b09663"/>
-<text x="702.4" y="32.0" class="leg">yt-dlp + YTA</text>
-<rect x="804.0" y="23.5" width="10" height="10" rx="1.5" fill="#3dd68c"/>
-<text x="820.0" y="32.0" class="leg">ytfind-cli</text>
+<rect x="616.4" y="23.5" width="10" height="10" rx="1.5" fill="#5b5f6e"/>
+<text x="632.4" y="32.0" class="leg">websearch</text>
+<rect x="713.6" y="23.5" width="10" height="10" rx="1.5" fill="#b09663"/>
+<text x="729.6" y="32.0" class="leg">yt-dlp + YTA</text>
+<rect x="831.2" y="23.5" width="10" height="10" rx="1.5" fill="#3dd68c"/>
+<text x="847.2" y="32.0" class="leg">ytfind</text>
 
 <line x1="64.0" y1="278.0" x2="876.0" y2="278.0" stroke="#23252e" stroke-width="1"/>
 <text x="54.0" y="281.5" class="ax" text-anchor="end">0</text>
@@ -26,18 +26,26 @@
 <text x="54.0" y="119.5" class="ax" text-anchor="end">75</text>
 <line x1="64.0" y1="62.0" x2="876.0" y2="62.0" stroke="#191b22" stroke-width="1"/>
 <text x="54.0" y="65.5" class="ax" text-anchor="end">100</text>
-<polyline fill="none" stroke="#5b5f6e" stroke-width="2" points="154.0,141.7 786.0,145.5"/>
+<polyline fill="none" stroke="#5b5f6e" stroke-width="2" points="154.0,141.7 470.0,145.5 786.0,145.5"/>
 <circle cx="154.0" cy="141.7" r="4.5" fill="#5b5f6e" stroke="#0a0a0c" stroke-width="1.5"/>
 <text x="154.0" y="130.7" class="n" font-size="10" text-anchor="middle">63.1</text>
+<circle cx="470.0" cy="145.5" r="4.5" fill="#5b5f6e" stroke="#0a0a0c" stroke-width="1.5"/>
+<text x="470.0" y="134.5" class="n" font-size="10" text-anchor="middle">61.3</text>
 <circle cx="786.0" cy="145.5" r="4.5" fill="#5b5f6e" stroke="#0a0a0c" stroke-width="1.5"/>
 <text x="786.0" y="134.5" class="n" font-size="10" text-anchor="middle">61.3</text>
+<polyline fill="none" stroke="#b09663" stroke-width="2" points="470.0,96.2 786.0,96.2"/>
+<circle cx="470.0" cy="96.2" r="4.5" fill="#b09663" stroke="#0a0a0c" stroke-width="1.5"/>
+<text x="470.0" y="115.2" class="n" font-size="10" text-anchor="middle">84.2</text>
 <circle cx="786.0" cy="96.2" r="4.5" fill="#b09663" stroke="#0a0a0c" stroke-width="1.5"/>
 <text x="786.0" y="115.2" class="n" font-size="10" text-anchor="middle">84.2</text>
-<polyline fill="none" stroke="#3dd68c" stroke-width="2" points="154.0,103.3 786.0,96.2"/>
+<polyline fill="none" stroke="#3dd68c" stroke-width="2" points="154.0,103.3 470.0,96.2 786.0,138.2"/>
 <circle cx="154.0" cy="103.3" r="4.5" fill="#3dd68c" stroke="#0a0a0c" stroke-width="1.5"/>
 <text x="154.0" y="92.3" class="n" font-size="10" text-anchor="middle">80.9</text>
-<circle cx="786.0" cy="96.2" r="4.5" fill="#3dd68c" stroke="#0a0a0c" stroke-width="1.5"/>
-<text x="786.0" y="85.2" class="n" font-size="10" text-anchor="middle">84.2</text>
+<circle cx="470.0" cy="96.2" r="4.5" fill="#3dd68c" stroke="#0a0a0c" stroke-width="1.5"/>
+<text x="470.0" y="85.2" class="n" font-size="10" text-anchor="middle">84.2</text>
+<circle cx="786.0" cy="138.2" r="4.5" fill="#3dd68c" stroke="#0a0a0c" stroke-width="1.5"/>
+<text x="786.0" y="127.2" class="n" font-size="10" text-anchor="middle">64.7</text>
 <text x="154.0" y="304.0" class="ax" font-size="11" text-anchor="middle">cycle-01</text>
-<text x="786.0" y="304.0" class="ax" font-size="11" text-anchor="middle">cycle-02</text>
+<text x="470.0" y="304.0" class="ax" font-size="11" text-anchor="middle">cycle-02</text>
+<text x="786.0" y="304.0" class="ax" font-size="11" text-anchor="middle">cycle-03</text>
 </svg>

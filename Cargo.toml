@@ -1,5 +1,5 @@
 [package]
-name = "ytfind-cli"
+name = "ytfind"
 version = "0.1.0"
 edition = "2024"
 
