@@ -307,6 +307,7 @@ pub fn to_compact_video(v: &VideoCandidate) -> CompactVideo {
         approval_ratio: v.approval_ratio,
         sponsor_ratio: v.sponsor_ratio,
         quality_score: v.quality_score,
+        chapters: v.chapters.iter().map(|c| c.title.clone()).collect(),
         enriched: v.enriched,
     }
 }

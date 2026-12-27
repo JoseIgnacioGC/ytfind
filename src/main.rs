@@ -438,7 +438,7 @@ async fn main() -> ExitCode {
                                 approval_ratio: v.approval_ratio,
                                 sponsor_ratio: v.sponsor_ratio,
                                 quality_score: v.quality_score,
-                                chapters: v.chapters.iter().take(8).map(|c| c.title.clone()).collect(),
+                                chapters: v.chapters.iter().map(|c| c.title.clone()).collect(),
                                 transcript_ok: tx.map(|t| t.ok).unwrap_or(false),
                                 language: tx.and_then(|t| t.language.clone()),
                                 transcript_text: tx

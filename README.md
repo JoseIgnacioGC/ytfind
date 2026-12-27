@@ -1,6 +1,6 @@
 # ytfind
 
-A Rust skill + CLI that helps find better YouTube videos using fewer tokens.
+A Rust CLI + skill that helps find better YouTube videos using fewer tokens.
 
 ## About
 
@@ -32,7 +32,7 @@ Three approaches tested on the same model across six different searches covering
 
 - **`websearch`** — natural model behavior with web search only
 - **`yt-dlp + YTA`** — a skill using `yt-dlp` and `youtube-transcript-api` directly
-- **`ytfind`** — this skill + CLI, which combines tools like `yt-dlp`, SponsorBlock, `youtube-transcript-api`, and more
+- **`ytfind`** — this CLI + skill, which combines tools like `yt-dlp`, SponsorBlock, `youtube-transcript-api`, and more
 
 ### Token Usage & Efficiency
 
@@ -45,6 +45,8 @@ Three approaches tested on the same model across six different searches covering
 ### Blind AI Judge Evaluation
 
 ![Blind AI Judge Evaluation](bench/charts/cycle-02/judge_scores.svg)
+
+Two independent AI models scored all three sets of results side by side without knowing which tool produced each one. Each search was graded from 0 to 10 on relevance, evidence, variety, and avoiding clickbait, and the win rate shows how often each approach ranked first.
 
 ## Features
 
