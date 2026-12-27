@@ -88,16 +88,14 @@ fn inline_legend(arms: &[&str], right_x: f64, y: f64) -> String {
 
 pub fn generate_factual_chart(summary: &CycleSummary, out_path: &Path) -> Result<()> {
     let width = 920_u32;
-    let height = 408_u32;
+    let height = 378_u32;
     let mut svg = open_svg(width, height);
     let arm_ids: Vec<&str> = summary.arms.iter().map(|a| a.arm.as_str()).collect();
 
     svg.push_str(&format!(
-        r##"<text x="32" y="42" class="t">Factual Verification (%)</text>
-{}
-<line x1="32" y1="58" x2="888" y2="58" stroke="{BORDER}" stroke-width="1"/>
+        r##"{}
 "##,
-        inline_legend(&arm_ids, 888.0, 40.0)
+        inline_legend(&arm_ids, 888.0, 32.0)
     ));
 
     let metrics: Vec<(&str, Box<dyn Fn(&ArmMetrics) -> f64>)> = vec![
@@ -110,7 +108,7 @@ pub fn generate_factual_chart(summary: &CycleSummary, out_path: &Path) -> Result
     ];
 
     let chart_x = 64.0_f64;
-    let chart_y = 104.0_f64;
+    let chart_y = 74.0_f64;
     let chart_w = 824.0_f64;
     let chart_h = 248.0_f64;
 
@@ -174,26 +172,16 @@ pub fn generate_factual_chart(summary: &CycleSummary, out_path: &Path) -> Result
 pub fn generate_judge_chart(summary: &CycleSummary, out_path: &Path) -> Result<()> {
     let n_arms = summary.arms.len().max(1);
     let width = 920_u32;
-    let height = 98 + (n_arms as u32) * 72;
+    let height = 54 + (n_arms as u32) * 72;
     let mut svg = open_svg(width, height);
 
-    let agree_tag = summary
-        .judge_stats
-        .pairwise_winner_agreement
-        .map(|a| format!("{:.0}% agreement", a * 100.0))
-        .unwrap_or_default();
-
     svg.push_str(&format!(
-        r##"<text x="32" y="42" class="t">Blind Judge Evaluation</text>
-<text x="888" y="40" class="ax" text-anchor="end">{}</text>
-<line x1="32" y1="58" x2="888" y2="58" stroke="{BORDER}" stroke-width="1"/>
-<text x="172" y="84" class="l">Score (0–10)</text>
-<text x="642" y="84" class="l">#1 Win Rate (%)</text>
-"##,
-        esc(&agree_tag)
+        r##"<text x="172" y="34" class="l">Score (0–10)</text>
+<text x="642" y="34" class="l">#1 Win Rate (%)</text>
+"##
     ));
 
-    let mut y = 104.0_f64;
+    let mut y = 52.0_f64;
     let score_w = 420.0_f64;
     let win_w = 186.0_f64;
 
@@ -250,14 +238,8 @@ pub fn generate_category_heatmap(summary: &CycleSummary, out_path: &Path) -> Res
     }
     let cat_list: Vec<String> = cats.into_iter().collect();
     let width = 920_u32;
-    let height = 114 + (cat_list.len() as u32) * 44;
+    let height = 68 + (cat_list.len() as u32) * 44;
     let mut svg = open_svg(width, height);
-
-    svg.push_str(&format!(
-        r##"<text x="32" y="42" class="t">Score by Category (0–100)</text>
-<line x1="32" y1="58" x2="888" y2="58" stroke="{BORDER}" stroke-width="1"/>
-"##
-    ));
 
     let start_x = 186.0_f64;
     let col_w = (888.0 - start_x) / summary.arms.len().max(1) as f64;
@@ -265,13 +247,13 @@ pub fn generate_category_heatmap(summary: &CycleSummary, out_path: &Path) -> Res
     for (i, a) in summary.arms.iter().enumerate() {
         let cx = start_x + i as f64 * col_w + col_w / 2.0;
         svg.push_str(&format!(
-            r##"<text x="{cx:.1}" y="86" class="p" text-anchor="middle">{}</text>
+            r##"<text x="{cx:.1}" y="34" class="p" text-anchor="middle">{}</text>
 "##,
             esc(arm_label(&a.arm))
         ));
     }
 
-    let mut hy = 100.0_f64;
+    let mut hy = 48.0_f64;
     for cat in &cat_list {
         let nice_cat = match cat.as_str() {
             "hands_on" => "Hands-on",
@@ -327,20 +309,18 @@ pub fn generate_category_heatmap(summary: &CycleSummary, out_path: &Path) -> Res
 
 pub fn generate_history_chart(history: &[CycleSummary], out_path: &Path) -> Result<()> {
     let width = 920_u32;
-    let height = 360_u32;
+    let height = 326_u32;
     let mut svg = open_svg(width, height);
     let arm_order = ["baseline", "skill-duo", "ytfind-cli"];
 
     svg.push_str(&format!(
-        r##"<text x="32" y="42" class="t">Factual Composite by Cycle</text>
-{}
-<line x1="32" y1="58" x2="888" y2="58" stroke="{BORDER}" stroke-width="1"/>
+        r##"{}
 "##,
-        inline_legend(&arm_order, 888.0, 40.0)
+        inline_legend(&arm_order, 888.0, 32.0)
     ));
 
     let chart_x = 64.0_f64;
-    let chart_y = 96.0_f64;
+    let chart_y = 62.0_f64;
     let chart_w = 812.0_f64;
     let chart_h = 216.0_f64;
 
@@ -415,17 +395,8 @@ pub fn generate_history_chart(history: &[CycleSummary], out_path: &Path) -> Resu
 
 pub fn generate_token_chart(tokens: &[ArmTokenMetrics], out_path: &Path) -> Result<()> {
     let width = 920_u32;
-    let height = 432_u32;
+    let height = 390_u32;
     let mut svg = open_svg(width, height);
-    let arm_ids: Vec<&str> = tokens.iter().map(|t| t.arm.as_str()).collect();
-
-    svg.push_str(&format!(
-        r##"<text x="32" y="42" class="t">Token Usage &amp; Efficiency (per query)</text>
-{}
-<line x1="32" y1="58" x2="888" y2="58" stroke="{BORDER}" stroke-width="1"/>
-"##,
-        inline_legend(&arm_ids, 888.0, 40.0)
-    ));
 
     let panels: Vec<(&str, String, Box<dyn Fn(&ArmTokenMetrics) -> f64>, &str)> = vec![
         ("Total Tokens", "↓".to_string(), Box::new(|t| t.total_tokens / 1000.0), "k"),
@@ -442,7 +413,7 @@ pub fn generate_token_chart(tokens: &[ArmTokenMetrics], out_path: &Path) -> Resu
     let gap_x = 20.0_f64;
     let gap_y = 22.0_f64;
     let origin_x = 32.0_f64;
-    let origin_y = 82.0_f64;
+    let origin_y = 32.0_f64;
 
     for (pi, (title, dir, getter, unit)) in panels.iter().enumerate() {
         let col = pi % cols;
