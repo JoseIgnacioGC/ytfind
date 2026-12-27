@@ -1,0 +1,32 @@
+[
+  {
+    "arm": "websearch",
+    "input_tokens": 67618.3,
+    "cache_read_tokens": 694041.7,
+    "output_tokens": 8920.5,
+    "total_tokens": 770580.5,
+    "latency_s": 311.7,
+    "planner_turns": 16.8,
+    "tool_calls": 48.2
+  },
+  {
+    "arm": "yt-dlp + YTA",
+    "input_tokens": 71505.7,
+    "cache_read_tokens": 528375.3,
+    "output_tokens": 12093.3,
+    "total_tokens": 611974.3,
+    "latency_s": 165.2,
+    "planner_turns": 17.5,
+    "tool_calls": 16.8
+  },
+  {
+    "arm": "ytfind-cli",
+    "input_tokens": 69941.5,
+    "cache_read_tokens": 483802.3,
+    "output_tokens": 8509.5,
+    "total_tokens": 562253.3,
+    "latency_s": 152.7,
+    "planner_turns": 12.3,
+    "tool_calls": 22.2
+  }
+]

@@ -179,3 +179,15 @@ pub struct BlindMapping {
     pub query_id: String,
     pub label_to_arm: BTreeMap<String, String>,
 }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ArmTokenMetrics {
+    pub arm: String,
+    pub input_tokens: f64,
+    pub cache_read_tokens: f64,
+    pub output_tokens: f64,
+    pub total_tokens: f64,
+    pub latency_s: f64,
+    pub planner_turns: f64,
+    pub tool_calls: f64,
+}

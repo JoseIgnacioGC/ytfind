@@ -69,6 +69,8 @@ struct ChartArgs {
     summary_json: PathBuf,
     #[arg(long)]
     out: PathBuf,
+    #[arg(long)]
+    tokens: Option<PathBuf>,
     #[arg(long, default_value_t = false)]
     include_history: bool,
 }
@@ -132,6 +134,17 @@ async fn main() -> Result<ExitCode> {
             charts::generate_factual_chart(&summary, &args.out.join("factual_metrics.svg"))?;
             charts::generate_judge_chart(&summary, &args.out.join("judge_scores.svg"))?;
             charts::generate_category_heatmap(&summary, &args.out.join("category_heatmap.svg"))?;
+            let token_path = args.tokens.or_else(|| {
+                args.summary_json
+                    .parent()
+                    .map(|p| p.join("token_metrics.json"))
+                    .filter(|p| p.exists())
+            });
+            if let Some(tp) = token_path {
+                let traw = fs::read_to_string(&tp)?;
+                let tokens: Vec<models::ArmTokenMetrics> = serde_json::from_str(&traw)?;
+                charts::generate_token_chart(&tokens, &args.out.join("token_usage.svg"))?;
+            }
             if args.include_history {
                 let hist = evaluate::load_history(None)?;
                 if !hist.is_empty() {

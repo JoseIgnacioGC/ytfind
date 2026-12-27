@@ -1,0 +1,22 @@
+[
+  {
+    "arm": "websearch",
+    "input_tokens": 66237.0,
+    "cache_read_tokens": 555571.0,
+    "output_tokens": 8087.0,
+    "total_tokens": 629895.0,
+    "latency_s": 263.8,
+    "planner_turns": 15.0,
+    "tool_calls": 43.2
+  },
+  {
+    "arm": "ytfind-cli",
+    "input_tokens": 67035.0,
+    "cache_read_tokens": 450133.0,
+    "output_tokens": 7792.0,
+    "total_tokens": 524960.0,
+    "latency_s": 158.3,
+    "planner_turns": 12.1,
+    "tool_calls": 21.1
+  }
+]
