@@ -4,7 +4,7 @@ A Rust CLI harness that helps AI agents find better videos on YouTube.
 
 ## About
 
-`ytfind-cli` is a terminal tool built on top of [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) and [`youtube-transcript-api`](https://github.com/jdepoix/youtube-transcript-api). It parses their output into a clean, agent-friendly format so AI agents can search, compare, and verify videos reliably. Both libraries were chosen because they are very actively maintained.
+`ytfind-cli` is a terminal tool and a skill built on top of [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) and [`youtube-transcript-api`](https://github.com/jdepoix/youtube-transcript-api). It parses their output into a clean, agent-friendly format so AI agents can search, compare, and verify videos reliably. Both libraries were chosen because they are very actively maintained.
 
 ## Benchmark
 
