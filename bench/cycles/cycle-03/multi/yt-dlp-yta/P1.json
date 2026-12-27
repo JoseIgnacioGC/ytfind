@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "query_id": "P1",
+  "arm": "skill-duo",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "yLlPiBSP_1U",
+      "url": "https://www.youtube.com/watch?v=yLlPiBSP_1U",
+      "title": "How To Sharpen A Knife In Real Time | Knife Sharpening For Beginners",
+      "channel": "OUTDOORS55",
+      "upload_date": "2024-03-31",
+      "duration_s": 1117,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Real-time walkthrough covering the angle rule, when to change sides, and how to feel for a burr.",
+          "timestamp": null
+        },
+        {
+          "claim": "Includes microscope close-ups of the burr, a burr minimization technique, and stropping to clean up the apex.",
+          "timestamp": null
+        },
+        {
+          "claim": "Addresses common beginner pitfalls such as coarse vs. fine grit selection, steel differences, and why the paper test is misleading (3.13% like ratio across 587K views).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Clearest end-to-end freehand tutorial combining real-time pacing with microscope burr visuals, angle guidance, and practical debunking of common mistakes."
+    },
+    {
+      "rank": 2,
+      "video_id": "xGy4hWO_rTw",
+      "url": "https://www.youtube.com/watch?v=xGy4hWO_rTw",
+      "title": "Super-Simple Whetstone Knife Sharpening Techniques",
+      "channel": "Knifewear",
+      "upload_date": "2023-01-30",
+      "duration_s": 1590,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Structured step-by-step progression covering gear, stone preparation, and how to find your sharpening angle.",
+          "timestamp": null
+        },
+        {
+          "claim": "Demonstrates raising a burr and starting an edge on 220 grit before polishing on 1000 grit.",
+          "timestamp": null
+        },
+        {
+          "claim": "Includes dedicated chapters on flattening the whetstone, removing the burr, and testing the finished kitchen knife.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Ideal dedicated kitchen-knife waterstone guide from a specialty Japanese knife shop, covering the full 220-to-1000 grit workflow plus stone maintenance."
+    },
+    {
+      "rank": 3,
+      "video_id": "30cB6L_6OiY",
+      "url": "https://www.youtube.com/watch?v=30cB6L_6OiY",
+      "title": "8 Common Chisel Sharpening Mistakes To Avoid",
+      "channel": "RobCosman.com",
+      "upload_date": "2023-07-09",
+      "duration_s": 899,
+      "level": "mixed",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Breaks down eight student mistakes including flattening the back, handling narrow chisels, and avoiding edge skewing.",
+          "timestamp": null
+        },
+        {
+          "claim": "Covers correct stone approach, maintaining bevel angles, flattening stones, and final polishing (3.17% like ratio across 103K views).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Best woodworking complement covering hand-sharpening chisels specifically, with focused fixes for bevel-angle drift, skewing, and unflat stones."
+    }
+  ],
+  "notes": ""
+}

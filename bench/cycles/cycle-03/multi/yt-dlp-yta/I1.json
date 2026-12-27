@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "I1",
+  "arm": "skill-duo",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "6uIJdXmB4vE",
+      "url": "https://www.youtube.com/watch?v=6uIJdXmB4vE",
+      "title": "The Last Generation of Mathematicians",
+      "channel": "Curt Jaimungal",
+      "upload_date": "2026-08-10",
+      "duration_s": 5317,
+      "level": "mixed",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Features an 89-minute interview with Fields Medalist Jacob Tsimerman conducted ten days after his Fields Medal win as he temporarily leaves academia for OpenAI's AI safety team.",
+          "timestamp": null
+        },
+        {
+          "claim": "Chapters explore epistemic black boxes, rigor outgrowing intuition, cognitive mechanics of understanding, and whether a proof still counts if no human can understand it.",
+          "timestamp": null
+        },
+        {
+          "claim": "Covers the ethics of elite access to frontier models and advice for young mathematicians (1.31% like ratio across 518K views).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Most thoughtful philosophical and personal long-form interview with a newly minted Fields Medalist directly confronting how automated reasoning reshapes mathematical understanding."
+    },
+    {
+      "rank": 2,
+      "video_id": "ZAzWPE9CItg",
+      "url": "https://www.youtube.com/watch?v=ZAzWPE9CItg",
+      "title": "AI Crisis in Math: Navier-Stokes, Riemann Hypothesis & Complexity Theory | Lex Fridman Podcast #503",
+      "channel": "Lex Fridman",
+      "upload_date": "2026-10-26",
+      "duration_s": 12867,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Three-and-a-half-hour roundtable featuring Ankur Moitra (MIT/IAS), Steven Brunton (UW), and Alex Kontorovich (Rutgers).",
+          "timestamp": null
+        },
+        {
+          "claim": "Chapters examine the crisis moment in mathematics, whether AI can create new math, and AI advances on the Riemann hypothesis, Navier-Stokes, and the Unique Games Conjecture.",
+          "timestamp": null
+        },
+        {
+          "claim": "Description highlights Alex Kontorovich's focus on Lean and machine-checked proofs alongside complexity theory and fluid dynamics.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Broadest multi-perspective podcast bringing together number theory, fluid dynamics, and theoretical computer science experts on AI-assisted discovery and Lean verification."
+    },
+    {
+      "rank": 3,
+      "video_id": "EYrlyxuyFbs",
+      "url": "https://www.youtube.com/watch?v=EYrlyxuyFbs",
+      "title": "What Really Happened When AI Solved a Million-Dollar Math Problem",
+      "channel": "New Scientist",
+      "upload_date": "2026-10-28",
+      "duration_s": 2456,
+      "level": "beginner",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Forty-one-minute interview with Fields Medalist Terence Tao diagnosing the state of modern mathematics amid growing automation.",
+          "timestamp": null
+        },
+        {
+          "claim": "Chapters cover the impact of AI on mathematics, Navier-Stokes AI-generated proofs, mathematical models vs. reality, and the power of abstraction.",
+          "timestamp": null
+        },
+        {
+          "claim": "Discusses the three stages of learning mathematics and how technology shapes intuition versus pen-and-paper abstraction.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Most accessible entry point from a leading voice in mathematics, connecting automated proof generation to how humans learn, abstract, and build intuition."
+    }
+  ],
+  "notes": ""
+}

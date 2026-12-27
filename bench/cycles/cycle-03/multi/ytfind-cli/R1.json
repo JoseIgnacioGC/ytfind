@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "query_id": "R1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "YsOF-D5Lyvw",
+      "url": "https://www.youtube.com/watch?v=YsOF-D5Lyvw",
+      "title": "Fusion reactors now work, but how close are they to rollout?",
+      "channel": "Interesting Engineering",
+      "upload_date": "2026-04-25",
+      "duration_s": 762,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers engineering challenges, tokamak history, high-temperature magnets, and AI in plasma control (from chapter metadata).",
+          "timestamp": null
+        },
+        {
+          "claim": "Walks through the shift to private investment and the pathway from constructing SPARC to ARC (from chapter metadata).",
+          "timestamp": null
+        },
+        {
+          "claim": "Metadata reports 96.4% approval ratio, 990,577 views, and 0% sponsored segments (quality score 94.7).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Recent 2026 explainer directly addressing fusion reactor progress, high-temperature magnets, plasma control, and remaining rollout challenges via SPARC and ARC."
+    },
+    {
+      "rank": 2,
+      "video_id": "QVw5TKUil3o",
+      "url": "https://www.youtube.com/watch?v=QVw5TKUil3o",
+      "title": "Things Aren’t Looking Good For Nuclear Fusion",
+      "channel": "Sabine Hossenfelder",
+      "upload_date": "2026-06-20",
+      "duration_s": 448,
+      "level": "intermediate",
+      "style": "review",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Reviews the current state of fusion, fusion industry setbacks, geographic patterns, and economic outlook (from chapter metadata).",
+          "timestamp": null
+        },
+        {
+          "claim": "Metadata reports 98.8% approval ratio across 371,033 views (quality score 93.9; 17.3% sponsor segment).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Physics-grounded critical perspective from June 2026 examining recent setbacks, geographic trends, and economic bottlenecks facing fusion energy."
+    },
+    {
+      "rank": 3,
+      "video_id": "wwB4hB9QJX8",
+      "url": "https://www.youtube.com/watch?v=wwB4hB9QJX8",
+      "title": "This $15 Billion Nuclear Fusion Machine Can’t Work, Physicists Say",
+      "channel": "Sabine Hossenfelder",
+      "upload_date": "2026-09-30",
+      "duration_s": 424,
+      "level": "intermediate",
+      "style": "review",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Examines the state of fusion, investment and valuation, physicist criticism of Helion, and broader fusion progress (from chapter metadata).",
+          "timestamp": null
+        },
+        {
+          "claim": "Metadata reports 98.3% approval ratio across 736,765 views (quality score 93.8; 17.7% sponsor segment).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Very recent September 2026 critique highlighting technical and engineering skepticism from physicists alongside private-sector fusion funding."
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "query_id": "M1",
+  "arm": "skill-duo",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "pgSd0ZHg_sw",
+      "url": "https://www.youtube.com/watch?v=pgSd0ZHg_sw",
+      "title": "La GESTION de MEMORIA en Linux y sus secretos",
+      "channel": "Zero ",
+      "upload_date": "2025-07-09",
+      "duration_s": 1160,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Chapters cover logical vs physical addresses, page tables, Page Table Entries (PTE), MMU, and TLB translation.",
+          "timestamp": null
+        },
+        {
+          "claim": "Includes dedicated chapters on multilevel paging, swapping, thrashing, virtual memory, and the OOM Killer.",
+          "timestamp": null
+        },
+        {
+          "claim": "Concludes with Linux monitoring tests after walking through memory exhaustion handling.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Most complete Spanish deep dive specifically on Linux virtual memory and paging under the hood, with strong engagement (5.11% like/view ratio, 136 likes on 2,661 views), 15 structured chapters spanning PTE/MMU/TLB to OOM Killer, and a 2025 upload. Transcript could not be fetched due to YouTube HTTP 429/IP block."
+    },
+    {
+      "rank": 2,
+      "video_id": "I_1I4PFMxmY",
+      "url": "https://www.youtube.com/watch?v=I_1I4PFMxmY",
+      "title": "¿Cómo funciona la RAM en Linux?",
+      "channel": "ItsZariep",
+      "upload_date": "2024-07-07",
+      "duration_s": 480,
+      "level": "intermediate",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Chapters cover virtual and physical memory management in Linux, support management, and optimization mechanisms.",
+          "timestamp": null
+        },
+        {
+          "claim": "Includes a dedicated chapter on memory allocation inside the Linux kernel.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Concise 8-minute Spanish explanation focused on how Linux administers RAM, earning the highest engagement ratio among top candidates (6.21%, 577 likes on 9,294 views), with manual Spanish subtitles available and clear chapters covering virtual/physical memory and kernel allocation. Transcript fetch was blocked by YouTube HTTP 429."
+    },
+    {
+      "rank": 3,
+      "video_id": "SJ4SnE9Mc58",
+      "url": "https://www.youtube.com/watch?v=SJ4SnE9Mc58",
+      "title": "PLANIFICACIÓN DE PROCESOS DE LA CPU | FIFO | FCFS | SJF | PRIORIDADES | ROUND ROBIN | SRTF | SO",
+      "channel": "Federico Nicolás Escudero",
+      "upload_date": "2023-09-10",
+      "duration_s": 1454,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Explains how the operating system runs CPU scheduling algorithms for short-term queue process assignment.",
+          "timestamp": null
+        },
+        {
+          "claim": "Covers FIFO/FCFS, SJF, priority scheduling, Round Robin, and SRTF in a 24-minute lecture.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Most-watched Spanish lecture on OS CPU scheduling from a CS professor (75,074 views, 1,548 likes, 2.06% ratio), adding topic and channel diversity alongside the two Linux memory picks with thorough 24-minute coverage of FCFS, SJF, priority, Round Robin, and SRTF. Transcript fetch was blocked by YouTube HTTP 429."
+    }
+  ],
+  "notes": "YouTube timedtext returned HTTP 429 / IP block for both youtube-transcript-api and yt-dlp subtitle downloads, so verified_via_transcript is false for all 3 picks; claims rely on exact yt-dlp metadata, chapters, and descriptions."
+}

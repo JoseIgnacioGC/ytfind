@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="332" viewBox="0 0 920 332">
+<style>
+  .t { font-family: 'Inter','Geist','Segoe UI',system-ui,sans-serif; fill: #f4f4f5; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+  .p { font-family: 'Inter','Geist','Segoe UI',system-ui,sans-serif; fill: #f4f4f5; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; }
+  .l { font-family: 'Inter','Geist','Segoe UI',system-ui,sans-serif; fill: #8a8d98; font-size: 11.5px; font-weight: 500; }
+  .lbl { font-family: 'Inter','Geist','Segoe UI',system-ui,sans-serif; fill: #f4f4f5; font-size: 11.5px; font-weight: 500; }
+  .leg { font-family: 'Inter','Geist','Segoe UI',system-ui,sans-serif; fill: #f4f4f5; font-size: 11.5px; font-weight: 500; }
+  .n { font-family: 'JetBrains Mono','Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace; fill: #f4f4f5; font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .ax { font-family: 'JetBrains Mono','Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace; fill: #8a8d98; font-size: 10px; font-variant-numeric: tabular-nums; }
+</style>
+<rect width="920" height="332" fill="#0a0a0c" stroke="#23252e" stroke-width="1"/>
+<text x="303.0" y="34" class="p" text-anchor="middle">websearch</text>
+<text x="537.0" y="34" class="p" text-anchor="middle">yt-dlp + YTA</text>
+<text x="771.0" y="34" class="p" text-anchor="middle">ytfind-cli</text>
+<text x="32" y="70.0" class="lbl">Consumer</text>
+<rect x="191.0" y="48.0" width="224.0" height="34" rx="2" fill="#262218" stroke="#b09663" stroke-width="1"/>
+<text x="303.0" y="69.0" class="n" font-weight="600" fill="#f4f4f5" text-anchor="middle">79.7</text>
+<rect x="425.0" y="48.0" width="224.0" height="34" rx="2" fill="#262218" stroke="#3b3424" stroke-width="1"/>
+<text x="537.0" y="69.0" class="n" font-weight="500" fill="#f4f4f5" text-anchor="middle">79.6</text>
+<rect x="659.0" y="48.0" width="224.0" height="34" rx="2" fill="#262218" stroke="#3b3424" stroke-width="1"/>
+<text x="771.0" y="69.0" class="n" font-weight="500" fill="#f4f4f5" text-anchor="middle">79.6</text>
+<text x="32" y="114.0" class="lbl">Hands-on</text>
+<rect x="191.0" y="92.0" width="224.0" height="34" rx="2" fill="#262218" stroke="#3b3424" stroke-width="1"/>
+<text x="303.0" y="113.0" class="n" font-weight="500" fill="#f4f4f5" text-anchor="middle">79.2</text>
+<rect x="425.0" y="92.0" width="224.0" height="34" rx="2" fill="#133827" stroke="#3dd68c" stroke-width="1"/>
+<text x="537.0" y="113.0" class="n" font-weight="600" fill="#f4f4f5" text-anchor="middle">99.5</text>
+<rect x="659.0" y="92.0" width="224.0" height="34" rx="2" fill="#262218" stroke="#3b3424" stroke-width="1"/>
+<text x="771.0" y="113.0" class="n" font-weight="500" fill="#f4f4f5" text-anchor="middle">79.6</text>
+<text x="32" y="158.0" class="lbl">Interviews</text>
+<rect x="191.0" y="136.0" width="224.0" height="34" rx="2" fill="#262218" stroke="#3b3424" stroke-width="1"/>
+<text x="303.0" y="157.0" class="n" font-weight="500" fill="#f4f4f5" text-anchor="middle">79.6</text>
+<rect x="425.0" y="136.0" width="224.0" height="34" rx="2" fill="#262218" stroke="#b09663" stroke-width="1"/>
+<text x="537.0" y="157.0" class="n" font-weight="600" fill="#f4f4f5" text-anchor="middle">79.6</text>
+<rect x="659.0" y="136.0" width="224.0" height="34" rx="2" fill="#262218" stroke="#3b3424" stroke-width="1"/>
+<text x="771.0" y="157.0" class="n" font-weight="500" fill="#f4f4f5" text-anchor="middle">79.4</text>
+<text x="32" y="202.0" class="lbl">Multilingual</text>
+<rect x="191.0" y="180.0" width="224.0" height="34" rx="2" fill="#2a191b" stroke="#23252e" stroke-width="1"/>
+<text x="303.0" y="201.0" class="n" font-weight="500" fill="#e4b4b8" text-anchor="middle">66.9</text>
+<rect x="425.0" y="180.0" width="224.0" height="34" rx="2" fill="#262218" stroke="#b09663" stroke-width="1"/>
+<text x="537.0" y="201.0" class="n" font-weight="600" fill="#f4f4f5" text-anchor="middle">79.8</text>
+<rect x="659.0" y="180.0" width="224.0" height="34" rx="2" fill="#262218" stroke="#3b3424" stroke-width="1"/>
+<text x="771.0" y="201.0" class="n" font-weight="500" fill="#f4f4f5" text-anchor="middle">79.2</text>
+<text x="32" y="246.0" class="lbl">Recent</text>
+<rect x="191.0" y="224.0" width="224.0" height="34" rx="2" fill="#262218" stroke="#3b3424" stroke-width="1"/>
+<text x="303.0" y="245.0" class="n" font-weight="500" fill="#f4f4f5" text-anchor="middle">79.3</text>
+<rect x="425.0" y="224.0" width="224.0" height="34" rx="2" fill="#133827" stroke="#3dd68c" stroke-width="1"/>
+<text x="537.0" y="245.0" class="n" font-weight="600" fill="#f4f4f5" text-anchor="middle">99.7</text>
+<rect x="659.0" y="224.0" width="224.0" height="34" rx="2" fill="#262218" stroke="#3b3424" stroke-width="1"/>
+<text x="771.0" y="245.0" class="n" font-weight="500" fill="#f4f4f5" text-anchor="middle">79.4</text>
+<text x="32" y="290.0" class="lbl">Timeless</text>
+<rect x="191.0" y="268.0" width="224.0" height="34" rx="2" fill="#262218" stroke="#3b3424" stroke-width="1"/>
+<text x="303.0" y="289.0" class="n" font-weight="500" fill="#f4f4f5" text-anchor="middle">78.9</text>
+<rect x="425.0" y="268.0" width="224.0" height="34" rx="2" fill="#262218" stroke="#b09663" stroke-width="1"/>
+<text x="537.0" y="289.0" class="n" font-weight="600" fill="#f4f4f5" text-anchor="middle">79.5</text>
+<rect x="659.0" y="268.0" width="224.0" height="34" rx="2" fill="#262218" stroke="#3b3424" stroke-width="1"/>
+<text x="771.0" y="289.0" class="n" font-weight="500" fill="#f4f4f5" text-anchor="middle">79.4</text>
+</svg>

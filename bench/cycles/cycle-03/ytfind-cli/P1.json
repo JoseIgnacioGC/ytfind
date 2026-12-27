@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "query_id": "P1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "xGy4hWO_rTw",
+      "url": "https://www.youtube.com/watch?v=xGy4hWO_rTw",
+      "title": "Super-Simple Whetstone Knife Sharpening Techniques",
+      "channel": "Knifewear",
+      "upload_date": "2023-01-30",
+      "duration_s": 1590,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Step-by-step hands-on walkthrough of kitchen knife sharpening covering gear setup, finding and maintaining the sharpening angle, and raising a burr on a coarse stone.",
+          "timestamp": null
+        },
+        {
+          "claim": "Also covers flattening the whetstone, polishing the edge on a finer 1000-grit stone, removing the burr, and testing blade sharpness.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Best single end-to-end beginner whetstone tutorial (26m 30s, 2.37M views), walking through every stage from angle setup and burr formation to stone maintenance and deburring."
+    },
+    {
+      "rank": 2,
+      "video_id": "tahaaHxhbsA",
+      "url": "https://www.youtube.com/watch?v=tahaaHxhbsA",
+      "title": "Whetstone Sharpening Mistakes that Most Beginners Make",
+      "channel": "Ethan Chlebowski",
+      "upload_date": "2020-05-20",
+      "duration_s": 505,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Chapters cover maintaining the correct sharpening angle and applying proper pressure on the whetstone.",
+          "timestamp": null
+        },
+        {
+          "claim": "Addresses selecting the right stone grit and avoiding early stone swaps before an edge is properly formed.",
+          "timestamp": null
+        },
+        {
+          "claim": "Strong community validation from ytfind-cli: 11.4M views, 97.4% approval ratio, 89.4 quality score, 0% sponsor ratio.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Directly targets the common mistakes requirement in a concise 8m 25s guide with 97.4% approval, focusing on angle consistency, pressure control, and grit progression."
+    },
+    {
+      "rank": 3,
+      "video_id": "uwlWVmUEsH8",
+      "url": "https://www.youtube.com/watch?v=uwlWVmUEsH8",
+      "title": "4 Knife Sharpening Tips YOU MUST KNOW For Hair Whittling Edges",
+      "channel": "OUTDOORS55",
+      "upload_date": "2025-04-06",
+      "duration_s": 881,
+      "level": "mixed",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Chapters cover grit choice and 'stone timidness' plus microscope footage demonstrating why removing the burr is essential.",
+          "timestamp": null
+        },
+        {
+          "claim": "Covers stropping pressure mistakes and blade geometry factors that affect final edge sharpness.",
+          "timestamp": null
+        },
+        {
+          "claim": "Verified via ytfind-cli metadata: 791K views, 99.0% approval ratio, 89.6 quality score, 0% sponsor ratio.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Complements the beginner guides with microscope-backed detail on burr removal, stone grit confidence, and stropping mistakes (14m 41s, 99% approval)."
+    }
+  ],
+  "notes": "ytfind-cli research returned status=partial due to YOUTUBE_RATE_LIMITED (HTTP 429) on transcript fetches; no transcript timestamps claimed. Video metadata from ytfind-cli output; xGy4hWO_rTw upload date and chapter topics supplemented via web search."
+}

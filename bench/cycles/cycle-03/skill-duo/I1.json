@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "I1",
+  "arm": "skill-duo",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "Q8Fkpi18QXU",
+      "url": "https://www.youtube.com/watch?v=Q8Fkpi18QXU",
+      "title": "Terence Tao – How the world’s top mathematician uses AI",
+      "channel": "Dwarkesh Patel",
+      "upload_date": "2026-03-20",
+      "duration_s": 5024,
+      "level": "mixed",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Description contrasts tight RL verification loops with scientific discovery, citing how Kepler and Copernicus faced decades-long epistemic verification loops.",
+          "timestamp": null
+        },
+        {
+          "claim": "Chapters cover the deductive overhang, selection bias in reported AI discoveries, and how AI makes papers richer and broader rather than deeper.",
+          "timestamp": null
+        },
+        {
+          "claim": "Later chapters examine whether humans can extract understanding from AI-solved problems, semi-formal scientific languages, and human-AI hybrids in math.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "83-minute conversation with Fields Medalist Terence Tao (531K views, 1.85% like ratio) exploring verification loops, AI-generated proofs, and human-AI collaboration in mathematical discovery."
+    },
+    {
+      "rank": 2,
+      "video_id": "KzdYKeAqWhY",
+      "url": "https://www.youtube.com/watch?v=KzdYKeAqWhY",
+      "title": "Creator of Lean: Handwritten Math Will Change Dramatically | Leonardo de Moura",
+      "channel": "Ryan Peterman",
+      "upload_date": "2026-08-10",
+      "duration_s": 4087,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Description introduces Leonardo de Moura, creator of Lean and the Z3 theorem prover, discussing why LLMs combined with Lean reshape software and mathematics.",
+          "timestamp": null
+        },
+        {
+          "claim": "Chapters cover how formal verification works, proof assistants versus programming languages, and how Lean has assisted in mathematical breakthroughs.",
+          "timestamp": null
+        },
+        {
+          "claim": "Additional chapters discuss how Lean will impact handwritten math, the Z3 theorem prover project, Lean versus competitors, and the future of Lean.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "68-minute interview with Lean and Z3 creator Leonardo de Moura (58K views, 1.75% like ratio), giving a rigorous tool-builder perspective on formal verification and automated proof assistants."
+    },
+    {
+      "rank": 3,
+      "video_id": "omuJpoV-Ko4",
+      "url": "https://www.youtube.com/watch?v=omuJpoV-Ko4",
+      "title": "The Strip Mining of Mathematical Proofs (with Hugo Duminil-Copin) - Numberphile Podcast",
+      "channel": "Numberphile2",
+      "upload_date": "2026-10-14",
+      "duration_s": 2012,
+      "level": "mixed",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Description notes Fields Medalist Hugo Duminil-Copin reacting to 16 proofs among hundreds recently published by OpenAI and asking what comes next for mathematics.",
+          "timestamp": null
+        },
+        {
+          "claim": "Chapters cover mathematics as a human endeavor, a critique of AI in mathematics, and human understanding versus computation.",
+          "timestamp": null
+        },
+        {
+          "claim": "Remaining chapters address the future of math careers, creativity and serendipity, personal research and AI use, and the value of mathematical outreach.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "33-minute Numberphile Podcast episode featuring Fields Medalist Hugo Duminil-Copin (105K views, 1.68% like ratio), adding a candid human-centered critique of automated proof generation."
+    }
+  ],
+  "notes": "YouTube timedtext returned HTTP 429/IpBlocked via youtube-transcript-api and yt-dlp; evidence is grounded strictly in fetched chapter titles and descriptions (verified_via_transcript=false)."
+}

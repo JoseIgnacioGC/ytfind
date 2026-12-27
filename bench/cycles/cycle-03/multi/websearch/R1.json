@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "query_id": "R1",
+  "arm": "baseline",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "kPzJQa9PoXM",
+      "url": "https://www.youtube.com/watch?v=kPzJQa9PoXM",
+      "title": "The State of Fusion Energy w/ Gerrit Bruhaug",
+      "channel": "Decouple Media",
+      "upload_date": "2026-08-13",
+      "duration_s": 5065,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers the gap between scientific gain (Q) from facilities like NIF and engineering net electrical gain (Q_eng) after accounting for parasitic plant loads.",
+          "timestamp": null
+        },
+        {
+          "claim": "Examines tritium breeding, fuel supply, and regulatory limits on on-site tritium inventory as core commercial engineering constraints.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Recent August 2026 long-form technical interview focused directly on the current state of fusion and the practical engineering bottlenecks between physics milestones and grid power."
+    },
+    {
+      "rank": 2,
+      "video_id": "Xx0EJquPM_4",
+      "url": "https://www.youtube.com/watch?v=Xx0EJquPM_4",
+      "title": "Industrial Fusion Demonstrator Roadmap",
+      "channel": "Falling Walls Foundation",
+      "upload_date": "2026-12-09",
+      "duration_s": 3016,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Falling Walls Science Summit 2026 session examining how fusion is shifting from basic plasma physics milestones to systems engineering, material limits, and scaling.",
+          "timestamp": null
+        },
+        {
+          "claim": "Addresses industrial demonstrator requirements including sustaining self-heating plasma beyond brief breakeven and scaling plant engineering.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Very recent December 2026 summit panel with well-sourced institutional context centered on industrial fusion demonstrators and remaining engineering hurdles."
+    },
+    {
+      "rank": 3,
+      "video_id": "jI5K7PCiW3Y",
+      "url": "https://www.youtube.com/watch?v=jI5K7PCiW3Y",
+      "title": "The latest developments in fusion energy - with the UKAEA",
+      "channel": "The Royal Institution",
+      "upload_date": "2024-04-16",
+      "duration_s": 3523,
+      "level": "mixed",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Features UK Atomic Energy Authority experts presenting fusion progress and engineering challenges around first walls, divertors, and breeding blankets.",
+          "timestamp": null
+        },
+        {
+          "claim": "Discusses neutron damage to structural materials, tritium breeding and containment, heat extraction, and superconducting magnet engineering constraints.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Authoritative institutional lecture hosted by The Royal Institution in partnership with the UKAEA, systematically laying out material, fuel-cycle, and magnet bottlenecks."
+    }
+  ],
+  "notes": ""
+}

@@ -16,7 +16,7 @@ Three approaches tested on the same model across six different searches covering
 
 ### Token Usage & Efficiency
 
-![Token Usage & Efficiency](bench/charts/cycle-02/token_usage.svg)
+![Token Usage & Efficiency](bench/charts/cycle-03/token_usage.svg)
 
 ### Accuracy Checks
 

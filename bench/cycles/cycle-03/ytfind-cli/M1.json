@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "M1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "pgSd0ZHg_sw",
+      "url": "https://www.youtube.com/watch?v=pgSd0ZHg_sw",
+      "title": "La GESTION de MEMORIA en Linux y sus secretos",
+      "channel": "Zero",
+      "upload_date": "2025-07-09",
+      "duration_s": 1160,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers Linux memory management end-to-end across chapters including logical vs. physical addresses, page tables, and Page Table Entries (PTE).",
+          "timestamp": null
+        },
+        {
+          "claim": "Explains hardware-assisted translation using the MMU (Memory Management Unit), TLB (Translation Lookaside Buffer), and the address translation process.",
+          "timestamp": null
+        },
+        {
+          "claim": "Highest-rated finalist from ytfind-cli (quality_score 85.5, approval_ratio 0.986, sponsor_ratio 0.0, 19m20s runtime).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Most thorough Linux-specific deep dive found in Spanish (19m20s), covering logical/physical addressing, PTEs, MMU, TLB, and full translation flow with a 98.6% approval ratio and zero sponsor segments."
+    },
+    {
+      "rank": 2,
+      "video_id": "MRDfEpIbFKs",
+      "url": "https://www.youtube.com/watch?v=MRDfEpIbFKs",
+      "title": "Unidad 8 – Memoria Virtual | Paginación, Segmentación y Reemplazo de Páginas explicado fácil",
+      "channel": "Genaro Bottarlini",
+      "upload_date": "2025-10-21",
+      "duration_s": 398,
+      "level": "beginner",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers virtual memory fundamentals based on Stallings and Tanenbaum, including two-level paging, inverted page tables, and TLB acceleration.",
+          "timestamp": null
+        },
+        {
+          "claim": "Summarizes page faults, thrashing, and page replacement algorithms (FIFO, LRU, Optimal, Clock, Enhanced Clock, and buffering).",
+          "timestamp": null
+        },
+        {
+          "claim": "Strong community signal in ytfind-cli (quality_score 75.6, approval_ratio 0.979, sponsor_ratio 0.0, 2,777 views).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Concise conceptual overview of OS virtual memory theory (Stallings/Tanenbaum), ideal as a quick primer or companion covering page faults, thrashing, and replacement policies in under 7 minutes."
+    },
+    {
+      "rank": 3,
+      "video_id": "trgih9B0JAk",
+      "url": "https://www.youtube.com/watch?v=trgih9B0JAk",
+      "title": "Arquitectura de Computadores II - Memoria virtual",
+      "channel": "universidadurjc",
+      "upload_date": "2016-03-08",
+      "duration_s": 314,
+      "level": "intermediate",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "University lecture by Prof. Óscar Robles for the Master Online en Informática Aplicada at Universidad Rey Juan Carlos (URJC).",
+          "timestamp": null
+        },
+        {
+          "claim": "Explains the memory hierarchy and how the operating system and hardware coordinate virtual memory paging and virtual-to-physical address translation.",
+          "timestamp": null
+        },
+        {
+          "claim": "Enriched evergreen alternate with strong reach (38,401 views, approval_ratio 0.915, quality_score 71.7, sponsor_ratio 0.0).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Authoritative university lecture selected from enriched alternates for channel diversity over a duplicate Genaro Bottarlini upload, explaining hardware/OS virtual memory coordination with 38k views."
+    }
+  ],
+  "notes": "ytfind-cli returned partial results (YOUTUBE_RATE_LIMITED on transcript fetches for all finalists), so verified_via_transcript is false and timestamps are null. No retry loop was run. Zero trailing space trimmed on channel."
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "query_id": "I1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "ZAzWPE9CItg",
+      "url": "https://www.youtube.com/watch?v=ZAzWPE9CItg",
+      "title": "AI Crisis in Math: Navier-Stokes, Riemann Hypothesis & Complexity Theory | Lex Fridman Podcast #503",
+      "channel": "Lex Fridman",
+      "upload_date": "2026-10-26",
+      "duration_s": 12867,
+      "level": "mixed",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Features a panel of three respected researchers: MIT's Ankur Moitra (complexity theory), UW's Steven Brunton (fluid dynamics/Navier-Stokes), and Rutgers's Alex Kontorovich (number theory and Lean formal proofs).",
+          "timestamp": null
+        },
+        {
+          "claim": "Examines AI-driven breakthroughs on major mathematical problems including Navier-Stokes, a quasi-Riemann hypothesis, and the Unique Games Conjecture, plus how formal verification reshapes academic publishing and theorem proving.",
+          "timestamp": null
+        },
+        {
+          "claim": "Debates convex-hull versus semigroup framing of AI mathematical reasoning and what remains for human mathematicians in theory-building, conceptual framing, and asking generative questions.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "A 3h34m roundtable podcast (2.0M views, 96.8% approval, 0.3% sponsor ratio) directly uniting mathematicians and scientists on how automation and formal proof assistants are transforming discovery."
+    },
+    {
+      "rank": 2,
+      "video_id": "EYrlyxuyFbs",
+      "url": "https://www.youtube.com/watch?v=EYrlyxuyFbs",
+      "title": "What Really Happened When AI Solved a Million-Dollar Math Problem",
+      "channel": "New Scientist",
+      "upload_date": "2026-10-28",
+      "duration_s": 2456,
+      "level": "mixed",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers the impact of AI on mathematics and AI-generated proofs for the Navier-Stokes problem, per video chapters returned by ytfind-cli.",
+          "timestamp": null
+        },
+        {
+          "claim": "Explores mathematical models versus real-world reality, the value of abstraction, and how technology shapes mathematical intuition (with commentary from top mathematicians including Terence Tao).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Top-ranked finalist by ytfind-cli (quality score 90.3, 597K views, 96.4% approval) offering an accessible 41-minute science interview on AI-generated proofs and mathematical intuition."
+    },
+    {
+      "rank": 3,
+      "video_id": "abYcV5LHMG4",
+      "url": "https://www.youtube.com/watch?v=abYcV5LHMG4",
+      "title": "Scaling Past Informal AI - Carina Hong, Axiom Math",
+      "channel": "Latent Space",
+      "upload_date": "2026-06-03",
+      "duration_s": 5584,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Deep-dive podcast interview on verified AI using Lean formal verification, RL, and Putnam exam problem-solving, per chapters and Latent Space episode coverage.",
+          "timestamp": null
+        },
+        {
+          "claim": "Dedicated chapter on 'Mathematical Discovery — Before the Conjecture', alongside Rice's Theorem, incompleteness, and proof-tree scaling limits.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "A 93-minute podcast interview (quality score 89.4, 98.0% approval) unpacking how Lean-based automated reasoning and formal verification change mathematical discovery before and beyond proof search."
+    }
+  ],
+  "notes": "Transcripts unavailable due to YOUTUBE_RATE_LIMITED from ytfind-cli (no retry loop run); metadata/chapters come from ytfind-cli research and guest/topic context was verified via web search. Ken Ono's Harvard CMSA talk (I8RqoOT2R0c, 69m, 98.3% approval) is also a strong lecture alternate."
+}

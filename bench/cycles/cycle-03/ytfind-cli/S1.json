@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "query_id": "S1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "IajYOcmDgS0",
+      "url": "https://www.youtube.com/watch?v=IajYOcmDgS0",
+      "title": "What We Got Wrong About the Stanford Prison Experiment",
+      "channel": "Behavioral Grooves",
+      "upload_date": "2026-09-28",
+      "duration_s": 2653,
+      "level": "intermediate",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Features science historians Thibault Le Texier and Gina Perry examining archival evidence behind the Stanford prison experiment and Robbers Cave.",
+          "timestamp": null
+        },
+        {
+          "claim": "Includes a dedicated section asking whether the student guards were actively coached to be cruel rather than acting out natural situational roles.",
+          "timestamp": null
+        },
+        {
+          "claim": "Connects the Stanford prison experiment to broader methodological lessons about researcher bias and sensational narratives in behavioral science.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Best rigorous, modern pick: a 44-minute interview with archival researchers Thibault Le Texier and Gina Perry directly examining guard coaching, leadership framing, and flawed storytelling in classic psychology (100% RYD approval). Transcript unverified due to YouTube rate limit."
+    },
+    {
+      "rank": 2,
+      "video_id": "CElJEVMrnto",
+      "url": "https://www.youtube.com/watch?v=CElJEVMrnto",
+      "title": "The Stanford Prison Experiment *DEBUNKED*",
+      "channel": "NeuroEverything",
+      "upload_date": "2020-10-02",
+      "duration_s": 573,
+      "level": "beginner",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Critiques biased recruitment, noting the newspaper ad mentioning a study of prison life attracted volunteers higher in aggressiveness and authoritarianism.",
+          "timestamp": null
+        },
+        {
+          "claim": "Examines demand characteristics and active interference, including evidence that researchers coached or nudged guards on how to behave.",
+          "timestamp": null
+        },
+        {
+          "claim": "Frames the 1971 study as an example of poor scientific rigor rather than a reliable demonstration of human nature (93.8% RYD approval).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Strong concise alternative (9m33s) focused strictly on debunking Zimbardo's methodology—recruitment bias, researcher nudging, and lack of rigor—rather than repeating the textbook narrative. Transcript unverified due to YouTube rate limit."
+    },
+    {
+      "rank": 3,
+      "video_id": "oeLXRp8w3uQ",
+      "url": "https://www.youtube.com/watch?v=oeLXRp8w3uQ",
+      "title": "Stanford Prison Experiment (The Dark Side of Psychology)",
+      "channel": "Bear it in MIND",
+      "upload_date": "2025-09-03",
+      "duration_s": 620,
+      "level": "beginner",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Pairs a structured walkthrough of the 1971 procedure, roles, and results with three dedicated evaluation sections examining the study's validity and ethical issues.",
+          "timestamp": null
+        },
+        {
+          "claim": "Covers conformity to social roles alongside critical evaluations suited for students reviewing psychology's methodological debates (2025 upload, 97.2% RYD approval).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Recent (2025) concise overview (10m20s) that pairs the classic procedure with three explicit evaluation sections on validity and ethics; more textbook-structured than picks 1 and 2, so best as a structured primer. Transcript unverified due to YouTube rate limit."
+    }
+  ],
+  "notes": "Single ytfind-cli research call returned metadata and chapters for finalists/alternates but hit YOUTUBE_RATE_LIMITED (HTTP 429) on transcripts; no retries made. Web search corroborated content, so verified_via_transcript is false and all timestamps are null."
+}

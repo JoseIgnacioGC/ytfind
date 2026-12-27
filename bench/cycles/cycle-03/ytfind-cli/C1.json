@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "query_id": "C1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "LFO6BsO8Yhg",
+      "url": "https://www.youtube.com/watch?v=LFO6BsO8Yhg",
+      "title": "Sennheiser ACCENTUM Wireless Review in FIVE MINUTES - Best budget ANC!",
+      "channel": "SoundGuys",
+      "upload_date": "2023-10-14",
+      "duration_s": 316,
+      "level": "mixed",
+      "style": "review",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Dedicated chapters cover 'Sound quality and lab measurements', 'Noise canceling performance and lab measurements', and 'Microphone quality and lab measurements'.",
+          "timestamp": null
+        },
+        {
+          "claim": "Strong community signal in ytfind-cli metadata: 98.9% approval ratio across 169,423 views, 0.0% SponsorBlock sponsor ratio, and 90.0 quality score.",
+          "timestamp": null
+        },
+        {
+          "claim": "Includes a direct comparison chapter: 'Sennhesier ACCENTUM Wireless vs. Bose QuietComfort Headphones' (transcript unavailable due to YouTube 429 rate limit).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Best match for a measurement-driven ANC review: three explicit lab-measurement chapters (sound, ANC, mic), 98.9% approval, 0.0% flagged sponsor segments, and a concise 5:16 runtime."
+    },
+    {
+      "rank": 2,
+      "video_id": "fQoUA03PqZ8",
+      "url": "https://www.youtube.com/watch?v=fQoUA03PqZ8",
+      "title": "FiiO EH13 Review - The best bad headphone.",
+      "channel": "The Headphone Show",
+      "upload_date": "2026-11-22",
+      "duration_s": 903,
+      "level": "intermediate",
+      "style": "review",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Explicit chapter breakdown includes 'Sound', 'On-head measurements', 'Using EQ', and 'Why products like this matter', indicating measurement-backed critique.",
+          "timestamp": null
+        },
+        {
+          "claim": "Critical, non-hype framing reflected in title ('The best bad headphone.') paired with 97.2% approval ratio, 0.0% SponsorBlock ratio, and 88.8 quality score.",
+          "timestamp": null
+        },
+        {
+          "claim": "15:03 in-depth review format covering build, comfort, features, and EQ (transcript unavailable due to YouTube rate limit).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Strongest honest-critique pick: candidly frames drawbacks in the title, dedicates chapters to on-head measurements and EQ, and shows 0.0% SponsorBlock ratio with 97.2% approval."
+    },
+    {
+      "rank": 3,
+      "video_id": "k6Q1viN_RGk",
+      "url": "https://www.youtube.com/watch?v=k6Q1viN_RGk",
+      "title": "Edifier WH700NB Review - Amazing Value ANC Headphones!",
+      "channel": "TechTablets",
+      "upload_date": "2024-01-05",
+      "duration_s": 564,
+      "level": "beginner",
+      "style": "review",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Highest ytfind-cli quality score among finalists (91.9) with 98.6% approval ratio across 50,126 views and 0.0% SponsorBlock sponsor ratio.",
+          "timestamp": null
+        },
+        {
+          "claim": "Chapters cover design/build, Edifier Connect app, sound quality, gaming mode, and microphone/verdict; no lab-measurement chapter is listed.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Highest-scoring non-sponsored alternative (91.9 quality score, 98.6% approval, 0.0% SponsorBlock ratio), though less explicitly measurement-focused than the top two picks."
+    }
+  ],
+  "notes": "YouTube returned HTTP 429 (YOUTUBE_RATE_LIMITED) during transcript fetching, so transcript_ok was false for all finalists; claims rely on ytfind-cli metadata, chapters, RYD, and SponsorBlock only. No studio monitor reviews reached the top 4 enriched candidates."
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "query_id": "P1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "0fxL8v2dMho",
+      "url": "https://www.youtube.com/watch?v=0fxL8v2dMho",
+      "title": "How to Sharpen a Knife with a Japanese Master Sharpener",
+      "channel": "Munchies",
+      "upload_date": "2018-12-28",
+      "duration_s": 467,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers stone types, setup, finding the sharpening angle, sharpening on a medium stone, refining and polishing, and sharpness testing (from chapter metadata).",
+          "timestamp": null
+        },
+        {
+          "claim": "Metadata reports 98.2% approval ratio across 6,113,476 views and 0% sponsored segments (quality score 90.0).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Concise, widely trusted step-by-step hands-on demonstration covering whetstone selection, angle setting, progression, polishing, and testing."
+    },
+    {
+      "rank": 2,
+      "video_id": "uwlWVmUEsH8",
+      "url": "https://www.youtube.com/watch?v=uwlWVmUEsH8",
+      "title": "4 Knife Sharpening Tips YOU MUST KNOW For Hair Whittling Edges",
+      "channel": "OUTDOORS55",
+      "upload_date": "2025-04-06",
+      "duration_s": 881,
+      "level": "intermediate",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers grits and stone timidness, burr removal shown under a microscope, and strop pressure control (from chapter metadata).",
+          "timestamp": null
+        },
+        {
+          "claim": "Metadata reports 99.0% approval ratio across 791,038 views and 0% sponsored segments (quality score 89.6).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Strongly complements a beginner walkthrough by visualizing burr formation and removal under a microscope plus common grit and stropping mistakes."
+    },
+    {
+      "rank": 3,
+      "video_id": "tJfNR-G69fA",
+      "url": "https://www.youtube.com/watch?v=tJfNR-G69fA",
+      "title": "Why Your Knife Gets Duller When Sharpening",
+      "channel": "OUTDOORS55",
+      "upload_date": "2022-08-07",
+      "duration_s": 484,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Addresses why knives get duller when sharpening, how to find the proper sharpening angle, and the marker trick with close-ups (from chapter metadata).",
+          "timestamp": null
+        },
+        {
+          "claim": "Metadata reports 98.9% approval ratio across 1,084,782 views and 0% sponsored segments (quality score 89.7).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Focused troubleshooting guide on the most common hand-sharpening mistakes, especially holding the right angle using the marker trick."
+    }
+  ],
+  "notes": ""
+}

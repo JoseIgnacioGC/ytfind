@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "query_id": "I1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "EYrlyxuyFbs",
+      "url": "https://www.youtube.com/watch?v=EYrlyxuyFbs",
+      "title": "What Really Happened When AI Solved a Million-Dollar Math Problem",
+      "channel": "New Scientist",
+      "upload_date": "2026-10-28",
+      "duration_s": 2456,
+      "level": "mixed",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers the impact of AI on mathematics, the Navier-Stokes problem and AI-generated proofs, and how technology shapes intuition (from chapter metadata).",
+          "timestamp": null
+        },
+        {
+          "claim": "Metadata reports 96.4% approval ratio across 596,740 views and 0% sponsored segments (quality score 90.3).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Substantial 41-minute New Scientist discussion directly examining AI-generated proofs, mathematical abstraction, and how technology is reshaping mathematical discovery."
+    },
+    {
+      "rank": 2,
+      "video_id": "abYcV5LHMG4",
+      "url": "https://www.youtube.com/watch?v=abYcV5LHMG4",
+      "title": "Scaling Past Informal AI - Carina Hong, Axiom Math",
+      "channel": "Latent Space",
+      "upload_date": "2026-06-03",
+      "duration_s": 5584,
+      "level": "advanced",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers verified AI, Lean data, RL, the Putnam benchmark, mathematical discovery before the conjecture, and proof trees (from chapter metadata).",
+          "timestamp": null
+        },
+        {
+          "claim": "Metadata reports 98.0% approval ratio across 7,834 views and 0% sponsored segments (quality score 89.4).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Deep 93-minute technical interview focused specifically on formal verification with Lean, automated theorem proving, incompleteness limits, and mathematical discovery."
+    },
+    {
+      "rank": 3,
+      "video_id": "n_oPMcvHbAc",
+      "url": "https://www.youtube.com/watch?v=n_oPMcvHbAc",
+      "title": "Edward Frenkel: Infinity, Ai, String Theory, Death, The Self",
+      "channel": "Curt Jaimungal",
+      "upload_date": null,
+      "duration_s": 11600,
+      "level": "mixed",
+      "style": "talk_podcast",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Long-form 3-hour-13-minute interview with mathematician Edward Frenkel discussing infinity, AI, and string theory (from returned alternate search metadata).",
+          "timestamp": null
+        },
+        {
+          "claim": "Returned alternate metadata reports 81,098 views on Curt Jaimungal's channel; upload date and chapters were not fetched in this rate-limited pass.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Long-form podcast featuring respected mathematician Edward Frenkel offering a broader perspective on AI and mathematics; preferred over the off-topic coding finalist."
+    }
+  ],
+  "notes": ""
+}

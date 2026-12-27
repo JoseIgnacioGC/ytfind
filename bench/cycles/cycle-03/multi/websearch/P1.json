@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "query_id": "P1",
+  "arm": "baseline",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "xGy4hWO_rTw",
+      "url": "https://www.youtube.com/watch?v=xGy4hWO_rTw",
+      "title": "Super-Simple Whetstone Knife Sharpening Techniques",
+      "channel": "Knifewear",
+      "upload_date": "2023-01-30",
+      "duration_s": 1590,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Step-by-step whetstone demonstration covering approachable sharpening angles, angle aids, and maintaining consistent pressure on the stone.",
+          "timestamp": null
+        },
+        {
+          "claim": "Explains feeling for a uniform burr from heel to tip, removing it cleanly, and avoiding common beginner errors like rocking the wrist.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Clear, dedicated 26-minute whetstone kitchen knife tutorial from a specialist shop directly addressing angles, burr checks, and beginner pitfalls."
+    },
+    {
+      "rank": 2,
+      "video_id": "2Vu6Dq00v7I",
+      "url": "https://www.youtube.com/watch?v=2Vu6Dq00v7I",
+      "title": "Sharpening a Knife on a Stone (Knife Skills Series, Ep. 5)",
+      "channel": "Helen Rennie",
+      "upload_date": "2018-10-11",
+      "duration_s": 854,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Walks through stabilizing the stone on a damp towel, finding a consistent 15-to-20-degree blade angle, and using edge-forward strokes.",
+          "timestamp": null
+        },
+        {
+          "claim": "Demonstrates checking for and removing the burr and keeping strokes consistent to avoid rounding the edge.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Concise, well-structured 14-minute culinary tutorial that breaks down setup, angles, consistency, and burr removal step by step."
+    },
+    {
+      "rank": 3,
+      "video_id": "30cB6L_6OiY",
+      "url": "https://www.youtube.com/watch?v=30cB6L_6OiY",
+      "title": "8 Common Chisel Sharpening Mistakes To Avoid",
+      "channel": "RobCosman.com",
+      "upload_date": "2023-07-09",
+      "duration_s": 1536,
+      "level": "beginner",
+      "style": "hands_on",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Dedicated chisel-sharpening guide directly addressing eight common procedural and angle mistakes students make when sharpening by hand.",
+          "timestamp": null
+        },
+        {
+          "claim": "Covers bevel-angle consistency, back preparation, and raising and cleanly removing the burr to avoid a weak folded edge.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Strong chisel-focused companion covering common sharpening mistakes in depth, complementing the two kitchen-knife whetstone tutorials."
+    }
+  ],
+  "notes": ""
+}

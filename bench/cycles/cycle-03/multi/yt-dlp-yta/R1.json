@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "query_id": "R1",
+  "arm": "skill-duo",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "nAJN1CrJsVE",
+      "url": "https://www.youtube.com/watch?v=nAJN1CrJsVE",
+      "title": "The Final Barrier to (Nearly) Infinite Energy",
+      "channel": "PBS Space Time",
+      "upload_date": "2025-02-13",
+      "duration_s": 1294,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Chapters cover confinement techniques and magnetic confinement devices before focusing on reactor vessel wall challenges.",
+          "timestamp": null
+        },
+        {
+          "claim": "Dedicated sections examine tritium breeding, first-wall material options, and innovative material solutions.",
+          "timestamp": null
+        },
+        {
+          "claim": "Concludes with a future timeline assessment grounded in why private funding is flowing into fusion startups (5.76% like-to-view ratio across 4.18M views).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Best technical breakdown of the remaining physical and materials-engineering bottlenecks—especially vessel walls and tritium breeding—from a trusted physics team."
+    },
+    {
+      "rank": 2,
+      "video_id": "YsOF-D5Lyvw",
+      "url": "https://www.youtube.com/watch?v=YsOF-D5Lyvw",
+      "title": "Fusion reactors now work, but how close are they to rollout?",
+      "channel": "Interesting Engineering",
+      "upload_date": "2026-04-25",
+      "duration_s": 762,
+      "level": "beginner",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers engineering challenges beyond energy breakeven, including delivering sustained output safely for commercial rollout.",
+          "timestamp": null
+        },
+        {
+          "claim": "Chapters walk through high-temperature magnets, AI in plasma control, and private investment shifts.",
+          "timestamp": null
+        },
+        {
+          "claim": "Compares public and private efforts including ITER and Commonwealth Fusion Systems' progression from SPARC to ARC.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Most directly framed 2026 overview of where fusion stands post-breakeven and what engineering hurdles stand between lab demonstrations and grid deployment."
+    },
+    {
+      "rank": 3,
+      "video_id": "QVw5TKUil3o",
+      "url": "https://www.youtube.com/watch?v=QVw5TKUil3o",
+      "title": "Things Aren’t Looking Good For Nuclear Fusion",
+      "channel": "Sabine Hossenfelder",
+      "upload_date": "2026-06-20",
+      "duration_s": 448,
+      "level": "mixed",
+      "style": "review",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Reviews fusion industry setbacks over the prior twelve months, noting major startups pivoting business plans or delaying breakthrough timelines.",
+          "timestamp": null
+        },
+        {
+          "claim": "Dedicated chapters cover geographic patterns and the economic outlook for commercial fusion.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Provides a recent, well-sourced skeptical counterbalance on startup setbacks, timeline delays, and economic realities (4.6% like ratio across 371K views)."
+    }
+  ],
+  "notes": ""
+}

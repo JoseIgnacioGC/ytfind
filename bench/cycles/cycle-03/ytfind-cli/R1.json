@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "query_id": "R1",
+  "arm": "ytfind-cli",
+  "recommendations": [
+    {
+      "rank": 1,
+      "video_id": "nAJN1CrJsVE",
+      "url": "https://www.youtube.com/watch?v=nAJN1CrJsVE",
+      "title": "The Final Barrier to (Nearly) Infinite Energy",
+      "channel": "PBS Space Time",
+      "upload_date": "2025-02-13",
+      "duration_s": 1294,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers confinement techniques and magnetic confinement devices in the context of the fusion energy boom.",
+          "timestamp": null
+        },
+        {
+          "claim": "Devotes dedicated chapters to vessel wall challenges, tritium breeding, first wall material options, and innovative material solutions.",
+          "timestamp": null
+        },
+        {
+          "claim": "Published 2025-02-13 with 4,183,465 views, 99.0% approval ratio, and 96.2 ytfind quality score.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Best recent deep dive combining current fusion progress with rigorous coverage of the key engineering bottlenecks (vessel walls, first-wall materials, and tritium breeding). High signal-to-noise (99.0% approval, 21m34s). Transcript verification was unavailable due to YouTube rate limiting (HTTP 429)."
+    },
+    {
+      "rank": 2,
+      "video_id": "BzK0ydOF0oU",
+      "url": "https://www.youtube.com/watch?v=BzK0ydOF0oU",
+      "title": "The Problem with Nuclear Fusion",
+      "channel": "Real Engineering",
+      "upload_date": "2022-12-11",
+      "duration_s": 1024,
+      "level": "intermediate",
+      "style": "deep_dive",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Covers fusion physics, history and reactor designs, fuel and reactions, and maximizing energy gain.",
+          "timestamp": null
+        },
+        {
+          "claim": "Examines major engineering bottlenecks including tritium scarcity, tritium breeding, and blanket technology.",
+          "timestamp": null
+        },
+        {
+          "claim": "Has 4,994,967 views, 98.2% approval ratio, and 90.4 ytfind quality score (older upload from 2022-12-11).",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Strong engineering-focused explainer of reactor designs, energy gain, tritium scarcity, and blanket technology, though older (Dec 2022) than the primary pick. Transcript verification was unavailable due to YouTube rate limiting (HTTP 429)."
+    },
+    {
+      "rank": 3,
+      "video_id": "xKeCmpZ0-U4",
+      "url": "https://www.youtube.com/watch?v=xKeCmpZ0-U4",
+      "title": "How close are we to nuclear fusion? | BBC News",
+      "channel": "BBC News",
+      "upload_date": "2025-08-14",
+      "duration_s": 187,
+      "level": "beginner",
+      "style": "conceptual",
+      "verified_via_transcript": false,
+      "evidence": [
+        {
+          "claim": "Recent news segment (2025-08-14) covering the global race for fusion energy and the promise of fusion power.",
+          "timestamp": null
+        },
+        {
+          "claim": "Includes dedicated chapters on a Titan technology breakdown, testing Titan, and future outlook.",
+          "timestamp": null
+        },
+        {
+          "claim": "Short 3m07s format with 0% sponsor ratio, 456,782 views, 93.2% approval ratio, and 85.3 ytfind quality score.",
+          "timestamp": null
+        }
+      ],
+      "why_pick": "Most recent overview (Aug 2025) offering a quick, sponsor-free update on the global fusion race, though too brief (3m07s) for deep bottleneck analysis. Transcript verification was unavailable due to YouTube rate limiting (HTTP 429)."
+    }
+  ],
+  "notes": "Single ytfind-cli research call returned status=partial: YouTube rate-limited transcript fetches (HTTP 429 / YOUTUBE_RATE_LIMITED), so no retries were made and verified_via_transcript=false for all 3 picks. Evidence relies on returned metadata and chapters."
+}
