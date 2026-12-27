@@ -18,13 +18,13 @@ Three approaches tested on the same model across six different searches covering
 
 ![Token Usage & Efficiency](bench/charts/cycle-02/token_usage.svg)
 
-### Factual Verification
+### Accuracy Checks
 
-![Factual Verification](bench/charts/cycle-02/factual_metrics.svg)
+![Accuracy Checks](bench/charts/cycle-02/accuracy_checks.svg)
 
-### Blind Judge Evaluation
+### Blind AI Judge Evaluation
 
-![Blind Judge Evaluation](bench/charts/cycle-02/judge_scores.svg)
+![Blind AI Judge Evaluation](bench/charts/cycle-02/judge_scores.svg)
 
 ## Features
 

@@ -131,7 +131,7 @@ async fn main() -> Result<ExitCode> {
             fs::create_dir_all(&args.out)?;
             let raw = fs::read_to_string(&args.summary_json)?;
             let summary: models::CycleSummary = serde_json::from_str(&raw)?;
-            charts::generate_factual_chart(&summary, &args.out.join("factual_metrics.svg"))?;
+            charts::generate_factual_chart(&summary, &args.out.join("accuracy_checks.svg"))?;
             charts::generate_judge_chart(&summary, &args.out.join("judge_scores.svg"))?;
             charts::generate_category_heatmap(&summary, &args.out.join("category_heatmap.svg"))?;
             let token_path = args.tokens.or_else(|| {
