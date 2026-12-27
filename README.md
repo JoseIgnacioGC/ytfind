@@ -8,28 +8,24 @@ A Rust CLI + skill that helps find better YouTube videos using fewer tokens.
 
 ## Install
 
-Requires [`uv`](https://docs.astral.sh/uv/) (used to manage `yt-dlp` and `youtube-transcript-api` in an isolated folder without touching your system Python).
-
-**macOS (Apple Silicon):**
+**macOS:**
 
 ```sh
 curl -fsSL https://github.com/JoseIgnacioGC/ytfind/releases/latest/download/ytfind-macos-arm64.tar.gz | tar -xz -C ~/.local/bin
 ```
 
-**Linux (x86_64):**
+**Linux:**
 
 ```sh
 mkdir -p ~/.local/bin && curl -fsSL https://github.com/JoseIgnacioGC/ytfind/releases/latest/download/ytfind-linux-x86_64.tar.gz | tar -xz -C ~/.local/bin
 ```
 
-**Windows (PowerShell):**
+**Windows:**
 
 ```powershell
 irm https://github.com/JoseIgnacioGC/ytfind/releases/latest/download/ytfind-windows-x86_64.zip -OutFile ytfind.zip
 Expand-Archive ytfind.zip -DestinationPath "$env:USERPROFILE\.local\bin" -Force
 ```
-
-*(Also available: `ytfind-macos-x86_64.tar.gz` and `ytfind-linux-aarch64.tar.gz` on the [Releases](https://github.com/JoseIgnacioGC/ytfind/releases) page, or build from source with `cargo install --git https://github.com/JoseIgnacioGC/ytfind --force`.)*
 
 Install the skill:
 
