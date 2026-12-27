@@ -57,3 +57,4 @@ Always pass `--json` (compact single-line by default; add `--pretty` only for hu
 | `ytfind research` | `<queries>` `--limit 10` `--enrich 4` `--top 3` `--mode balanced` `--lang es,en` `--sample-chars 3600` `--keywords` | One-shot search, dedupe, enrich, and smart-sampled transcript verification |
 | `ytfind inspect` | `<ids>` `--comments 0` | Inspect full metadata, chapters, dislikes, and optional top comments |
 | `ytfind transcript` | `<ids>` `--lang es,en` `--keep-sponsors` `--offset 0` `--max-chars 12000` `--sample-chars` `--keywords` | Fetch, sponsor-strip, deduplicate, and sample or paginate transcripts |
+
