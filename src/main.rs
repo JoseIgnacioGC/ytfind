@@ -850,7 +850,12 @@ async fn main() -> ExitCode {
             },
         },
 
-        Commands::InstallSkill(args) => match skill::install_skill(args.path.as_deref()) {
+        Commands::InstallSkill(args) => {
+            if args.target.is_none() && args.path.is_none() {
+                eprintln!("{}", skill::format_install_help());
+                return ExitCode::from(2);
+            }
+            match skill::install_skill(args.target, args.path.as_deref()) {
             Ok(out) => {
                 let env = Envelope {
                     status: Status::Ok,
@@ -893,6 +898,7 @@ async fn main() -> ExitCode {
                 }
                 ExitCode::from(2)
             }
+        }
         },
 
         Commands::Skill => {
@@ -942,7 +948,7 @@ async fn main() -> ExitCode {
             }
         },
 
-        Commands::Doctor => {
+        Commands::Doctor(args) => {
             let py_ready = daemon::worker_python_path()
                 .map(|p| p.exists())
                 .unwrap_or(false);
@@ -952,11 +958,17 @@ async fn main() -> ExitCode {
                 daemon::probe_versions(),
                 external::probe_external_health(&http)
             );
-            let skill_path = skill::resolve_skill_file(None)
-                .map(|p| p)
-                .unwrap_or_default();
-            let skill_installed = skill_path.exists();
-            let skill_ver = skill::read_installed_skill_version(&skill_path);
+            let skill_path = if args.target.is_some() || args.path.is_some() {
+                skill::resolve_skill_file(args.target, args.path.as_deref()).unwrap_or_default()
+            } else {
+                skill::find_existing_skill_file().unwrap_or_default()
+            };
+            let skill_installed = !skill_path.as_os_str().is_empty() && skill_path.exists();
+            let skill_ver = if skill_installed {
+                skill::read_installed_skill_version(&skill_path)
+            } else {
+                None
+            };
             let bin_ver = env!("CARGO_PKG_VERSION").to_string();
             let skill_in_sync = skill_ver.as_deref() == Some(bin_ver.as_str());
 
@@ -970,8 +982,8 @@ async fn main() -> ExitCode {
                         "Installed SKILL.md ({}) does not match ytfind v{bin_ver}.",
                         skill_ver.as_deref().unwrap_or("missing")
                     ),
-                    agent_guidance: "Run 'ytfind install-skill' to synchronize the Skill with the current binary.".to_string(),
-                    user_notice: "The YouTube Skill is out of sync with the installed ytfind version.".to_string(),
+                    agent_guidance: "Run 'ytfind install-skill <agents|antigravity|claude|codex|opencode>' or '--path <dir>' to synchronize SKILL.md.".to_string(),
+                    user_notice: "The YouTube Skill is missing or out of sync with the installed ytfind version.".to_string(),
                 });
             }
             if !ryd_ok {

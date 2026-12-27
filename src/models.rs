@@ -44,7 +44,7 @@ pub enum Commands {
     #[command(about = "Manage the warm background Python worker daemon")]
     Daemon(DaemonArgs),
 
-    #[command(about = "Generate and install the synchronized Antigravity SKILL.md")]
+    #[command(about = "Install SKILL.md for a specific agent harness or custom --path")]
     InstallSkill(InstallSkillArgs),
 
     #[command(about = "Print the deterministic SKILL.md to stdout without writing to disk")]
@@ -54,7 +54,7 @@ pub enum Commands {
     UpdateDeps,
 
     #[command(about = "Verify binary, uv worker venv, dependency versions, and Skill sync")]
-    Doctor,
+    Doctor(DoctorArgs),
 }
 
 #[derive(ValueEnum, Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -159,9 +159,30 @@ pub enum DaemonAction {
     Warm,
 }
 
+#[derive(ValueEnum, Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SkillTarget {
+    Agents,
+    Antigravity,
+    Claude,
+    Codex,
+    Opencode,
+}
+
 #[derive(Args, Debug)]
 pub struct InstallSkillArgs {
-    #[arg(long, help = "Custom destination directory for SKILL.md")]
+    #[arg(value_enum, help = "Target harness: agents, antigravity, claude, codex, or opencode")]
+    pub target: Option<SkillTarget>,
+
+    #[arg(long, help = "Custom destination directory or file path for SKILL.md")]
+    pub path: Option<String>,
+}
+
+#[derive(Args, Debug)]
+pub struct DoctorArgs {
+    #[arg(long, value_enum, help = "Check SKILL.md sync for a specific harness")]
+    pub target: Option<SkillTarget>,
+
+    #[arg(long, help = "Check SKILL.md sync at a custom directory or file path")]
     pub path: Option<String>,
 }
 

@@ -1,4 +1,4 @@
-use crate::models::{Cli, SkillInstallOutput};
+use crate::models::{Cli, SkillInstallOutput, SkillTarget};
 use anyhow::{anyhow, Result};
 use clap::CommandFactory;
 use directories::UserDirs;
@@ -7,26 +7,88 @@ use std::path::{Path, PathBuf};
 
 pub const SKILL_VERSION_PREFIX: &str = "<!-- ytfind-skill-version: ";
 
-pub fn default_skill_dir() -> Result<PathBuf> {
-    let user = UserDirs::new().ok_or_else(|| anyhow!("Cannot resolve user home directory"))?;
-    Ok(user
-        .home_dir()
-        .join(".gemini")
-        .join("config")
-        .join("skills")
-        .join("ytfind"))
+const ALL_TARGETS: [SkillTarget; 5] = [
+    SkillTarget::Agents,
+    SkillTarget::Antigravity,
+    SkillTarget::Claude,
+    SkillTarget::Codex,
+    SkillTarget::Opencode,
+];
+
+pub fn target_name(target: SkillTarget) -> &'static str {
+    match target {
+        SkillTarget::Agents => "agents",
+        SkillTarget::Antigravity => "antigravity",
+        SkillTarget::Claude => "claude",
+        SkillTarget::Codex => "codex",
+        SkillTarget::Opencode => "opencode",
+    }
 }
 
-pub fn resolve_skill_file(custom_dir: Option<&str>) -> Result<PathBuf> {
-    let dir = match custom_dir {
-        Some(p) => PathBuf::from(p),
-        None => default_skill_dir()?,
+pub fn target_skill_dir(target: SkillTarget) -> Result<PathBuf> {
+    let user = UserDirs::new().ok_or_else(|| anyhow!("Cannot resolve user home directory"))?;
+    let home = user.home_dir();
+    let dir = match target {
+        SkillTarget::Agents => home.join(".agents").join("skills").join("ytfind"),
+        SkillTarget::Antigravity => home
+            .join(".gemini")
+            .join("config")
+            .join("skills")
+            .join("ytfind"),
+        SkillTarget::Claude => home.join(".claude").join("skills").join("ytfind"),
+        SkillTarget::Codex => home.join(".codex").join("skills").join("ytfind"),
+        SkillTarget::Opencode => home
+            .join(".config")
+            .join("opencode")
+            .join("skills")
+            .join("ytfind"),
+    };
+    Ok(dir)
+}
+
+pub fn resolve_skill_file(target: Option<SkillTarget>, custom_dir: Option<&str>) -> Result<PathBuf> {
+    let dir = match (target, custom_dir) {
+        (Some(_), Some(_)) => {
+            return Err(anyhow!("Pass either a target preset or --path, not both"));
+        }
+        (Some(t), None) => target_skill_dir(t)?,
+        (None, Some(p)) => PathBuf::from(p),
+        (None, None) => {
+            return Err(anyhow!("{}", format_install_help()));
+        }
     };
     if dir.extension().and_then(|e| e.to_str()) == Some("md") {
         Ok(dir)
     } else {
         Ok(dir.join("SKILL.md"))
     }
+}
+
+pub fn find_existing_skill_file() -> Option<PathBuf> {
+    for t in ALL_TARGETS {
+        if let Ok(dir) = target_skill_dir(t) {
+            let file = dir.join("SKILL.md");
+            if file.exists() {
+                return Some(file);
+            }
+        }
+    }
+    None
+}
+
+pub fn format_install_help() -> String {
+    let mut out = String::from(
+        "Usage: ytfind install-skill <target>\n       ytfind install-skill --path <dir>\n\nTargets:\n",
+    );
+    for t in ALL_TARGETS {
+        let name = target_name(t);
+        let path = target_skill_dir(t)
+            .map(|p| p.join("SKILL.md").to_string_lossy().to_string())
+            .unwrap_or_else(|_| "<unknown>".to_string());
+        out.push_str(&format!("  {name:<12} {path}\n"));
+    }
+    out.push_str("  --path <dir> Custom directory or SKILL.md path");
+    out
 }
 
 fn render_cli_reference() -> String {
@@ -69,7 +131,10 @@ fn render_cli_reference() -> String {
 
     for sub in cmd.get_subcommands() {
         let name = sub.get_name();
-        if name == "help" {
+        if matches!(
+            name,
+            "help" | "install-skill" | "skill" | "update-deps" | "daemon" | "doctor"
+        ) {
             continue;
         }
         let about = sub
@@ -175,15 +240,18 @@ Always pass `--json` (compact single-line by default; add `--pretty` only for hu
     )
 }
 
-pub fn install_skill(custom_dir: Option<&str>) -> Result<SkillInstallOutput> {
-    let target = resolve_skill_file(custom_dir)?;
-    if let Some(parent) = target.parent() {
+pub fn install_skill(
+    target: Option<SkillTarget>,
+    custom_dir: Option<&str>,
+) -> Result<SkillInstallOutput> {
+    let target_file = resolve_skill_file(target, custom_dir)?;
+    if let Some(parent) = target_file.parent() {
         fs::create_dir_all(parent)?;
     }
     let content = render_skill_markdown();
-    fs::write(&target, &content)?;
+    fs::write(&target_file, &content)?;
     Ok(SkillInstallOutput {
-        path: target.to_string_lossy().to_string(),
+        path: target_file.to_string_lossy().to_string(),
         version: env!("CARGO_PKG_VERSION").to_string(),
         bytes_written: content.len(),
     })

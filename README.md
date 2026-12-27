@@ -12,7 +12,7 @@ Requires [Rust (`cargo`)](https://rustup.rs/) and [`uv`](https://docs.astral.sh/
 
 ```sh
 cargo install --git https://github.com/JoseIgnacioGC/ytfind --force
-ytfind install-skill
+ytfind install-skill <agents|antigravity|claude|codex|opencode>
 ytfind doctor --json
 ```
 
