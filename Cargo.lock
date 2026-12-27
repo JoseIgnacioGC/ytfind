@@ -1910,7 +1910,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "ytfind-cli"
+name = "ytfind"
 version = "0.1.0"
 dependencies = [
  "anyhow",
